@@ -1,23 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="./assets/images/Geral/LABMOSCA.svg">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/styles.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"/>
+    <link rel="stylesheet" href="./assets/css/styles.css">
     <title>Labmosca - Extensão</title>
 </head>
 <body>
     <header class="header" id="header">
-    <nav class="nav container">
-        <a href="index.html" class="nav__logo">
-            <img src="./assets/images/Geral/LABMOSCA.svg" alt="Logo Labmosca" class="nav__logo-img logo-light">
-            <img src="./assets/images/Geral/LABMOSCA_BLACK.svg" alt="Logo Labmosca" class="nav__logo-img logo-dark">
-            Labmosca
-        </a>
+        <nav class="nav container">
+            <a href="index.html" class="nav__logo">
+                <img src="./assets/images/Geral/LABMOSCA.svg" alt="Logo Labmosca" class="nav__logo-img logo-light">
+                <img src="./assets/images/Geral/LABMOSCA_BLACK.svg" alt="Logo Labmosca" class="nav__logo-img logo-dark">
+                Labmosca
+            </a>
             <div class="nav__menu" id="nav-menu">
                 <ul class="nav__list grid">
                     <li class="nav__item"><a href="index.html" class="nav__link"><i class="ri-home-5-line"></i> Home</a></li>
@@ -39,9 +39,350 @@
     </header>
 
     <main class="main">
-        <section class="qualification section" id="qualification">
+        <section class="ext section" id="extensao">
             <h2 class="section__title">Extensão</h2>
-            <span class="section__subtitle">Em breve!</span>
+            <span class="section__subtitle">Projetos, cursos e eventos registrados pelo Labmosca na UFRN</span>
+
+            <div class="ext__container container section__border">
+
+                <!-- Menu de filtros -->
+                <div class="ext-filters" role="region" aria-label="Filtros das ações de extensão">
+                    <div class="ext-filters__grid">
+                        <div class="ext-filters__field">
+                            <label for="ext-filter-year" class="ext-filters__label">
+                                <i class="ri-calendar-line"></i> Ano
+                            </label>
+                            <select id="ext-filter-year" class="ext-filters__select">
+                                <option value="all">Todos</option>
+                                <option value="2026">2026</option>
+                                <option value="2017">2017</option>
+                                <option value="2016">2016</option>
+                                <option value="2008">2008</option>
+                            </select>
+                        </div>
+
+                        <div class="ext-filters__field">
+                            <label for="ext-filter-type" class="ext-filters__label">
+                                <i class="ri-layout-grid-line"></i> Tipo
+                            </label>
+                            <select id="ext-filter-type" class="ext-filters__select">
+                                <option value="all">Todos</option>
+                                <option value="evento">Evento</option>
+                                <option value="curso">Curso</option>
+                                <option value="projeto">Projeto</option>
+                            </select>
+                        </div>
+
+                        <div class="ext-filters__field">
+                            <label for="ext-filter-status" class="ext-filters__label">
+                                <i class="ri-flag-line"></i> Status
+                            </label>
+                            <select id="ext-filter-status" class="ext-filters__select">
+                                <option value="all">Todos</option>
+                                <option value="inscricoes-abertas">Inscrições abertas</option>
+                                <option value="em-andamento">Em andamento</option>
+                                <option value="concluido">Concluído</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="ext-filters__footer">
+                        <span id="ext-results-count" class="ext-filters__count" aria-live="polite">Exibindo 6 de 6 ações</span>
+                        <button type="button" id="ext-filter-reset" class="ext-filters__reset" disabled>
+                            <i class="ri-refresh-line"></i> Limpar filtros
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Lista de ações -->
+                <div class="ext__list" id="ext-list">
+
+                    <!-- PJ798-2026 -->
+                    <article class="ext-card" data-year="2026" data-type="projeto" data-status="em-andamento">
+                        <div class="ext-card__top">
+                            <div class="ext-card__badges">
+                                <span class="ext-badge ext-badge--type"><i class="ri-folder-3-line"></i> Projeto</span>
+                                <span class="ext-badge ext-badge--code">PJ798-2026</span>
+                            </div>
+                            <span class="ext-badge ext-badge--ongoing"><i class="ri-loader-4-line"></i> Em andamento</span>
+                        </div>
+
+                        <h3 class="ext-card__title">Moscas-das-Frutas do RN: Divulgação Científica Multimídia</h3>
+
+                        <div class="ext-card__meta">
+                            <span><i class="ri-calendar-line"></i> <strong>Período:</strong> 03/03/2026 a 31/12/2026</span>
+                            <span><i class="ri-map-pin-line"></i> <strong>Local:</strong> Natal – RN (Labmosca / DBG / UFRN)</span>
+                            <span><i class="ri-user-star-line"></i> <strong>Coordenação:</strong> Prof. Dr. João Maria Gomes Alencar de Souza</span>
+                            <span><i class="ri-group-line"></i> <strong>Público estimado:</strong> 205 pessoas (50 interno, 155 externo)</span>
+                        </div>
+
+                        <p class="ext-card__summary">
+                            Converte o conhecimento científico e o acervo do Labmosca sobre moscas-das-frutas (<em>Anastrepha</em> spp. e <em>Ceratitis capitata</em>) em vídeos curtos (Reels) e carrosséis informativos no Instagram, abordando identificação de espécies, ciclo de vida, importância econômica e manejo sustentável para estudantes, fruticultores e público em geral.
+                        </p>
+
+                        <div class="ext-card__enroll">
+                            <h4 class="ext-card__enroll-title">
+                                <i class="ri-folder-3-line"></i> Inscrição em projeto ativo
+                            </h4>
+                            <ol class="ext-card__enroll-steps">
+                                <li>Acesse o <strong>SIGAA</strong> da UFRN.</li>
+                                <li>Vá em <strong>Bolsas &gt; Oportunidades de Bolsas</strong>.</li>
+                                <li>Pesquise pelo <strong>nome do projeto</strong> ou pelo <strong>nome do professor</strong> responsável (<em>Prof. Dr. João Maria Gomes Alencar de Souza</em>).</li>
+                            </ol>
+                        </div>
+
+                        <div class="ext-card__actions">
+                            <a href="https://www.instagram.com/reel/DYyJUfLsE9z/?igsh=MTFmZjBpNXd0MXYweg==" target="_blank" rel="noopener noreferrer" class="ext-card__link">
+                                <i class="ri-instagram-line"></i> Ver vídeo no Instagram <i class="ri-external-link-line"></i>
+                            </a>
+                        </div>
+
+                        <details class="ext-card__details">
+                            <summary class="ext-card__summary-toggle">
+                                <i class="ri-add-circle-line"></i> Ver detalhes e equipe
+                            </summary>
+                            <div class="ext-card__details-body">
+                                <p><strong>Área temática:</strong> Comunicação · Ação de desenvolvimento regional e inovação social (autofinanciada).</p>
+                                <p><strong>Metas previstas:</strong> Produção de pelo menos 20 vídeos curtos e 10 carrosséis informativos por semestre.</p>
+                                <p><strong>Colaboradores:</strong> João Victor Nicacio Basílio (PPGSE/CB — supervisão técnica, roteirização, curadoria e gestão do Instagram) e Igor Yan Iduino Freire (externo — edição de vídeos).</p>
+                                <p><strong>Discentes voluntários:</strong> Ana Flávia Arenhaldt, Márcia Vitória Fernandes Ferreira, Maria Vitória Teixeira Pereira, Mateus Amaral da Silva, Ronald Wictor Avelino de Lima e Sara Crhistiny Medeiros da Cruz.</p>
+                                <p class="ext-card__keywords"><strong>Palavras-chave:</strong> Tephritidae; Instagram; Divulgação Científica; Rio Grande do Norte.</p>
+                            </div>
+                        </details>
+                    </article>
+
+                    <!-- CR257-2026 -->
+                    <article class="ext-card" data-year="2026" data-type="curso" data-status="concluido">
+                        <div class="ext-card__top">
+                            <div class="ext-card__badges">
+                                <span class="ext-badge ext-badge--type"><i class="ri-graduation-cap-line"></i> Curso</span>
+                                <span class="ext-badge ext-badge--code">CR257-2026</span>
+                            </div>
+                            <span class="ext-badge ext-badge--done"><i class="ri-checkbox-circle-line"></i> Concluído</span>
+                        </div>
+
+                        <h3 class="ext-card__title">II Minicurso: Identificação de moscas-das-frutas (Diptera: Tephritidae) e suas vespas parasitoides (Hymenoptera: Braconidae) do estado do Rio Grande do Norte</h3>
+
+                        <div class="ext-card__meta">
+                            <span><i class="ri-calendar-line"></i> <strong>Período:</strong> 15/06/2026 a 26/06/2026</span>
+                            <span><i class="ri-time-line"></i> <strong>Carga horária:</strong> 30 h · Presencial (capacitação)</span>
+                            <span><i class="ri-map-pin-line"></i> <strong>Local:</strong> Labmosca, Lab. Vermelho e Mata dos Saguis (Natal – RN)</span>
+                            <span><i class="ri-group-line"></i> <strong>Público atendido:</strong> 6 pessoas (5 vagas previstas)</span>
+                            <span><i class="ri-user-star-line"></i> <strong>Coordenação:</strong> Prof. Dr. João Maria Gomes Alencar de Souza</span>
+                            <span><i class="ri-presentation-line"></i> <strong>Ministrante:</strong> João Victor Nicacio Basílio (PPGSE/CB)</span>
+                        </div>
+
+                        <p class="ext-card__summary">
+                            Capacitação prática em campo e laboratório ao longo de duas semanas (15 a 26 de junho de 2026, das 08h às 11h), cobrindo amostragem de frutos, obtenção de pupários, diagnose morfológica de <em>Anastrepha</em>, <em>Ceratitis</em> e parasitoides Braconidae com chaves dicotômicas e pictóricas, curadoria de acervo e cálculo de índices de infestação e parasitismo.
+                        </p>
+
+                        <details class="ext-card__details">
+                            <summary class="ext-card__summary-toggle">
+                                <i class="ri-add-circle-line"></i> Ver programação
+                            </summary>
+                            <div class="ext-card__details-body">
+                                <div class="ext-schedule">
+                                    <div>
+                                        <h4>Semana 1 — Coleta e processamento</h4>
+                                        <ul>
+                                            <li><strong>15/06:</strong> Bioecologia e reconhecimento de hospedeiros (Mata dos Saguis)</li>
+                                            <li><strong>16/06:</strong> Amostragem e coleta de frutos hospedeiros (Mata dos Saguis)</li>
+                                            <li><strong>17/06:</strong> Triagem laboratorial e obtenção de pupários (Lab. Vermelho)</li>
+                                            <li><strong>18/06:</strong> Manutenção de amostras e manejo de substratos (Labmosca)</li>
+                                            <li><strong>19/06:</strong> Monitoramento de emergência e manejo de pupários (Labmosca)</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h4>Semana 2 — Taxonomia, curadoria e parasitoides</h4>
+                                        <ul>
+                                            <li><strong>22/06:</strong> Morfologia diagnóstica cefálica e torácica em Tephritidae</li>
+                                            <li><strong>23/06:</strong> Identificação taxonômica de <em>Anastrepha</em> e <em>Ceratitis</em></li>
+                                            <li><strong>24/06:</strong> Curadoria entomológica e montagem em via seca</li>
+                                            <li><strong>25/06:</strong> Sistemática e identificação de Braconidae (Opiinae e Alysiinae)</li>
+                                            <li><strong>26/06:</strong> Índices de infestação/parasitismo e encerramento</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <p><strong>Área temática:</strong> Meio ambiente · Ação de desenvolvimento regional (autofinanciada).</p>
+                                <p class="ext-card__keywords"><strong>Palavras-chave:</strong> Diagnose Morfológica; Entomologia Econômica; Chave Dicotômica; Prática Laboratorial; Manejo Integrado de Pragas (MIP).</p>
+                            </div>
+                        </details>
+                    </article>
+
+                    <!-- CR220-2026 -->
+                    <article class="ext-card" data-year="2026" data-type="curso" data-status="concluido">
+                        <div class="ext-card__top">
+                            <div class="ext-card__badges">
+                                <span class="ext-badge ext-badge--type"><i class="ri-graduation-cap-line"></i> Curso</span>
+                                <span class="ext-badge ext-badge--code">CR220-2026</span>
+                            </div>
+                            <span class="ext-badge ext-badge--done"><i class="ri-checkbox-circle-line"></i> Concluído</span>
+                        </div>
+
+                        <h3 class="ext-card__title">I Minicurso: Identificação de moscas-das-frutas (Diptera: Tephritidae) e suas vespas parasitoides (Hymenoptera: Braconidae) do estado do Rio Grande do Norte</h3>
+
+                        <div class="ext-card__meta">
+                            <span><i class="ri-calendar-line"></i> <strong>Período:</strong> 01/06/2026 a 12/06/2026</span>
+                            <span><i class="ri-time-line"></i> <strong>Carga horária:</strong> 30 h · Presencial (capacitação)</span>
+                            <span><i class="ri-map-pin-line"></i> <strong>Local:</strong> Labmosca, Lab. Vermelho e Mata dos Saguis (Natal – RN)</span>
+                            <span><i class="ri-group-line"></i> <strong>Público atendido:</strong> 9 pessoas (8 vagas previstas)</span>
+                            <span><i class="ri-user-star-line"></i> <strong>Coordenação:</strong> Prof. Dr. João Maria Gomes Alencar de Souza</span>
+                            <span><i class="ri-presentation-line"></i> <strong>Ministrante:</strong> João Victor Nicacio Basílio (PPGSE/CB)</span>
+                        </div>
+
+                        <p class="ext-card__summary">
+                            Primeira edição do treinamento prático presencial em taxonomia de moscas-das-frutas e parasitoides associados, com 30 horas matutinas. Incluiu o fluxo completo de campo e bancada, montagem de coleções de referência e uso de chaves ilustradas dicotômicas e pictóricas desenvolvidas no laboratório.
+                        </p>
+
+                        <details class="ext-card__details">
+                            <summary class="ext-card__summary-toggle">
+                                <i class="ri-add-circle-line"></i> Ver programação e materiais
+                            </summary>
+                            <div class="ext-card__details-body">
+                                <div class="ext-schedule">
+                                    <div>
+                                        <h4>Semana 1 — Coleta e processamento</h4>
+                                        <ul>
+                                            <li><strong>01/06:</strong> Bioecologia e reconhecimento de hospedeiros (Mata dos Saguis)</li>
+                                            <li><strong>02/06:</strong> Amostragem e coleta de frutos hospedeiros (Mata dos Saguis)</li>
+                                            <li><strong>03/06:</strong> Triagem laboratorial e obtenção de pupários (Lab. Vermelho)</li>
+                                            <li><strong>04/06:</strong> Manutenção de amostras e manejo de substratos (Labmosca)</li>
+                                            <li><strong>05/06:</strong> Monitoramento de emergência e manejo de pupários (Labmosca)</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h4>Semana 2 — Taxonomia, curadoria e parasitoides</h4>
+                                        <ul>
+                                            <li><strong>08/06:</strong> Morfologia diagnóstica cefálica e torácica em Tephritidae</li>
+                                            <li><strong>09/06:</strong> Identificação taxonômica de <em>Anastrepha</em> e <em>Ceratitis</em></li>
+                                            <li><strong>10/06:</strong> Curadoria entomológica e montagem em via seca</li>
+                                            <li><strong>11/06:</strong> Sistemática e identificação de Braconidae (Opiinae e Alysiinae)</li>
+                                            <li><strong>12/06:</strong> Índices de infestação/parasitismo e encerramento</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <p><strong>Materiais utilizados:</strong> Chave dicotômica ilustrada de moscas-das-frutas e chave de identificação de vespas parasitoides produzidas por João Victor Nicacio Basílio.</p>
+                                <p><strong>Área temática:</strong> Meio ambiente · Ação de inovação social (autofinanciada).</p>
+                                <p class="ext-card__keywords"><strong>Palavras-chave:</strong> Diagnose Morfológica; Entomologia Econômica; Chave Dicotômica; Prática Laboratorial; Manejo Integrado de Pragas (MIP).</p>
+                            </div>
+                        </details>
+                    </article>
+
+                    <!-- PJ186-2017 -->
+                    <article class="ext-card" data-year="2017" data-type="projeto" data-status="concluido">
+                        <div class="ext-card__top">
+                            <div class="ext-card__badges">
+                                <span class="ext-badge ext-badge--type"><i class="ri-folder-3-line"></i> Projeto</span>
+                                <span class="ext-badge ext-badge--code">PJ186-2017</span>
+                            </div>
+                            <span class="ext-badge ext-badge--done"><i class="ri-checkbox-circle-line"></i> Concluído</span>
+                        </div>
+
+                        <h3 class="ext-card__title">Monitoramento populacional de moscas-das-frutas (Diptera: Tephritidae) em pomares irrigados em áreas de agricultura familiar do Rio Grande do Norte</h3>
+
+                        <div class="ext-card__meta">
+                            <span><i class="ri-calendar-line"></i> <strong>Período:</strong> 01/03/2017 a 31/12/2017</span>
+                            <span><i class="ri-map-pin-line"></i> <strong>Locais:</strong> Jaçanã, Coronel Ezequiel e Touros – RN</span>
+                            <span><i class="ri-user-star-line"></i> <strong>Coordenação:</strong> Prof. Dr. João Maria Gomes Alencar de Souza</span>
+                            <span><i class="ri-group-line"></i> <strong>Público atendido:</strong> 30 pessoas (estimado: 100)</span>
+                        </div>
+
+                        <p class="ext-card__summary">
+                            Monitoramento populacional semanal em assentamentos rurais (pomares de maracujá, goiaba, caju, citros, mamão e acerola) utilizando armadilhas McPhail com proteína hidrolisada a 5% e coleta de frutos do solo. Incluiu palestras, treinamento de pequenos produtores para manejo das armadilhas e identificação taxonômica no laboratório.
+                        </p>
+
+                        <details class="ext-card__details">
+                            <summary class="ext-card__summary-toggle">
+                                <i class="ri-add-circle-line"></i> Ver detalhes e equipe
+                            </summary>
+                            <div class="ext-card__details-body">
+                                <p><strong>Área temática:</strong> Tecnologia e Produção · Edital UFRN/PROEX nº 006/2016 (aprovado sem recursos).</p>
+                                <p><strong>Coordenação adjunta:</strong> Prof. Dr. Francisco Pepino de Macedo (DPPC).</p>
+                                <p><strong>Equipe:</strong> Herbet Tadeu de Almeida Andrade (DPPC), Lucia Maria de Almeida (colaboradora externa), Marcella Maria Freire dos Santos Sampaio de Freitas (discente) e João Victor Nicacio Basílio (instrutor/supervisor).</p>
+                                <p><strong>Discentes voluntários:</strong> Beatriz Helena Dantas Rodrigues de Albuquerque e Frederico Wolfang Gonzalez Canejo.</p>
+                            </div>
+                        </details>
+                    </article>
+
+                    <!-- PJ837-2016 -->
+                    <article class="ext-card" data-year="2016" data-type="projeto" data-status="concluido">
+                        <div class="ext-card__top">
+                            <div class="ext-card__badges">
+                                <span class="ext-badge ext-badge--type"><i class="ri-folder-3-line"></i> Projeto</span>
+                                <span class="ext-badge ext-badge--code">PJ837-2016</span>
+                            </div>
+                            <span class="ext-badge ext-badge--done"><i class="ri-checkbox-circle-line"></i> Concluído</span>
+                        </div>
+
+                        <h3 class="ext-card__title">Controle populacional de moscas-das-frutas (Diptera: Tephritidae) em pomares irrigados em áreas de agricultura familiar do Rio Grande do Norte</h3>
+
+                        <div class="ext-card__meta">
+                            <span><i class="ri-calendar-line"></i> <strong>Período:</strong> 31/08/2016 a 31/08/2017</span>
+                            <span><i class="ri-map-pin-line"></i> <strong>Locais:</strong> Touros, Coronel Ezequiel e Jaçanã – RN</span>
+                            <span><i class="ri-user-star-line"></i> <strong>Coordenação:</strong> Prof. Dr. João Maria Gomes Alencar de Souza</span>
+                            <span><i class="ri-building-line"></i> <strong>Co-executora:</strong> EMATER/RN</span>
+                            <span><i class="ri-group-line"></i> <strong>Público atendido:</strong> 30 pessoas (estimado: 30)</span>
+                        </div>
+
+                        <p class="ext-card__summary">
+                            Desenvolvido em parceria com a EMATER/RN em assentamentos de reforma agrária para transferir práticas não químicas de controle de moscas-das-frutas. Reuniu instalação e manutenção de armadilhas McPhail, coleta e enterramento de frutos caídos, amostragem para identificação taxonômica e palestras para agricultores familiares.
+                        </p>
+
+                        <details class="ext-card__details">
+                            <summary class="ext-card__summary-toggle">
+                                <i class="ri-add-circle-line"></i> Ver detalhes e equipe
+                            </summary>
+                            <div class="ext-card__details-body">
+                                <p><strong>Área temática:</strong> Tecnologia e Produção · Financiamento interno (aprovado sem recursos).</p>
+                                <p><strong>Coordenação adjunta:</strong> Prof. Dr. Francisco Pepino de Macedo (DPPC).</p>
+                                <p><strong>Colaboração:</strong> Lucia Maria de Almeida (colaboradora externa).</p>
+                            </div>
+                        </details>
+                    </article>
+
+                    <!-- PJ276-2008 -->
+                    <article class="ext-card" data-year="2008" data-type="projeto" data-status="concluido">
+                        <div class="ext-card__top">
+                            <div class="ext-card__badges">
+                                <span class="ext-badge ext-badge--type"><i class="ri-folder-3-line"></i> Projeto</span>
+                                <span class="ext-badge ext-badge--code">PJ276-2008</span>
+                            </div>
+                            <span class="ext-badge ext-badge--done"><i class="ri-checkbox-circle-line"></i> Concluído</span>
+                        </div>
+
+                        <h3 class="ext-card__title">Monitoramento de moscas-das-frutas em pomares comerciais de frutas tropicais – RN</h3>
+
+                        <div class="ext-card__meta">
+                            <span><i class="ri-calendar-line"></i> <strong>Período:</strong> 02/05/2008 a 31/12/2008</span>
+                            <span><i class="ri-map-pin-line"></i> <strong>Locais:</strong> Alto do Rodrigues (DIBA) e Nísia Floresta (Projeto Alcaçuz) – RN</span>
+                            <span><i class="ri-user-star-line"></i> <strong>Coordenação:</strong> Prof. Dr. Francisco Pepino de Macedo</span>
+                            <span><i class="ri-group-line"></i> <strong>Público atendido:</strong> 70 pessoas (estimado: 30 interno)</span>
+                        </div>
+
+                        <p class="ext-card__summary">
+                            Transferência de técnicas de monitoramento e controle a produtores dos projetos DIBA (160 ha) e Alcaçuz (40 ha), com 200 armadilhas (McPhail e Jackson), cálculo dos índices MAD e de infestação por kg de fruto, distribuição de folhetos, seminários e treinamento de dois chefes de campo por pomar.
+                        </p>
+
+                        <details class="ext-card__details">
+                            <summary class="ext-card__summary-toggle">
+                                <i class="ri-add-circle-line"></i> Ver detalhes e equipe
+                            </summary>
+                            <div class="ext-card__details-body">
+                                <p><strong>Área temática:</strong> Tecnologia e Produção · Edital UFRN/PROEx/FAEx 001/2008 (orçamento aprovado: R$ 500,00 em material de consumo).</p>
+                                <p><strong>Coordenação adjunta:</strong> Prof. Dr. João Maria Gomes Alencar de Souza (DBG/CB).</p>
+                                <p><strong>Equipe:</strong> Maria do Carmo de Medeiros (servidora/DPPC), Sebastião Carlos Alberto Maia, Gleider Maria de Menezes Costa e Marcos Antonio de Andrade Medeiros (DPPC).</p>
+                            </div>
+                        </details>
+                    </article>
+
+                </div>
+
+                <!-- Estado vazio dos filtros -->
+                <div class="ext-empty" id="ext-empty" hidden>
+                    <i class="ri-search-line"></i>
+                    <p>Nenhuma ação de extensão encontrada com os filtros selecionados.</p>
+                </div>
+            </div>
         </section>
     </main>
 
@@ -79,7 +420,7 @@
             <span class="footer__copy">&copy; Copyright NicacioBasilio. Todos os direitos reservados.</span>
         </div>
     </footer>
-    
+
     <a href="#" class="scrollup" id="scroll-up"><i class="ri-arrow-up-line"></i></a>
     <script src="./assets/js/scrollreveal.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
