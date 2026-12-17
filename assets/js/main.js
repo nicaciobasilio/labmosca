@@ -120,6 +120,23 @@ themeButton.addEventListener('click', () => {
     localStorage.setItem('selected-icon', getCurrentIcon())
 })
 
+let swiperHero = new Swiper(".hero__swiper", {
+    loop: true,
+    speed: 700,
+    grabCursor: true,
+    autoplay: {
+        delay: 4000,
+        disableOnInteraction: false,
+    },
+    pagination: {
+        el: ".hero__swiper .swiper-pagination",
+        clickable: true,
+    },
+    navigation: {
+        nextEl: ".hero__swiper .swiper-button-next",
+        prevEl: ".hero__swiper .swiper-button-prev",
+    },
+});
 
 /*=============== CHANGE BACKGROUND HEADER ===============*/
 const scrollHeader = () =>{
