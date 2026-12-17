@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="./assets/images/LABMOSCA.svg">
+    <link rel="icon" type="image/svg+xml" href="./assets/images/Geral/LABMOSCA.svg">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
     <link rel="stylesheet" href="./assets/css/styles.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"/>
@@ -12,12 +12,12 @@
 </head>
 <body>
     <header class="header" id="header">
-    <nav class="nav container">
-        <a href="index.html" class="nav__logo">
-            <img src="./assets/images/LABMOSCA.svg" alt="Logo Labmosca" class="nav__logo-img logo-light">
-            <img src="./assets/images/LABMOSCA_BLACK.svg" alt="Logo Labmosca" class="nav__logo-img logo-dark">
-            Labmosca
-        </a>
+        <nav class="nav container">
+            <a href="index.html" class="nav__logo">
+                <img src="./assets/images/Geral/LABMOSCA.svg" alt="Logo Labmosca" class="nav__logo-img logo-light">
+                <img src="./assets/images/Geral/LABMOSCA_BLACK.svg" alt="Logo Labmosca" class="nav__logo-img logo-dark">
+                Labmosca
+            </a>
             <div class="nav__menu" id="nav-menu">
                 <ul class="nav__list grid">
                     <li class="nav__item"><a href="index.html" class="nav__link"><i class="ri-home-5-line"></i> Home</a></li>
@@ -39,94 +39,404 @@
     </header>
 
     <main class="main">
-        <section class="projects section" id="projects">
-            <h2 class="section__title">Notícias</h2>
-            <span class="section__subtitle">Meus trabalhos recentes</span>
+        <section class="news section" id="noticias">
+            <div class="news__container container section__border">
 
-            <div class="container section__border">
-                <h3 class="project__title">
-                    <i class="ri-code-line"></i> Desenvolvimento Web
-                </h3>
-                <div class="projects__container swiper">
-                    <div class="swiper-wrapper">
-                        <div class="projects__content swiper-slide">
-                            <img src="./assets/images/project_disney.png" alt="projeto disney" class="projects__img">
-                            <div>
-                                <span class="projects__subtitle"></span>
-                                <h1 class="projects__title">Landing Page Disney+ Clone</h1>
-                                <a target="_blank" href="https://clone-disneyplus-lqjz62tzf-nicaciobasilio.vercel.app/" class="projects__button">Ver mais <i class="ri-arrow-right-line"></i></a>
+                <!-- =============== LISTA DE NOTÍCIAS (CARDS HORIZONTAIS) =============== -->
+                <div id="news-list-view">
+                    <h2 class="section__title">Notícias</h2>
+                    <span class="section__subtitle">Eventos, defesas acadêmicas e novidades do Labmosca</span>
+
+                    <div class="news__list">
+                        <!-- Card 1: Visita do Embaixador do México e Reitor da UFRN -->
+                        <a href="#visita-embaixador-mexico" class="news-card" data-open-news="visita-embaixador-mexico">
+                            <div class="news-card__media">
+                                <img src="./assets/images/Noticias/Embaixador.png" alt="Visita do Embaixador do México no Brasil e do reitor da UFRN ao Labmosca" class="news-card__img news-card__img--top">
                             </div>
-                        </div>
-                        <div class="projects__content swiper-slide">
-                            <img src="./assets/images/project_calc.png" alt="projeto calc" class="projects__img">
-                            <div>
-                                <span class="projects__subtitle"></span>
-                                <h1 class="projects__title">Calculadora</h1>
-                                <a target="_blank" href="https://calc-js-two.vercel.app/" class="projects__button">Ver mais <i class="ri-arrow-right-line"></i></a>
+                            <div class="news-card__body">
+                                <div class="news-card__meta">
+                                    <span class="news-card__tag">Institucional</span>
+                                    <span class="news-card__datetime">
+                                        <i class="ri-calendar-line"></i> 17/12/2026
+                                        <i class="ri-time-line"></i> 12:10
+                                    </span>
+                                </div>
+                                <h3 class="news-card__title">Labmosca recebe visita do Embaixador do México no Brasil e do reitor da UFRN</h3>
+                                <p class="news-card__excerpt">
+                                    O encontro reuniu pesquisadores e autoridades para dialogar sobre pesquisas, atividades do laboratório e possibilidades de cooperação científica internacional.
+                                </p>
+                                <span class="news-card__cta">
+                                    Ler notícia <i class="ri-arrow-right-line"></i>
+                                </span>
                             </div>
-                        </div>
-                        <div class="projects__content swiper-slide">
-                            <img src="./assets/images/project_restaurant.png" alt="projeto restaurante" class="projects__img">
-                            <div>
-                                <span class="projects__subtitle"></span>
-                                <h1 class="projects__title">Página de Restaurante</h1>
-                                <a target="_blank" href="https://projeto-3-bootstrap-4feba2gem-nicaciobasilio.vercel.app/" class="projects__button">Ver mais <i class="ri-arrow-right-line"></i></a>
+                        </a>
+
+                        <!-- Card 2: Defesas de Monografias -->
+                        <a href="#defesas-tcc-2026" class="news-card" data-open-news="defesas-tcc-2026">
+                            <div class="news-card__media">
+                                <img src="./assets/images/Noticias/Defesas.png" alt="Artes de divulgação das defesas de monografias de Gabrielly, Juliana e Brian no Labmosca" class="news-card__img">
                             </div>
-                        </div>
-                        </div>
-                    <div class="swiper-button-next"><i class="ri-arrow-right-s-line"></i></div>
-                    <div class="swiper-button-prev"><i class="ri-arrow-left-s-line"></i></div>
-                    <div class="swiper-pagination"></div>
+                            <div class="news-card__body">
+                                <div class="news-card__meta">
+                                    <span class="news-card__tag">Defesas de TCC</span>
+                                    <span class="news-card__datetime">
+                                        <i class="ri-calendar-line"></i> 17/12/2026
+                                        <i class="ri-time-line"></i> 12:05
+                                    </span>
+                                </div>
+                                <h3 class="news-card__title">Defesas de monografias de integrantes do Labmosca em dezembro de 2026</h3>
+                                <p class="news-card__excerpt">
+                                    Confira os títulos, resumos e palavras-chave dos Trabalhos de Conclusão de Curso de Gabrielly Alves do Nascimento, Juliana de Oliveira Brito e Brian Campos Pedregal.
+                                </p>
+                                <span class="news-card__cta">
+                                    Ler notícia <i class="ri-arrow-right-line"></i>
+                                </span>
+                            </div>
+                        </a>
+
+                        <!-- Card 3: XXX CBE 2026 -->
+                        <a href="#cbe-2026" class="news-card" data-open-news="cbe-2026">
+                            <div class="news-card__media">
+                                <img src="./assets/images/Noticias/CBE.png" alt="Equipe do Labmosca no XXX Congresso Brasileiro de Entomologia em Recife" class="news-card__img news-card__img--top">
+                            </div>
+                            <div class="news-card__body">
+                                <div class="news-card__meta">
+                                    <span class="news-card__tag">Eventos</span>
+                                    <span class="news-card__datetime">
+                                        <i class="ri-calendar-line"></i> 17/12/2026
+                                        <i class="ri-time-line"></i> 12:00
+                                    </span>
+                                </div>
+                                <h3 class="news-card__title">Labmosca marca presença no XXX Congresso Brasileiro de Entomologia (CBE 2026)</h3>
+                                <p class="news-card__excerpt">
+                                    Integrantes do laboratório apresentaram 13 trabalhos em Recife–PE, reunindo pesquisas em morfometria, taxonomia, ecologia, redes tritróficas e biodiversidade.
+                                </p>
+                                <span class="news-card__cta">
+                                    Ler notícia <i class="ri-arrow-right-line"></i>
+                                </span>
+                            </div>
+                        </a>
+                    </div>
                 </div>
 
-                <h3 class="project__title">
-                    <i class="ri-layout-4-line"></i> UI/UX
-                </h3>
-                <div class="projects__container swiper">
-                    <div class="swiper-wrapper">
-                        <div class="projects__content swiper-slide">
-                            <img src="./assets/images/project_scroll.png" alt="projeto figma" class="projects__img">
-                            <div>
-                                <span class="projects__subtitle">Figma</span>
-                                <h1 class="projects__title">Página - carrossel interativo</h1>
-                                <a target="_blank" href="https://www.figma.com/proto/BqAt3zpPg3uc3Al08iY1jt/Untitled?node-id=1%3A47&scaling=scale-down&page-id=0%3A1" class="projects__button">Ver mais <i class="ri-arrow-right-line"></i></a>
+                <!-- =============== VISUALIZAÇÃO COMPLETA DA NOTÍCIA =============== -->
+                <div id="news-detail-view" hidden>
+                    <button type="button" class="news-back" data-close-news>
+                        <i class="ri-arrow-left-line"></i> Voltar para Notícias
+                    </button>
+
+                    <!-- ARTIGO 1: VISITA DO EMBAIXADOR E REITOR -->
+                    <article class="news-article" id="visita-embaixador-mexico" data-news-id="visita-embaixador-mexico" data-news-title="Labmosca recebe visita do Embaixador do México e do reitor da UFRN" hidden>
+                        <header class="news-article__header">
+                            <div class="news-card__meta">
+                                <span class="news-card__tag">Institucional</span>
+                                <span class="news-card__datetime">
+                                    <i class="ri-calendar-line"></i> Cadastrada em 17/12/2026
+                                    <i class="ri-time-line"></i> 12:10
+                                </span>
                             </div>
+                            <h2 class="news-article__title">Labmosca recebe visita do Embaixador do México no Brasil e do reitor da UFRN</h2>
+                        </header>
+
+                        <figure class="news-article__cover">
+                            <img src="./assets/images/Noticias/Embaixador.png" alt="Integrantes do Labmosca ao lado do Embaixador do México no Brasil, Carlos Eugenio García de Alba Zepeda, e do reitor da UFRN, José Daniel Diniz Melo" class="news-article__cover-img">
+                        </figure>
+
+                        <div class="news-article__content">
+                            <p>
+                                Recebemos a visita do Embaixador do México no Brasil, <strong>Carlos Eugenio García de Alba Zepeda</strong>, e do reitor da Universidade Federal do Rio Grande do Norte (UFRN), <strong>José Daniel Diniz Melo</strong>, nas dependências do Labmosca.
+                            </p>
+                            <p>
+                                Foi um momento de diálogo enriquecedor e acolhedor, no qual compartilhamos nossas pesquisas, atividades e perspectivas de atuação, além de conversarmos sobre possibilidades de futuros projetos científicos.
+                            </p>
+                            <p>
+                                Agradecemos pela visita e pela oportunidade de estreitar laços e abrir caminhos para novas colaborações! 🇲🇽🇧🇷
+                            </p>
                         </div>
-                        <div class="projects__content swiper-slide">
-                            <img src="./assets/images/project_login.png" alt="projeto login" class="projects__img">
-                            <div>
-                                <span class="projects__subtitle">Figma</span>
-                                <h1 class="projects__title">Página - Login</h1>
-                                <a target="_blank" href="https://www.figma.com/proto/yaDZXLHD9pWW7i3OQOFLrs/Login---Page?page-id=0%3A1&node-id=2%3A2&viewport=399%2C412%2C0.4&scaling=contain" class="projects__button">Ver mais <i class="ri-arrow-right-line"></i></a>
+                    </article>
+
+                    <!-- ARTIGO 2: DEFESAS DE MONOGRAFIAS -->
+                    <article class="news-article" id="defesas-tcc-2026" data-news-id="defesas-tcc-2026" data-news-title="Defesas de monografias do Labmosca em dezembro de 2026" hidden>
+                        <header class="news-article__header">
+                            <div class="news-card__meta">
+                                <span class="news-card__tag">Defesas de TCC</span>
+                                <span class="news-card__datetime">
+                                    <i class="ri-calendar-line"></i> Cadastrada em 17/12/2026
+                                    <i class="ri-time-line"></i> 12:05
+                                </span>
                             </div>
+                            <h2 class="news-article__title">Defesas de monografias de integrantes do Labmosca em dezembro de 2026</h2>
+                        </header>
+
+                        <div class="news-article__content">
+                            <p>
+                                Em dezembro de 2026, três orientandos do Laboratório de Moscas-das-Frutas (Labmosca) realizaram suas defesas de monografia sob orientação do <strong>Prof. Dr. João Maria Alencar de Souza</strong> e coorientação do <strong>Me. João Victor Nicacio Basílio</strong>. Confira abaixo os detalhes, o resumo e as palavras-chave de cada trabalho.
+                            </p>
                         </div>
+
+                        <div class="news-tcc__list">
+                            <!-- Gabrielly -->
+                            <section class="news-tcc__item">
+                                <div class="news-tcc__media">
+                                    <img src="./assets/images/Noticias/Defesa_Gabrielly.png" alt="Cartaz da defesa de monografia de Gabrielly Alves do Nascimento" class="news-tcc__img">
+                                </div>
+                                <div class="news-tcc__body">
+                                    <span class="news-tcc__author"><i class="ri-user-line"></i> Gabrielly Alves do Nascimento</span>
+                                    <h3 class="news-tcc__title">
+                                        A ARQUITETURA MORFOLÓGICA DO DIMORFISMO SEXUAL EM <em>Ptecticus testaceus</em> (Fabricius, 1805) (DIPTERA: STRATIOMYIDAE): PERSPECTIVAS DA MORFOMETRIA LINEAR
+                                    </h3>
+                                    <p class="news-tcc__info">
+                                        <span><i class="ri-calendar-line"></i> 07 de dezembro de 2026, 16h</span>
+                                        <span><i class="ri-map-pin-line"></i> Ambiente virtual</span>
+                                    </p>
+                                    <h4 class="news-tcc__label">Resumo</h4>
+                                    <p class="news-tcc__abstract">
+                                        A família Stratiomyidae desempenha um papel ecológico fundamental na decomposição de matéria orgânica; contudo, a caracterização taxonômica de sua variação morfológica tem se limitado a descrições qualitativas. Este estudo teve como objetivo avaliar e quantificar o dimorfismo sexual somático e alar na mosca-soldado <em>Ptecticus testaceus</em> (Fabricius, 1805), mediante uma abordagem de morfometria linear multivariada. Espécimes adultos foram obtidos a partir de pupários desenvolvidos em frutos em decomposição de <em>Mangifera indica</em> L., coletados no Parque Estadual Dunas de Natal, Rio Grande do Norte. Foram mensuradas 16 variáveis bidimensionais abrangendo a cápsula cefálica, o tórax, as pernas e as asas de 118 espécimes (64 fêmeas e 54 machos). A precisão métrica foi validada por análises de repetibilidade (R &gt; 0,998). A desvinculação estatística entre tamanho e forma (<em>shape</em>) foi executada através de testes univariados (Teste t de Student), Análise Multivariada de Covariância (MANCOVA), regressões alométricas de Eixo Maior Reduzido (SMA), testes de modularidade (Coeficiente RV) e ordenações multivariadas (PCA e DFA). Os resultados demonstraram que, na população amostrada, a diferenciação fenotípica entre os sexos é determinada principalmente pelo tamanho corporal absoluto, com machos consistentemente maiores que as fêmeas. Esse viés de crescimento masculino sugere um padrão atípico para dípteros, possivelmente associado à competição intrassexual. O dimorfismo de forma isolado do tamanho restringiu-se ao comprimento torácico e aos segmentos proximais das pernas posteriores (fêmur e tíbia). Por outro lado, as estruturas cefálicas e a asa mantiveram isometria morfológica, o que pode refletir canalização desenvolvimental associada às demandas de voo. De forma inédita para o grupo, identificou-se uma arquitetura de integração fenotípica sexualmente dimórfica: as fêmeas apresentaram alta modularidade entre os compartimentos cefálico e locomotor, enquanto machos exibiram forte integração morfológica global. A análise multivariada da forma pura indicou semelhança estrutural entre os sexos na espécie, com ampla sobreposição espacial na PCA e baixa acurácia preditiva de classificação sexual na DFA (60,0%). Conclui-se que o dimorfismo sexual em <em>P. testaceus</em> é um fenômeno de escala corporal absoluta aliado às remodelações funcionais restritas ao tórax e às pernas posteriores. O estudo fornece a primeira caracterização quantitativa estrutural para a subfamília Sarginae, preenchendo lacunas metodológicas e permitindo o uso de medidas lineares como ferramenta complementar de sexagem em laboratório, especialmente na triagem de material entomológico seco ou com abdome danificado.
+                                    </p>
+                                    <div class="news-tcc__keywords">
+                                        <strong><i class="ri-price-tag-3-line"></i> Palavras-chave:</strong> Alometria; Seleção sexual; Variação morfológica; Análise multivariada.
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Juliana -->
+                            <section class="news-tcc__item">
+                                <div class="news-tcc__media">
+                                    <img src="./assets/images/Noticias/Defesa_Juliana.png" alt="Cartaz da defesa de monografia de Juliana de Oliveira Brito" class="news-tcc__img">
+                                </div>
+                                <div class="news-tcc__body">
+                                    <span class="news-tcc__author"><i class="ri-user-line"></i> Juliana de Oliveira Brito</span>
+                                    <h3 class="news-tcc__title">
+                                        MORFOMETRIA GEOMÉTRICA DA VENAÇÃO ALAR EM ESPÉCIES DE <em>Anastrepha</em> Schiner, 1868 (DIPTERA: TEPHRITIDAE) NO RIO GRANDE DO NORTE, BRASIL: DIFERENCIAÇÃO INTERESPECÍFICA, DIMORFISMO SEXUAL E VARIAÇÃO GEOGRÁFICA
+                                    </h3>
+                                    <p class="news-tcc__info">
+                                        <span><i class="ri-calendar-line"></i> 09 de dezembro de 2026, 09h</span>
+                                        <span><i class="ri-map-pin-line"></i> Ambiente virtual</span>
+                                    </p>
+                                    <h4 class="news-tcc__label">Resumo</h4>
+                                    <p class="news-tcc__abstract">
+                                        O presente estudo avalia a eficácia da morfometria geométrica da venação alar na diferenciação de <em>Anastrepha fraterculus</em>, <em>A. sororcula</em> e <em>A. zenildae</em> no estado do Rio Grande do Norte, investiga o dimorfismo sexual na forma das asas e examina a variação geográfica entre populações de <em>A. sororcula</em> provenientes da Caatinga e da Mata Atlântica. Para tanto, analisam-se 256 espécimes adultos obtidos de frutos de goiaba-vermelha (<em>Psidium guajava</em>) coletados no Campus da UFRN (Natal), na Mata do Jiqui (Parnamirim) e na Serra do Cajueiro (Florânia), distribuídos entre <em>A. sororcula</em> (n = 128; 64 por localidade, com 32 fêmeas e 32 machos em cada), <em>A. fraterculus</em> (n = 64; 32 fêmeas e 32 machos) e <em>A. zenildae</em> (n = 64; 32 fêmeas e 32 machos). Cada asa direita passa por fotografia em duplicata e dupla digitalização de 18 marcos anatômicos homólogos (1.024 observações), avaliando-se a repetibilidade por Análise de Variância de Procrustes hierárquica, a variação exploratória por Análise de Componentes Principais (PCA), a covariação entre tamanho e forma por regressão multivariada agrupada dentro dos subgrupos (10.000 permutações) e a estruturação dos resíduos livres de alometria por Análises de Função Discriminante (DFA) e Análises de Variáveis Canónicas (CVA). Os resultados evidenciam elevada repetibilidade metodológica, com predominância da variação biológica individual sobre os erros experimentais (99,997% da soma dos quadrados do tamanho do centroide e 91,21% da forma alar; p &lt; 0,0001). A regressão alométrica mostra relação significativa entre tamanho do centroide e forma (p &lt; 0,0001), mas explica apenas 5,47% da variação da forma dentro dos grupos, identificando-se ainda duas faixas de tamanho do centroide (4,5–7,5 e 11,0–16,5) associadas a diferenças de resolução espacial entre lotes de imagens. Sobre os resíduos livres de alometria, a CVA confirma diferenciação morfológica significativa entre as três espécies (p &lt; 0,0001; CV1 = 87,24% e CV2 = 12,76%), associada sobretudo ao posicionamento das nervuras transversais centrais e da região costal. A comparação geográfica entre populações de <em>A. sororcula</em> da Caatinga e da Mata Atlântica não revela divergência significativa na forma média das asas (distância de Procrustes = 0,0056, p = 0,1983; distância de Mahalanobis = 0,7672, p = 0,9947; validação cruzada de 34,38%). Já os contrastes sexuais indicam dimorfismo significativo em <em>A. zenildae</em> (Procrustes = 0,0130, p = 0,0064; Mahalanobis = 3,0286, p = 0,0127) e em <em>A. sororcula</em> no conjunto total (Procrustes = 0,0110, p &lt; 0,0001; Mahalanobis = 2,2427, p &lt; 0,0001) e em ambas as localidades, com maior magnitude na Serra do Cajueiro, ao passo que em <em>A. fraterculus</em> a significância ocorre apenas na distância de Procrustes (0,0094, p = 0,0078) e não na de Mahalanobis (2,6291, p = 0,0611), com estreitamento relativo das regiões apical e costal das asas nos machos. Conclui-se que a morfometria geométrica da venação alar constitui uma ferramenta complementar útil para a diferenciação interespecífica e para a análise do dimorfismo sexual em ambos os sexos, embora exija cautela na interpretação de <em>A. fraterculus</em> e deva ser integrada a abordagens moleculares e amostragens mais amplas em estudos futuros.
+                                    </p>
+                                    <div class="news-tcc__keywords">
+                                        <strong><i class="ri-price-tag-3-line"></i> Palavras-chave:</strong> moscas-das-frutas; <em>Psidium guajava</em>; análise de variáveis canônicas; análise de função discriminante; alometria.
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Brian -->
+                            <section class="news-tcc__item">
+                                <div class="news-tcc__media">
+                                    <img src="./assets/images/Noticias/Defesa_Brian.png" alt="Cartaz da defesa de monografia de Brian Campos Pedregal" class="news-tcc__img">
+                                </div>
+                                <div class="news-tcc__body">
+                                    <span class="news-tcc__author"><i class="ri-user-line"></i> Brian Campos Pedregal</span>
+                                    <h3 class="news-tcc__title">
+                                        REGISTROS FÓSSEIS DE TEPHRITIDAE: UMA REVISÃO INTEGRATIVA
+                                    </h3>
+                                    <p class="news-tcc__info">
+                                        <span><i class="ri-calendar-line"></i> 09 de dezembro de 2026, 14h</span>
+                                        <span><i class="ri-map-pin-line"></i> LABINFO – Centro de Biociências UFRN</span>
+                                    </p>
+                                    <h4 class="news-tcc__label">Resumo</h4>
+                                    <p class="news-tcc__abstract">
+                                        A família Tephritidae, conhecida por conter as moscas-das-frutas verdadeiras é uma das famílias mais importantes dentro de Diptera devido ao parasitismo de frutas ser essencial para o seu ciclo de vida, o que as tornam pragas de alta relevância para a agricultura mundial e um grupo fundamental para a compreensão da coevolução entre insetos e angiospermas. Este trabalho realizou uma revisão bibliográfica seguindo o protocolo PRISMA, realizando uma pesquisa em 8 bases de dados distintas (Google Scholar, SciELO, CAPES, Scopus, Web of Science, Science Direct, Springer e Paleontologia Electronica), selecionando apenas os materiais relevantes na área de pesquisa de fósseis de Tephritidae, juntamente com a aplicação dos métodos <em>Backwards Snowballing</em> e <em>Forward Snowballing</em>, com revisão dos materiais aprovados pelos critérios de inclusão feita por três bases de IA diferentes (Claude, Chat GPT e Google Gemini) para avaliação de risco de viés. Foram obtidos 717 registros com a pesquisa inicial, sendo 5 aprovados. O método de <em>Backwards Snowballing</em> obteve 535 registros com 4 aprovados e <em>Forward Snowballing</em> obteve 160 registros com 2 aprovados. Não foram identificados resultados novos com as IAs, com 11 materiais aprovados no final da revisão. Os resultados demonstraram a presença de 9 espécies no registro fóssil, sendo <em>Trirhithrum</em> sp. (Freidberg, 1991), <em>Tephritis antiqua</em> (Heer, 1849), <em>Pseudacidia clotho</em> (Korneyev, 1982), <em>Protortalotrypeta grimaldii</em> (Norrbom, 1994), <em>Ceratodacus priscus</em> (Norrbom &amp; Condon, 1999), <em>Problepharoneura antiqua</em> (Norrbom &amp; Condon, 1999), <em>Tephritis sophus</em> (Gentilini, 2006), <em>Mioacinia adriatica</em> (Gentilini, 2006) espécies extintas, com <em>Ceratitis rosa</em> (Freidberg, 1991) se tratando da única espécie ainda existente. Poucos trabalhos foram realizados nos fósseis deste grupo, com apenas uma revisão sendo realizada para os fósseis de Tephritidae da Europa e trabalhos sobre fósseis de insetos que incluem esta família sendo incompletos devido a sua natureza desatualizada ou espécies ausentes. Assim, este trabalho foi capaz de realizar a primeira revisão sistemática de todo o registro fóssil de Tephritidae, servindo de base para pesquisas futuras realizadas sobre esta família e eventuais descrições de novos fósseis.
+                                    </p>
+                                    <div class="news-tcc__keywords">
+                                        <strong><i class="ri-price-tag-3-line"></i> Palavras-chave:</strong> Paleontologia; Paleoentomologia; Mosca-das-frutas; Âmbar; Fóssil de compressão.
+                                    </div>
+                                </div>
+                            </section>
                         </div>
-                    <div class="swiper-button-next"><i class="ri-arrow-right-s-line"></i></div>
-                    <div class="swiper-button-prev"><i class="ri-arrow-left-s-line"></i></div>
-                    <div class="swiper-pagination"></div>
+                    </article>
+
+                    <!-- ARTIGO 3: XXX CBE 2026 -->
+                    <article class="news-article" id="cbe-2026" data-news-id="cbe-2026" data-news-title="Labmosca no XXX Congresso Brasileiro de Entomologia (CBE 2026)" hidden>
+                        <header class="news-article__header">
+                            <div class="news-card__meta">
+                                <span class="news-card__tag">Eventos</span>
+                                <span class="news-card__datetime">
+                                    <i class="ri-calendar-line"></i> Cadastrada em 17/12/2026
+                                    <i class="ri-time-line"></i> 12:00
+                                </span>
+                            </div>
+                            <h2 class="news-article__title">Labmosca marca presença no XXX Congresso Brasileiro de Entomologia (CBE 2026)</h2>
+                        </header>
+
+                        <figure class="news-article__cover">
+                            <img src="./assets/images/Noticias/CBE.png" alt="Integrantes da delegação da UFRN e do Labmosca reunidos no XXX Congresso Brasileiro de Entomologia em Recife" class="news-article__cover-img">
+                        </figure>
+
+                        <div class="news-article__content">
+                            <p>
+                                A equipe do Laboratório de Moscas-das-Frutas (Labmosca) participou do <strong>XXX Congresso Brasileiro de Entomologia (CBE 2026)</strong>, promovido pela Sociedade Entomológica do Brasil (SEB) em Recife–PE, entre os dias 19 e 23 de novembro de 2026.
+                            </p>
+                            <p>
+                                Durante o congresso, sete pesquisadores e estudantes vinculados ao laboratório apresentaram <strong>13 trabalhos científicos</strong>, abrangendo morfometria linear e geométrica, chaves pictóricas ilustradas, distribuição espacial, razão sexual, novos registros de plantas hospedeiras, ecologia de Stratiomyidae e Nitidulidae, além de redes de interação tritrófica envolvendo moscas-das-frutas (Tephritidae) e parasitoides (Braconidae) no Rio Grande do Norte.
+                            </p>
+                        </div>
+
+                        <section class="news-works">
+                            <h3 class="news-works__heading">
+                                <i class="ri-file-text-line"></i> Trabalhos Apresentados no XXX Congresso Brasileiro de Entomologia (CBE 2026) – Recife/PE
+                            </h3>
+
+                            <div class="news-works__grid">
+                                <div class="news-works__group">
+                                    <h4 class="news-works__author"><i class="ri-user-line"></i> João Víctor Nicacio Basílio</h4>
+                                    <ul class="news-works__list">
+                                        <li>Avaliação do Dimorfismo Sexual em <em>Anastrepha macrura</em> Hendel, 1914 (Diptera: Tephritidae) por Meio de Morfometria Linear e Geométrica</li>
+                                        <li>Distribuição Espacial e Diversidade de Moscas-das-Frutas (Diptera: Tephritidae) no Estado do Rio Grande do Norte, Brasil</li>
+                                    </ul>
+                                </div>
+
+                                <div class="news-works__group">
+                                    <h4 class="news-works__author"><i class="ri-user-line"></i> Andryeli Jeniffer dos Santos Oliveira</h4>
+                                    <ul class="news-works__list">
+                                        <li>Primeiro registro de <em>Dictyotrypeta</em> Hendel, 1914 para o Nordeste do Brasil e novas associações hospedeiras em simpatria com <em>Tomoplagia</em> Coquillett, 1910 (Diptera: Tephritidae)</li>
+                                        <li>Disparidade na razão sexual de moscas-das-frutas (Diptera: Tephritidae) no Rio Grande do Norte: viés de captura ou manipulação por endossimbiontes?</li>
+                                    </ul>
+                                </div>
+
+                                <div class="news-works__group">
+                                    <h4 class="news-works__author"><i class="ri-user-line"></i> Márcia Vitória Fernandes Ferreira</h4>
+                                    <ul class="news-works__list">
+                                        <li>Chave pictórica ilustrada como ferramenta parataxonômica no treinamento para identificação de fêmeas de <em>Anastrepha</em> Schiner, 1868 (Diptera: Tephritidae)</li>
+                                        <li>Diversidade e interações ecológicas de Stratiomyidae (Diptera) no Rio Grande do Norte, Brasil</li>
+                                    </ul>
+                                </div>
+
+                                <div class="news-works__group">
+                                    <h4 class="news-works__author"><i class="ri-user-line"></i> Samara Soares Pires Xavier</h4>
+                                    <ul class="news-works__list">
+                                        <li>Novos registros de plantas hospedeiras para o desenvolvimento larval de <em>Lobiopa insularis</em> (Castelnau, 1840) (Coleoptera: Nitidulidae) no Brasil</li>
+                                    </ul>
+                                </div>
+
+                                <div class="news-works__group">
+                                    <h4 class="news-works__author"><i class="ri-user-line"></i> Gabrielly Alves do Nascimento</h4>
+                                    <ul class="news-works__list">
+                                        <li>Sincronia fenológica e nicho temporal restrito de Tefritídeos especialistas (Diptera: Tephritidae) em remanescentes de Mata Atlântica no Rio Grande do Norte</li>
+                                        <li>A arquitetura morfológica do dimorfismo sexual em <em>Ptecticus testaceus</em> (Fabricius, 1805) (Diptera: Stratiomyidae): perspectivas da morfometria linear e geométrica</li>
+                                    </ul>
+                                </div>
+
+                                <div class="news-works__group">
+                                    <h4 class="news-works__author"><i class="ri-user-line"></i> Pedro Vitor Carvalho Ferreira da Silva</h4>
+                                    <ul class="news-works__list">
+                                        <li>A Caatinga como barreira ecológica: ocorrência e estabilidade faunística de espécies raras de <em>Anastrepha</em> Schiner, 1868 (Diptera: Tephritidae) no semiárido potiguar</li>
+                                        <li>Diversidade, distribuição e interações tritróficas de Braconidae (Hymenoptera) associados a moscas-das-frutas (Diptera: Tephritidae) no Rio Grande do Norte</li>
+                                    </ul>
+                                </div>
+
+                                <div class="news-works__group">
+                                    <h4 class="news-works__author"><i class="ri-user-line"></i> Mateus Amaral da Silva</h4>
+                                    <ul class="news-works__list">
+                                        <li>Redes de Interação Tritrófica no Parque Estadual Dunas do Natal: Moscas-das-Frutas (Diptera: Tephritidae), Vespas Parasitóides (Braconidae) e Plantas Hospedeiras</li>
+                                        <li>Novos registros de plantas hospedeiras e parasitoides (Hymenoptera: Braconidae) para moscas-das-frutas (Diptera: Tephritidae) em restinga urbana no Nordeste brasileiro</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Carrossel de fotos do CBE -->
+                        <section class="news-gallery">
+                            <h3 class="news-gallery__title"><i class="ri-image-line"></i> Registros do evento</h3>
+
+                            <div class="news-gallery__swiper swiper" id="cbe-swiper">
+                                <div class="swiper-wrapper">
+                                    <div class="swiper-slide news-gallery__slide">
+                                        <div class="news-gallery__frame">
+                                            <img src="./assets/images/Noticias/CBE.png" alt="Equipe do Labmosca e da UFRN no estande da SEB durante o XXX CBE 2026" class="news-gallery__img">
+                                        </div>
+                                        <p class="news-gallery__caption">Delegação do Labmosca/UFRN no estande da Sociedade Entomológica do Brasil (SEB) durante o XXX CBE 2026.</p>
+                                    </div>
+
+                                    <div class="swiper-slide news-gallery__slide">
+                                        <div class="news-gallery__frame">
+                                            <img src="./assets/images/Noticias/CBE_Nicacio.png" alt="João Víctor Nicacio Basílio ao lado de seu pôster no XXX CBE 2026" class="news-gallery__img">
+                                        </div>
+                                        <p class="news-gallery__caption">João Víctor Nicacio Basílio apresentando pôster sobre dimorfismo sexual em <em>Anastrepha macrura</em>.</p>
+                                    </div>
+
+                                    <div class="swiper-slide news-gallery__slide">
+                                        <div class="news-gallery__frame">
+                                            <img src="./assets/images/Noticias/CBE_Mateus.png" alt="Mateus Amaral da Silva entre seus dois pôsteres no XXX CBE 2026" class="news-gallery__img">
+                                        </div>
+                                        <p class="news-gallery__caption">Mateus Amaral da Silva apresentando estudos de redes tritróficas e novos registros no Parque Estadual Dunas de Natal.</p>
+                                    </div>
+
+                                    <div class="swiper-slide news-gallery__slide">
+                                        <div class="news-gallery__frame">
+                                            <img src="./assets/images/Noticias/CBE_Marcia.png" alt="Márcia Vitória Fernandes Ferreira ao lado de seu pôster sobre a chave pictórica de Anastrepha" class="news-gallery__img">
+                                        </div>
+                                        <p class="news-gallery__caption">Márcia Vitória Fernandes Ferreira apresentando a chave pictórica ilustrada para fêmeas de <em>Anastrepha</em>.</p>
+                                    </div>
+
+                                    <div class="swiper-slide news-gallery__slide">
+                                        <div class="news-gallery__frame">
+                                            <img src="./assets/images/Noticias/CBE_Pedro.png" alt="Pedro Vitor Carvalho Ferreira da Silva ao lado de seu pôster sobre espécies raras de Anastrepha na Caatinga" class="news-gallery__img">
+                                        </div>
+                                        <p class="news-gallery__caption">Pedro Vitor Carvalho Ferreira da Silva apresentando pôster sobre espécies raras de <em>Anastrepha</em> no semiárido potiguar.</p>
+                                    </div>
+
+                                    <div class="swiper-slide news-gallery__slide">
+                                        <div class="news-gallery__frame">
+                                            <img src="./assets/images/Noticias/CBE_Gaby.png" alt="Gabrielly Alves do Nascimento durante o XXX CBE 2026" class="news-gallery__img">
+                                        </div>
+                                        <p class="news-gallery__caption">Gabrielly Alves do Nascimento durante o XXX Congresso Brasileiro de Entomologia (CBE 2026).</p>
+                                    </div>
+                                </div>
+
+                                <div class="swiper-button-next"><i class="ri-arrow-right-s-line"></i></div>
+                                <div class="swiper-button-prev"><i class="ri-arrow-left-s-line"></i></div>
+                                <div class="swiper-pagination"></div>
+                            </div>
+                        </section>
+                    </article>
+
+                    <div class="news-detail__footer">
+                        <button type="button" class="news-back" data-close-news>
+                            <i class="ri-arrow-left-line"></i> Voltar para todas as notícias
+                        </button>
+                    </div>
                 </div>
+
             </div>
         </section>
     </main>
 
     <footer class="footer">
         <div class="footer__container container">
-            <h1 class="footer__title"></h1>
-            <p>Laboratório de Moscas-das-Frutas</p>
-            <ul class="footer__list">
-                <li><a href="index.html" class="footer__link">Home</a></li>
-                <li><a href="equipe.html" class="footer__link">Equipe</a></li>
-                <li><a href="projetos.html" class="footer__link">Projetos</a></li>
-            </ul>
+            <div class="footer__info">
+                <p class="footer__lab">Laboratório de Moscas-das-Frutas (Labmosca)</p>
+                <p>Departamento de Biologia Celular e Genética (DBG) — Centro de Biociências (CB)</p>
+                <p>Universidade Federal do Rio Grande do Norte (UFRN) — Campus Central, Natal–RN</p>
+                <p>Coordenação: Prof. Dr. João Maria Gomes Alencar de Souza</p>
+            </div>
+
+            <p class="footer__contact">
+                Contato: <a href="mailto:joao.maria.alencar@ufrn.br" class="footer__email">joao.maria.alencar@ufrn.br</a> | Ramal: 3424
+            </p>
+
             <ul class="footer__social">
-                <a href="https://www.linkedin.com/company/labmosca/" target="_blank" class="footer__social-link">
-                    <i class="ri-linkedin-box-line"></i>
-                </a>
-                <a href="https://www.instagram.com/labmosca/" target="_blank" class="footer__social-link">
-                    <i class="ri-instagram-line"></i>
-                </a>
+                <li>
+                    <a href="https://www.linkedin.com/company/labmosca/" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="LinkedIn do Labmosca">
+                        <i class="ri-linkedin-box-line"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.instagram.com/labmosca/" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="Instagram do Labmosca">
+                        <i class="ri-instagram-line"></i>
+                    </a>
+                </li>
             </ul>
-            <span class="footer__copy">&#169; Copyright NicacioBasilio. Todos os direitos reservados.</span>
+
+            <div class="footer__logos">
+                <img src="./assets/images/Geral/logo_escura.png" alt="Logos da UFRN, Centro de Biociências (CB) e DBG" class="footer__logos-img logo-light">
+                <img src="./assets/images/Geral/logo_clara.png" alt="Logos da UFRN, Centro de Biociências (CB) e DBG" class="footer__logos-img logo-dark">
+            </div>
+
+            <span class="footer__copy">&copy; Copyright NicacioBasilio. Todos os direitos reservados.</span>
         </div>
     </footer>
 
@@ -135,5 +445,115 @@
     <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <script src="./assets/js/main.js"></script>
+
+    <script>
+        (function () {
+            const listView = document.getElementById('news-list-view');
+            const detailView = document.getElementById('news-detail-view');
+            const articles = Array.from(document.querySelectorAll('.news-article'));
+            const openTriggers = document.querySelectorAll('[data-open-news]');
+            const closeTriggers = document.querySelectorAll('[data-close-news]');
+            const defaultTitle = document.title;
+            let cbeSwiper = null;
+
+            function initOrUpdateCbeSwiper() {
+                if (typeof Swiper === 'undefined') return;
+                const el = document.getElementById('cbe-swiper');
+                if (!el) return;
+
+                if (!cbeSwiper) {
+                    cbeSwiper = new Swiper('#cbe-swiper', {
+                        loop: true,
+                        spaceBetween: 20,
+                        autoHeight: false,
+                        navigation: {
+                            nextEl: '#cbe-swiper .swiper-button-next',
+                            prevEl: '#cbe-swiper .swiper-button-prev',
+                        },
+                        pagination: {
+                            el: '#cbe-swiper .swiper-pagination',
+                            clickable: true,
+                        },
+                        keyboard: {
+                            enabled: true,
+                        },
+                    });
+                } else {
+                    cbeSwiper.update();
+                }
+            }
+
+            function openNews(id, updateHash) {
+                const target = articles.find((a) => a.dataset.newsId === id);
+                if (!target) {
+                    closeNews(false);
+                    return;
+                }
+
+                listView.hidden = true;
+                detailView.hidden = false;
+
+                articles.forEach((article) => {
+                    article.hidden = article !== target;
+                });
+
+                document.title = `Labmosca - ${target.dataset.newsTitle}`;
+
+                if (updateHash && window.location.hash !== `#${id}`) {
+                    history.pushState(null, '', `#${id}`);
+                }
+
+                if (id === 'cbe-2026') {
+                    requestAnimationFrame(initOrUpdateCbeSwiper);
+                }
+
+                window.scrollTo({ top: 0, behavior: 'auto' });
+            }
+
+            function closeNews(updateHash) {
+                detailView.hidden = true;
+                listView.hidden = false;
+                articles.forEach((article) => {
+                    article.hidden = true;
+                });
+                document.title = defaultTitle;
+
+                if (updateHash && window.location.hash) {
+                    history.pushState(null, '', window.location.pathname + window.location.search);
+                }
+
+                window.scrollTo({ top: 0, behavior: 'auto' });
+            }
+
+            openTriggers.forEach((trigger) => {
+                trigger.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    openNews(trigger.dataset.openNews, true);
+                });
+            });
+
+            closeTriggers.forEach((btn) => {
+                btn.addEventListener('click', () => closeNews(true));
+            });
+
+            function syncFromHash() {
+                const hashId = window.location.hash.replace('#', '');
+                if (hashId) {
+                    openNews(hashId, false);
+                } else {
+                    closeNews(false);
+                }
+            }
+
+            window.addEventListener('hashchange', syncFromHash);
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && !detailView.hidden) {
+                    closeNews(true);
+                }
+            });
+
+            syncFromHash();
+        })();
+    </script>
 </body>
 </html>

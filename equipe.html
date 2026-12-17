@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="./assets/images/LABMOSCA.svg">
+    <link rel="icon" type="image/svg+xml" href="./assets/images/Geral/LABMOSCA.svg">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
     <link rel="stylesheet" href="./assets/css/styles.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"/>
@@ -12,12 +12,12 @@
 </head>
 <body>
     <header class="header" id="header">
-    <nav class="nav container">
-        <a href="index.html" class="nav__logo">
-            <img src="./assets/images/LABMOSCA.svg" alt="Logo Labmosca" class="nav__logo-img logo-light">
-            <img src="./assets/images/LABMOSCA_BLACK.svg" alt="Logo Labmosca" class="nav__logo-img logo-dark">
-            Labmosca
-        </a>
+        <nav class="nav container">
+            <a href="index.html" class="nav__logo">
+                <img src="./assets/images/Geral/LABMOSCA.svg" alt="Logo Labmosca" class="nav__logo-img logo-light">
+                <img src="./assets/images/Geral/LABMOSCA_BLACK.svg" alt="Logo Labmosca" class="nav__logo-img logo-dark">
+                Labmosca
+            </a>
             <div class="nav__menu" id="nav-menu">
                 <ul class="nav__list grid">
                     <li class="nav__item"><a href="index.html" class="nav__link"><i class="ri-home-5-line"></i> Home</a></li>
@@ -43,99 +43,285 @@
     </header>
 
     <main class="main">
-        <section class="skills section" id="skills">
+        <section class="team section" id="equipe">
             <h2 class="section__title">Equipe</h2>
-            <span class="section__subtitle">Pesquisadores e estagiários</span>
+            <span class="section__subtitle">Corpo docente, pós-graduandos e graduandos do Labmosca</span>
 
-            <div class="skills__container container grid section__border">
-                <div class="skills__content">
-                    <h3 class="skills__title">
-                        <i class="ri-braces-line"></i> Frontend Developer
+            <div class="team__container container section__border">
+                <!-- Corpo docente -->
+                <div class="team__group">
+                    <h3 class="team__group-title">
+                        <i class="ri-award-line"></i> Corpo docente
                     </h3>
 
-                    <div class="skills__info">
-                        <div class="skills__data">
-                            <div class="skills__blob"><img src="./assets/images/html-1.svg" alt="skills image"></div>
-                            <h3 class="skills__name">HTML</h3><span class="skills__subtitle">Avançado</span>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__blob"><img src="./assets/images/css-3.svg" alt="skills image"></div>
-                            <h3 class="skills__name">CSS</h3><span class="skills__subtitle">Avançado</span>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__blob"><img src="./assets/images/logo-javascript.svg" alt="skills image"></div>
-                            <h3 class="skills__name">JavaScript</h3><span class="skills__subtitle">Básico</span>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__blob"><img src="./assets/images/react-2.svg" alt="skills image"></div>
-                            <h3 class="skills__name">React</h3><span class="skills__subtitle">Básico</span>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__blob"><img src="./assets/images/git-icon.svg" alt="skills image"></div>
-                            <h3 class="skills__name">Git</h3><span class="skills__subtitle">Intermediário</span>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__blob"><img src="./assets/images/typescript-2.svg" alt="skills image"></div>
-                            <h3 class="skills__name">TypeScript</h3><span class="skills__subtitle">básico</span>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__blob"><img src="./assets/images/sass-1.svg" alt="skills image"></div>
-                            <h3 class="skills__name">SASS</h3><span class="skills__subtitle">Avançado</span>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__blob"><img src="./assets/images/less.svg" alt="skills image"></div>
-                            <h3 class="skills__name">Less</h3><span class="skills__subtitle">Intermediário</span>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__blob"><img src="./assets/images/gulp.svg" alt="skills image"></div>
-                            <h3 class="skills__name">Gulp</h3><span class="skills__subtitle">Avançado</span>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__blob"><img src="./assets/images/grunt.svg" alt="skills image"></div>
-                            <h3 class="skills__name">Grunt</h3><span class="skills__subtitle">Básico</span>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__blob"><img src="./assets/images/bootstrap-4.svg" alt="skills image"></div>
-                            <h3 class="skills__name">BootStrap</h3><span class="skills__subtitle">Intermediário</span>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__blob"><img src="./assets/images/jquery-4.svg" alt="skills image"></div>
-                            <h3 class="skills__name">JQuery</h3><span class="skills__subtitle">Básico</span>
-                        </div>
+                    <div class="team__grid">
+                        <!-- João Maria Alencar -->
+                        <article class="team__card">
+                            <div class="team__avatar">
+                                <img src="./assets/images/Equipe/pessoas/Docentes/JoaoMaria.png" alt="Prof. Dr. João Maria Alencar" class="team__avatar-img team__avatar-img--top">
+                            </div>
+                            <h4 class="team__name">Prof. Dr. João Maria Alencar</h4>
+                            <span class="team__role team__role--coord">Coordenador</span>
+                            <div class="team__links">
+                                <a href="https://sigaa.ufrn.br/sigaa/public/docente/portal.jsf?siape=350285" target="_blank" rel="noopener noreferrer" class="team__link" title="SIGAA" aria-label="Portal SIGAA de Prof. Dr. João Maria Alencar">
+                                    <img src="./assets/images/Equipe/Logos/Sigaa.png" alt="SIGAA">
+                                </a>
+                                <a href="http://lattes.cnpq.br/1062581153507907" target="_blank" rel="noopener noreferrer" class="team__link" title="Currículo Lattes" aria-label="Currículo Lattes de Prof. Dr. João Maria Alencar">
+                                    <img src="./assets/images/Equipe/Logos/Lattes.png" alt="Lattes">
+                                </a>
+                                <a href="mailto:joao.maria.alencar@ufrn.br" class="team__link" title="joao.maria.alencar@ufrn.br" aria-label="Enviar e-mail para Prof. Dr. João Maria Alencar">
+                                    <img src="./assets/images/Equipe/Logos/Gmail.png" alt="E-mail">
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Wagner Franco Molina -->
+                        <article class="team__card">
+                            <div class="team__avatar">
+                                <img src="./assets/images/Equipe/pessoas/Docentes/Wagner.png" alt="Prof. Dr. Wagner Franco Molina" class="team__avatar-img team__avatar-img--top">
+                            </div>
+                            <h4 class="team__name">Prof. Dr. Wagner Franco Molina</h4>
+                            <span class="team__role">Colaborador</span>
+                            <div class="team__links">
+                                <a href="https://sigaa.ufrn.br/sigaa/public/docente/portal.jsf?siape=1199139" target="_blank" rel="noopener noreferrer" class="team__link" title="SIGAA" aria-label="Portal SIGAA de Prof. Dr. Wagner Franco Molina">
+                                    <img src="./assets/images/Equipe/Logos/Sigaa.png" alt="SIGAA">
+                                </a>
+                                <a href="http://lattes.cnpq.br/8437464961129518" target="_blank" rel="noopener noreferrer" class="team__link" title="Currículo Lattes" aria-label="Currículo Lattes de Prof. Dr. Wagner Franco Molina">
+                                    <img src="./assets/images/Equipe/Logos/Lattes.png" alt="Lattes">
+                                </a>
+                                <a href="mailto:molinawf@yahoo.com.br" class="team__link" title="molinawf@yahoo.com.br" aria-label="Enviar e-mail para Prof. Dr. Wagner Franco Molina">
+                                    <img src="./assets/images/Equipe/Logos/Gmail.png" alt="E-mail">
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Anamaria Dal Molin -->
+                        <article class="team__card">
+                            <div class="team__avatar">
+                                <img src="./assets/images/Equipe/pessoas/Docentes/AnaMaria.png" alt="Profª. Drª. Anamaria Dal Molin" class="team__avatar-img team__avatar-img--anamaria">
+                            </div>
+                            <h4 class="team__name">Profª. Drª. Anamaria Dal Molin</h4>
+                            <span class="team__role">Colaboradora</span>
+                            <div class="team__links">
+                                <a href="https://sigaa.ufrn.br/sigaa/public/docente/portal.jsf?siape=3152261" target="_blank" rel="noopener noreferrer" class="team__link" title="SIGAA" aria-label="Portal SIGAA de Profª. Drª. Anamaria Dal Molin">
+                                    <img src="./assets/images/Equipe/Logos/Sigaa.png" alt="SIGAA">
+                                </a>
+                                <a href="http://lattes.cnpq.br/3998974987052314" target="_blank" rel="noopener noreferrer" class="team__link" title="Currículo Lattes" aria-label="Currículo Lattes de Profª. Drª. Anamaria Dal Molin">
+                                    <img src="./assets/images/Equipe/Logos/Lattes.png" alt="Lattes">
+                                </a>
+                                <a href="mailto:anamaria.dal.molin@ufrn.br" class="team__link" title="anamaria.dal.molin@ufrn.br" aria-label="Enviar e-mail para Profª. Drª. Anamaria Dal Molin">
+                                    <img src="./assets/images/Equipe/Logos/Gmail.png" alt="E-mail">
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Andros Tarouco Gianuca -->
+                        <article class="team__card">
+                            <div class="team__avatar">
+                                <img src="./assets/images/Equipe/pessoas/Docentes/Andros.png" alt="Prof. Dr. Andros Tarouco Gianuca" class="team__avatar-img team__avatar-img--lower">
+                            </div>
+                            <h4 class="team__name">Prof. Dr. Andros Tarouco Gianuca</h4>
+                            <span class="team__role">Colaborador</span>
+                            <div class="team__links">
+                                <a href="https://sigaa.ufrn.br/sigaa/public/docente/portal.jsf?siape=3060333" target="_blank" rel="noopener noreferrer" class="team__link" title="SIGAA" aria-label="Portal SIGAA de Prof. Dr. Andros Tarouco Gianuca">
+                                    <img src="./assets/images/Equipe/Logos/Sigaa.png" alt="SIGAA">
+                                </a>
+                                <a href="https://busca-cv-lattes.cnpq.br/curriculo/9747367811959611" target="_blank" rel="noopener noreferrer" class="team__link" title="Currículo Lattes" aria-label="Currículo Lattes de Prof. Dr. Andros Tarouco Gianuca">
+                                    <img src="./assets/images/Equipe/Logos/Lattes.png" alt="Lattes">
+                                </a>
+                                <a href="mailto:agianuca@hotmail.com" class="team__link" title="agianuca@hotmail.com" aria-label="Enviar e-mail para Prof. Dr. Andros Tarouco Gianuca">
+                                    <img src="./assets/images/Equipe/Logos/Gmail.png" alt="E-mail">
+                                </a>
+                            </div>
+                        </article>
                     </div>
                 </div>
 
-                <div class="skills__content">
-                    <h3 class="skills__title">
-                        <i class="ri-pantone-line"></i> Web Designer
+                <!-- Pós-graduandos -->
+                <div class="team__group">
+                    <h3 class="team__group-title">
+                        <i class="ri-book-open-line"></i> Pós-graduandos
                     </h3>
-                    <div class="skills__info">
-                        <div class="skills__data">
-                            <div class="skills__blob"><img src="./assets/images/figma-1.svg" alt="skills image"></div>
-                            <h3 class="skills__name">Figma</h3><span class="skills__subtitle">Básico</span>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__blob"><img src="./assets/images/adobe-photoshop-2.svg" alt="skills image"></div>
-                            <h3 class="skills__name">Photoshop</h3><span class="skills__subtitle">Intermediário</span>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__blob"><img src="./assets/images/premiere-pro-cc.svg" alt="skills image"></div>
-                            <h3 class="skills__name">Premiere Pro CC</h3><span class="skills__subtitle">Básico</span>
-                        </div>
-                    </div>
 
-                    <h3 class="skills__title back">
-                        <i class="ri-code-fill"></i> Backend Developer
+                    <div class="team__grid">
+                        <!-- João Victor Nicacio Basílio -->
+                        <article class="team__card">
+                            <div class="team__avatar">
+                                <img src="./assets/images/Equipe/pessoas/Pos-graduandos/Nicacio.png" alt="Me. João Victor Nicacio Basílio" class="team__avatar-img">
+                            </div>
+                            <h4 class="team__name">Me. João Victor Nicacio Basílio</h4>
+                            <span class="team__role">Doutorando</span>
+                            <div class="team__links">
+                                <a href="https://busca-cv-lattes.cnpq.br/curriculo/5495656410493902" target="_blank" rel="noopener noreferrer" class="team__link" title="Currículo Lattes" aria-label="Currículo Lattes de Me. João Victor Nicacio Basílio">
+                                    <img src="./assets/images/Equipe/Logos/Lattes.png" alt="Lattes">
+                                </a>
+                                <a href="mailto:nicaciobasilio@gmail.com" class="team__link" title="nicaciobasilio@gmail.com" aria-label="Enviar e-mail para Me. João Victor Nicacio Basílio">
+                                    <img src="./assets/images/Equipe/Logos/Gmail.png" alt="E-mail">
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Ronald Wictor Avelino de Lima -->
+                        <article class="team__card">
+                            <div class="team__avatar">
+                                <img src="./assets/images/Equipe/pessoas/Pos-graduandos/Ronald.png" alt="Ronald Wictor Avelino de Lima" class="team__avatar-img">
+                            </div>
+                            <h4 class="team__name">Ronald Wictor Avelino de Lima</h4>
+                            <span class="team__role">Mestrando</span>
+                            <div class="team__links">
+                                <a href="https://busca-cv-lattes.cnpq.br/curriculo/0910585665499249" target="_blank" rel="noopener noreferrer" class="team__link" title="Currículo Lattes" aria-label="Currículo Lattes de Ronald Wictor Avelino de Lima">
+                                    <img src="./assets/images/Equipe/Logos/Lattes.png" alt="Lattes">
+                                </a>
+                                <a href="mailto:ronald.avelino.718@ufrn.edu.br" class="team__link" title="ronald.avelino.718@ufrn.edu.br" aria-label="Enviar e-mail para Ronald Wictor Avelino de Lima">
+                                    <img src="./assets/images/Equipe/Logos/Gmail.png" alt="E-mail">
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Maria Eloisa Gomes Texeira Peixoto -->
+                        <article class="team__card">
+                            <div class="team__avatar">
+                                <img src="./assets/images/Equipe/pessoas/Pos-graduandos/Eloisa.png" alt="Maria Eloisa Gomes Texeira Peixoto" class="team__avatar-img">
+                            </div>
+                            <h4 class="team__name">Maria Eloisa Gomes Texeira Peixoto</h4>
+                            <span class="team__role">Mestranda</span>
+                            <div class="team__links">
+                                <a href="https://busca-cv-lattes.cnpq.br/curriculo/1673660652776189" target="_blank" rel="noopener noreferrer" class="team__link" title="Currículo Lattes" aria-label="Currículo Lattes de Maria Eloisa Gomes Texeira Peixoto">
+                                    <img src="./assets/images/Equipe/Logos/Lattes.png" alt="Lattes">
+                                </a>
+                                <a href="mailto:eloisa.teixeira.103@ufrn.edu.br" class="team__link" title="eloisa.teixeira.103@ufrn.edu.br" aria-label="Enviar e-mail para Maria Eloisa Gomes Texeira Peixoto">
+                                    <img src="./assets/images/Equipe/Logos/Gmail.png" alt="E-mail">
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Ludmille Espínola -->
+                        <article class="team__card">
+                            <div class="team__avatar">
+                                <img src="./assets/images/Equipe/pessoas/Pos-graduandos/Ludmille.png" alt="Meª. Ludmille Espínola" class="team__avatar-img">
+                            </div>
+                            <h4 class="team__name">Meª. Ludmille Espínola</h4>
+                            <span class="team__role">Doutoranda</span>
+                            <div class="team__links">
+                                <a href="https://busca-cv-lattes.cnpq.br/curriculo/7472960167899416" target="_blank" rel="noopener noreferrer" class="team__link" title="Currículo Lattes" aria-label="Currículo Lattes de Meª. Ludmille Espínola">
+                                    <img src="./assets/images/Equipe/Logos/Lattes.png" alt="Lattes">
+                                </a>
+                                <a href="mailto:ilud_e@hotmail.com" class="team__link" title="ilud_e@hotmail.com" aria-label="Enviar e-mail para Meª. Ludmille Espínola">
+                                    <img src="./assets/images/Equipe/Logos/Gmail.png" alt="E-mail">
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Graduandos -->
+                <div class="team__group">
+                    <h3 class="team__group-title">
+                        <i class="ri-flask-line"></i> Graduandos
                     </h3>
-                    <div class="skills__info">
-                        <div class="skills__data">
-                            <div class="skills__blob"><img src="./assets/images/java-4.svg" alt="skills image"></div>
-                            <h3 class="skills__name">Java</h3><span class="skills__subtitle">Básico</span>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__blob"><img src="./assets/images/nodejs-icon.svg" alt="skills image"></div>
-                            <h3 class="skills__name">NodeJS</h3><span class="skills__subtitle">Básico</span>
-                        </div>
+
+                    <div class="team__grid">
+                        <!-- Sara Crhistiny Medeiros -->
+                        <article class="team__card">
+                            <div class="team__avatar">
+                                <img src="./assets/images/Equipe/pessoas/Graduandos/Sara.png" alt="Sara Crhistiny Medeiros" class="team__avatar-img team__avatar-img--sara">
+                            </div>
+                            <h4 class="team__name">Sara Crhistiny Medeiros</h4>
+                            <span class="team__role">Extensão</span>
+                            <div class="team__links">
+                                <a href="https://lattes.cnpq.br/0452208303300097" target="_blank" rel="noopener noreferrer" class="team__link" title="Currículo Lattes" aria-label="Currículo Lattes de Sara Crhistiny Medeiros">
+                                    <img src="./assets/images/Equipe/Logos/Lattes.png" alt="Lattes">
+                                </a>
+                                <a href="mailto:saracrhistiny@gmail.com" class="team__link" title="saracrhistiny@gmail.com" aria-label="Enviar e-mail para Sara Crhistiny Medeiros">
+                                    <img src="./assets/images/Equipe/Logos/Gmail.png" alt="E-mail">
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Maria Vitória Teixeira -->
+                        <article class="team__card">
+                            <div class="team__avatar">
+                                <img src="./assets/images/Equipe/pessoas/Graduandos/Vitoria.png" alt="Maria Vitória Teixeira" class="team__avatar-img team__avatar-img--top">
+                            </div>
+                            <h4 class="team__name">Maria Vitória Teixeira</h4>
+                            <span class="team__role">Iniciação científica</span>
+                            <div class="team__links">
+                                <a href="https://busca-cv-lattes.cnpq.br/curriculo/6185208265099520" target="_blank" rel="noopener noreferrer" class="team__link" title="Currículo Lattes" aria-label="Currículo Lattes de Maria Vitória Teixeira">
+                                    <img src="./assets/images/Equipe/Logos/Lattes.png" alt="Lattes">
+                                </a>
+                                <a href="mailto:maria.vitoriateixeira@outlook.com" class="team__link" title="maria.vitoriateixeira@outlook.com" aria-label="Enviar e-mail para Maria Vitória Teixeira">
+                                    <img src="./assets/images/Equipe/Logos/Gmail.png" alt="E-mail">
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Pedro Vitor Carvalho -->
+                        <article class="team__card">
+                            <div class="team__avatar">
+                                <img src="./assets/images/Equipe/pessoas/Graduandos/Pedro.png" alt="Pedro Vitor Carvalho" class="team__avatar-img">
+                            </div>
+                            <h4 class="team__name">Pedro Vitor Carvalho</h4>
+                            <span class="team__role">Iniciação científica</span>
+                            <div class="team__links">
+                                <a href="http://lattes.cnpq.br/3588896901426421" target="_blank" rel="noopener noreferrer" class="team__link" title="Currículo Lattes" aria-label="Currículo Lattes de Pedro Vitor Carvalho">
+                                    <img src="./assets/images/Equipe/Logos/Lattes.png" alt="Lattes">
+                                </a>
+                                <a href="mailto:vitor.silva.100@ufrn.edu.br" class="team__link" title="vitor.silva.100@ufrn.edu.br" aria-label="Enviar e-mail para Pedro Vitor Carvalho">
+                                    <img src="./assets/images/Equipe/Logos/Gmail.png" alt="E-mail">
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Wesllen Dhenmyz Ferreira -->
+                        <article class="team__card">
+                            <div class="team__avatar">
+                                <img src="./assets/images/Equipe/pessoas/Graduandos/Wesllen.png" alt="Wesllen Dhenmyz Ferreira" class="team__avatar-img team__avatar-img--wesllen">
+                            </div>
+                            <h4 class="team__name">Wesllen Dhenmyz Ferreira</h4>
+                            <span class="team__role">Iniciação científica</span>
+                            <div class="team__links">
+                                <a href="https://lattes.cnpq.br/0980236896322637" target="_blank" rel="noopener noreferrer" class="team__link" title="Currículo Lattes" aria-label="Currículo Lattes de Wesllen Dhenmyz Ferreira">
+                                    <img src="./assets/images/Equipe/Logos/Lattes.png" alt="Lattes">
+                                </a>
+                                <a href="mailto:wdbf2003@gmail.com" class="team__link" title="wdbf2003@gmail.com" aria-label="Enviar e-mail para Wesllen Dhenmyz Ferreira">
+                                    <img src="./assets/images/Equipe/Logos/Gmail.png" alt="E-mail">
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Victor Paiva -->
+                        <article class="team__card">
+                            <div class="team__avatar">
+                                <img src="./assets/images/Equipe/pessoas/Graduandos/Victor.png" alt="Victor Paiva" class="team__avatar-img team__avatar-img--top">
+                            </div>
+                            <h4 class="team__name">Victor Paiva</h4>
+                            <span class="team__role">Iniciação científica</span>
+                            <div class="team__links">
+                                <a href="https://busca-cv-lattes.cnpq.br/curriculo/3828377155300460" target="_blank" rel="noopener noreferrer" class="team__link" title="Currículo Lattes" aria-label="Currículo Lattes de Victor Paiva">
+                                    <img src="./assets/images/Equipe/Logos/Lattes.png" alt="Lattes">
+                                </a>
+                                <a href="mailto:victor13paiva@gmail.com" class="team__link" title="victor13paiva@gmail.com" aria-label="Enviar e-mail para Victor Paiva">
+                                    <img src="./assets/images/Equipe/Logos/Gmail.png" alt="E-mail">
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Brian Campos Pedregal -->
+                        <article class="team__card">
+                            <div class="team__avatar">
+                                <img src="./assets/images/Equipe/pessoas/Graduandos/Brian.png" alt="Brian Campos Pedregal" class="team__avatar-img team__avatar-img--top">
+                            </div>
+                            <h4 class="team__name">Brian Campos Pedregal</h4>
+                            <span class="team__role">Estagiário</span>
+                            <div class="team__links">
+                                <a href="https://lattes.cnpq.br/4697224818506907" target="_blank" rel="noopener noreferrer" class="team__link" title="Currículo Lattes" aria-label="Currículo Lattes de Brian Campos Pedregal">
+                                    <img src="./assets/images/Equipe/Logos/Lattes.png" alt="Lattes">
+                                </a>
+                                <a href="mailto:brianpedregal20@gmail.com" class="team__link" title="brianpedregal20@gmail.com" aria-label="Enviar e-mail para Brian Campos Pedregal">
+                                    <img src="./assets/images/Equipe/Logos/Gmail.png" alt="E-mail">
+                                </a>
+                            </div>
+                        </article>
                     </div>
                 </div>
             </div>
@@ -144,25 +330,39 @@
 
     <footer class="footer">
         <div class="footer__container container">
-            <h1 class="footer__title"></h1>
-            <p>Laboratório de Moscas-das-Frutas</p>
-            <ul class="footer__list">
-                <li><a href="index.html" class="footer__link">Home</a></li>
-                <li><a href="equipe.html" class="footer__link">Equipe</a></li>
-                <li><a href="projetos.html" class="footer__link">Projetos</a></li>
-            </ul>
+            <div class="footer__info">
+                <p class="footer__lab">Laboratório de Moscas-das-Frutas (Labmosca)</p>
+                <p>Departamento de Biologia Celular e Genética (DBG) — Centro de Biociências (CB)</p>
+                <p>Universidade Federal do Rio Grande do Norte (UFRN) — Campus Central, Natal–RN</p>
+                <p>Coordenação: Prof. Dr. João Maria Gomes Alencar de Souza</p>
+            </div>
+
+            <p class="footer__contact">
+                Contato: <a href="mailto:joao.maria.alencar@ufrn.br" class="footer__email">joao.maria.alencar@ufrn.br</a> | Ramal: 3424
+            </p>
+
             <ul class="footer__social">
-                <a href="https://www.linkedin.com/company/labmosca/" target="_blank" class="footer__social-link">
-                    <i class="ri-linkedin-box-line"></i>
-                </a>
-                <a href="https://www.instagram.com/labmosca/" target="_blank" class="footer__social-link">
-                    <i class="ri-instagram-line"></i>
-                </a>
+                <li>
+                    <a href="https://www.linkedin.com/company/labmosca/" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="LinkedIn do Labmosca">
+                        <i class="ri-linkedin-box-line"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.instagram.com/labmosca/" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="Instagram do Labmosca">
+                        <i class="ri-instagram-line"></i>
+                    </a>
+                </li>
             </ul>
-            <span class="footer__copy">&#169; Copyright NicacioBasilio. Todos os direitos reservados.</span>
+
+            <div class="footer__logos">
+                <img src="./assets/images/Geral/logo_escura.png" alt="Logos da UFRN, Centro de Biociências (CB) e DBG" class="footer__logos-img logo-light">
+                <img src="./assets/images/Geral/logo_clara.png" alt="Logos da UFRN, Centro de Biociências (CB) e DBG" class="footer__logos-img logo-dark">
+            </div>
+
+            <span class="footer__copy">&copy; Copyright NicacioBasilio. Todos os direitos reservados.</span>
         </div>
     </footer>
-    
+
     <a href="#" class="scrollup" id="scroll-up"><i class="ri-arrow-up-line"></i></a>
     <script src="./assets/js/scrollreveal.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
