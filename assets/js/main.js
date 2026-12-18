@@ -2525,7 +2525,7 @@ if (contactForm) {
         contactMessage.textContent = 'Enviando mensagem...';
 
         // Cole aqui os seus 3 códigos reais do painel do EmailJS (emailjs.com)
-        emailjs.sendForm('SEU_SERVICE_ID', 'SEU_TEMPLATE_ID', '#contact-form', 'SUA_PUBLIC_KEY')
+        emailjs.sendForm('labmosca', 'template_labmosca', '#contact-form', 'd2-tBrzMQoIkswxPe')
             .then(() => {
                 contactMessage.style.color = '#188038';
                 contactMessage.textContent = 'Mensagem enviada com sucesso!';

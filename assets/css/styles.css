@@ -6453,3 +6453,13 @@ textarea.lab-form-input {
         height: 360px;
     }
 }
+
+#contact-message,
+.contact__message {
+    position: static !important;
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    text-align: center;
+}
