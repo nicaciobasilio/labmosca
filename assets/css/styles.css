@@ -6062,3 +6062,71 @@ body.dark-theme .pesq-tag {
         grid-template-columns: 1fr;
     }
 }
+
+.pesq-toolbar,
+.pesq-toolbar * {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.pesq-controls-row,
+.prod-controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    max-width: 100%;
+}
+
+.pesq-search-wrap {
+    position: relative;
+    flex: 1 1 220px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.pesq-search-wrap .pesq-input {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.prod-controls-row .pesq-select {
+    flex: 0 1 150px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.prod-controls-row .pesq-reset-btn {
+    flex: 0 0 auto;
+    max-width: 100%;
+}
+
+@media screen and (max-width: 600px) {
+    .pesq-controls-row,
+    .prod-controls-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pesq-search-wrap,
+    .prod-controls-row .pesq-select,
+    .prod-controls-row .pesq-reset-btn {
+        flex: 1 1 auto;
+        width: 100%;
+    }
+}
+
+.processos .container,
+.processos__container,
+.processos-grid {
+    box-sizing: border-box;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.processos-card {
+    box-sizing: border-box;
+    max-width: 100%;
+}

@@ -2055,7 +2055,7 @@ document.addEventListener("DOMContentLoaded", () => {
             nota: "Resumo simples em anais"
         },
         {
-            icone: "ri-presentation-line",
+            icone: "ri-slideshow-line",
             titulo: "Apresentação",
             descricao: "Exposição oral ou em pôster realizada durante um evento científico (congresso, simpósio ou encontro), podendo ou não gerar publicação em anais.",
             nota: "Comunicação ou pôster em evento"
@@ -2442,3 +2442,24 @@ document.addEventListener("DOMContentLoaded", () => {
         renderProducao();
     });
 })();
+const navMenu = document.getElementById("nav-menu");
+const navToggle = document.getElementById("nav-toggle");
+const navClose = document.getElementById("nav-close");
+
+if (navToggle && navMenu) {
+    navToggle.addEventListener("click", () => {
+        navMenu.classList.add("show-menu");
+    });
+}
+
+if (navClose && navMenu) {
+    navClose.addEventListener("click", () => {
+        navMenu.classList.remove("show-menu");
+    });
+}
+
+document.querySelectorAll(".nav__menu .nav__link").forEach((link) => {
+    link.addEventListener("click", () => {
+        if (navMenu) navMenu.classList.remove("show-menu");
+    });
+});
