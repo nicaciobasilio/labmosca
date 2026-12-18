@@ -2541,3 +2541,24 @@ if (contactForm) {
             });
     });
 }
+
+if (typeof Swiper !== "undefined" && document.querySelector(".hero__swiper")) {
+        new Swiper(".hero__swiper", {
+            slidesPerView: 1,
+            loop: true,
+            grabCursor: true,
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false, // continua girando após clique/arraste
+                pauseOnMouseEnter: true,     // pausa ao passar o mouse no desktop
+            },
+            navigation: {
+                nextEl: ".hero__swiper .swiper-button-next",
+                prevEl: ".hero__swiper .swiper-button-prev",
+            },
+            pagination: {
+                el: ".hero__swiper .swiper-pagination",
+                clickable: true,
+            },
+        });
+    }
