@@ -165,27 +165,6 @@
                                 ></textarea>
                             </div>
 
-                            <!-- Upload de arquivo customizado -->
-                            <div class="lab-form-group">
-                                <span class="lab-form-label">Anexo (opcional)</span>
-                                <input
-                                    type="file"
-                                    name="user_file"
-                                    id="contact-file"
-                                    class="lab-file-hidden"
-                                    accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt,.csv,.xlsx"
-                                >
-                                <div class="lab-file-box">
-                                    <label for="contact-file" class="lab-file-btn">
-                                        <i class="ri-attachment-2"></i> Escolher arquivo
-                                    </label>
-                                    <span class="lab-file-name" id="contact-file-name">Nenhum arquivo selecionado</span>
-                                    <button type="button" class="lab-file-clear" id="contact-file-clear" title="Remover arquivo" hidden>
-                                        <i class="ri-close-line"></i>
-                                    </button>
-                                </div>
-                            </div>
-
                             <p class="contact__message" id="contact-message"></p>
                             <button type="submit" class="lab-submit-btn">
                                 Enviar mensagem <i class="ri-arrow-right-up-line"></i>
@@ -241,7 +220,6 @@
     <!-- Atualiza o nome do arquivo selecionado no botão customizado -->
     <script>
         (function () {
-            const fileInput = document.getElementById('contact-file');
             const fileName = document.getElementById('contact-file-name');
             const clearBtn = document.getElementById('contact-file-clear');
             if (!fileInput || !fileName || !clearBtn) return;

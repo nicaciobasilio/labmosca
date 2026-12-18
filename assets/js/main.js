@@ -2389,7 +2389,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                 </div>`
                             )
                             .join("")}
-                       </div>`
+                        </div>`
                     : `<p>Os títulos e autores individuais deste evento não constam no recorte do Lattes enviado.</p>`;
 
                 prodModalBody.innerHTML = `
@@ -2529,15 +2529,7 @@ if (contactForm) {
             .then(() => {
                 contactMessage.style.color = '#188038';
                 contactMessage.textContent = 'Mensagem enviada com sucesso!';
-
                 contactForm.reset();
-                const fileName = document.getElementById('contact-file-name');
-                const clearBtn = document.getElementById('contact-file-clear');
-                if (fileName) {
-                    fileName.textContent = 'Nenhum arquivo selecionado';
-                    fileName.classList.remove('has-file');
-                }
-                if (clearBtn) clearBtn.hidden = true;
 
                 setTimeout(() => {
                     contactMessage.textContent = '';
