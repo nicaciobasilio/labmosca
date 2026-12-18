@@ -1,448 +1,2444 @@
-/*=============== SHOW MENU ===============*/
-const navMenu = document.getElementById('nav-menu'),
-    navToggle = document.getElementById('nav-toggle'),
-    navClose = document.getElementById('nav-close');
+/* =========================================================
+   LABMOSCA - DADOS E INTERATIVIDADE DA PÁGINA DE PESQUISA
+   Nota: CPFs dos membros foram omitidos para publicação (LGPD).
+   ========================================================= */
 
-/*===== MENU SHOW =====*/
-if (navToggle && navMenu) {
-    navToggle.addEventListener('click', () => {
-        navMenu.classList.add('show-menu');
-    });
-}
-
-/*===== MENU HIDDEN =====*/
-if (navClose && navMenu) {
-    navClose.addEventListener('click', () => {
-        navMenu.classList.remove('show-menu');
-    });
-}
-
-/*=============== REMOVE MENU MOBILE ===============*/
-const navLink = document.querySelectorAll('.nav__link');
-
-const linkAction = () => {
-    if (navMenu) {
-        navMenu.classList.remove('show-menu');
-    }
-};
-navLink.forEach((n) => n.addEventListener('click', linkAction));
-
-/*=============== SWIPER PROJECTS ===============*/
-let swiperProjects = null;
-if (typeof Swiper !== 'undefined' && document.querySelector('.projects__container')) {
-    swiperProjects = new Swiper('.projects__container', {
-        speed: 0, // Animação do carrossel desativada
-        loop: true,
-        spaceBetween: 24,
-
-        navigation: {
-            nextEl: '.swiper-button-next',
-            prevEl: '.swiper-button-prev',
-        },
-        pagination: {
-            el: '.swiper-pagination',
-        },
-        breakpoints: {
-            1200: {
-                slidesPerView: 2,
-                spaceBetween: -56,
-            },
-        },
-        mousewheel: true,
-        keyboard: true,
-    });
-}
-
-/*=============== SWIPER HERO ===============*/
-let swiperHero = null;
-if (typeof Swiper !== 'undefined' && document.querySelector('.hero__swiper')) {
-    swiperHero = new Swiper('.hero__swiper', {
-        loop: true,
-        speed: 700,
-        grabCursor: true,
-        autoplay: {
-            delay: 4000,
-            disableOnInteraction: false,
-        },
-        pagination: {
-            el: '.hero__swiper .swiper-pagination',
-            clickable: true,
-        },
-        navigation: {
-            nextEl: '.hero__swiper .swiper-button-next',
-            prevEl: '.hero__swiper .swiper-button-prev',
-        },
-    });
-}
-
-/*=============== EMAIL JS ===============*/
-const contactForm = document.getElementById('contact-form'),
-    contactName = document.getElementById('contact-name'),
-    contactEmail = document.getElementById('contact-email'),
-    contactProject = document.getElementById('contact-project'),
-    contactMessage = document.getElementById('contact-message');
-
-const sendEmail = (e) => {
-    e.preventDefault();
-
-    if (contactName.value === '' || contactEmail.value === '' || contactProject.value === '') {
-        contactMessage.classList.remove('color-blue');
-        contactMessage.classList.add('color-red');
-        contactMessage.textContent = 'Preencha todos os campos 📩';
-    } else {
-        emailjs
-            .sendForm('service_kwfa03o', 'template_ameobvn', '#contact-form', 'TVb8xwIShsRaRy9Gh')
-            .then(
-                () => {
-                    contactMessage.classList.remove('color-red');
-                    contactMessage.classList.add('color-blue');
-                    contactMessage.textContent = 'Mensagem enviada ✅';
-                    setTimeout(() => {
-                        contactMessage.textContent = '';
-                    }, 5000);
-                },
-                (error) => {
-                    console.error('Erro no envio via EmailJS:', error);
-                    alert('Opa! Algo deu errado, tente novamente...');
-                }
-            );
-
-        contactName.value = '';
-        contactEmail.value = '';
-        contactProject.value = '';
-    }
-};
-
-if (contactForm) {
-    contactForm.addEventListener('submit', sendEmail);
-}
-
-/*=============== SCROLL UP ===============*/
-const scrollUp = () => {
-    const scrollUpEl = document.getElementById('scroll-up');
-    if (scrollUpEl) {
-        window.scrollY >= 350
-            ? scrollUpEl.classList.add('show-scroll')
-            : scrollUpEl.classList.remove('show-scroll');
-    }
-};
-window.addEventListener('scroll', scrollUp);
-
-/*=============== CHANGE BACKGROUND HEADER ===============*/
-const scrollHeader = () => {
-    const header = document.getElementById('header');
-    if (header) {
-        window.scrollY >= 50
-            ? header.classList.add('bg-header')
-            : header.classList.remove('bg-header');
-    }
-};
-window.addEventListener('scroll', scrollHeader);
-
-/*=============== DARK LIGHT THEME ===============*/
-const themeButton = document.getElementById('theme-button');
-const darkTheme = 'dark-theme';
-const iconTheme = 'ri-sun-line';
-
-if (themeButton) {
-    const selectedTheme = localStorage.getItem('selected-theme');
-    const selectedIcon = localStorage.getItem('selected-icon');
-
-    const getCurrentTheme = () => (document.body.classList.contains(darkTheme) ? 'dark' : 'light');
-    const getCurrentIcon = () => (themeButton.classList.contains(iconTheme) ? 'ri-moon-line' : 'ri-sun-line');
-
-    if (selectedTheme) {
-        document.body.classList[selectedTheme === 'dark' ? 'add' : 'remove'](darkTheme);
-        themeButton.classList[selectedIcon === 'ri-moon-line' ? 'add' : 'remove'](iconTheme);
-    }
-
-    themeButton.addEventListener('click', () => {
-        document.body.classList.toggle(darkTheme);
-        themeButton.classList.toggle(iconTheme);
-        localStorage.setItem('selected-theme', getCurrentTheme());
-        localStorage.setItem('selected-icon', getCurrentIcon());
-    });
-}
-
-/*=============== EXTENSÃO: STATUS AUTOMÁTICO, INSCRIÇÕES E FILTROS ===============*/
 (function () {
-    const list = document.getElementById('ext-list');
-    if (!list) return;
+    "use strict";
 
-    const COURSE_EVENT_PORTAL_URL =
-        'https://sigaa.ufrn.br/sigaa/public/servicos_digitais/extensao/loginCursosEventosExtensao.jsf';
+    const MOBILE_BREAKPOINT = 768;
+    const DEFAULT_PROJ_PER_PAGE = 2;
+    const DEFAULT_PLAN_PER_PAGE = 3;
+    const PROJ_PAGE_SIZE_OPTIONS = [1, 2, 4, "todos"];
+    const PLAN_PAGE_SIZE_OPTIONS = [1, 3, 6, "todos"];
+    const PHOTO_FOLDERS = [
+        "assets/images/Equipe/pessoas/Graduandos",
+        "assets/images/Equipe/pessoas/Pos-graduandos"
+    ];
 
-    const yearSelect = document.getElementById('ext-filter-year');
-    const typeSelect = document.getElementById('ext-filter-type');
-    const statusSelect = document.getElementById('ext-filter-status');
-    const resetBtn = document.getElementById('ext-filter-reset');
-    const countEl = document.getElementById('ext-results-count');
-    const emptyEl = document.getElementById('ext-empty');
-    const cards = Array.from(list.querySelectorAll('.ext-card'));
+    const isMobileViewport = () => window.innerWidth <= MOBILE_BREAKPOINT;
 
-    // Converte DD/MM/AAAA ou AAAA-MM-DD para início (00:00:00) ou fim (23:59:59) do dia local
-    function parseLocalDate(dateStr, endOfDay = false) {
-        if (!dateStr) return null;
-        const clean = dateStr.trim();
+    const normalizeStudentFileName = (name) => {
+        if (!name) return "";
+        const firstName = String(name).trim().split(/\s+/)[0];
+        return firstName
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-zA-Z]/g, "");
+    };
 
-        let year, month, day;
-        const isoMatch = clean.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-        const brMatch = clean.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    const getStudentPhotos = (name) => {
+        const fileName = normalizeStudentFileName(name);
+        if (!fileName) return [];
+        return PHOTO_FOLDERS.map((folder) => `${folder}/${fileName}.png`);
+    };
 
-        if (isoMatch) {
-            year = Number(isoMatch[1]);
-            month = Number(isoMatch[2]) - 1;
-            day = Number(isoMatch[3]);
-        } else if (brMatch) {
-            day = Number(brMatch[1]);
-            month = Number(brMatch[2]) - 1;
-            year = Number(brMatch[3]);
-        } else {
-            return null;
-        }
+    const getStudentPhoto = (name, folderIndex = 0) => {
+        const candidates = getStudentPhotos(name);
+        return candidates[folderIndex] || "";
+    };
 
-        return endOfDay
-            ? new Date(year, month, day, 23, 59, 59, 999)
-            : new Date(year, month, day, 0, 0, 0, 0);
-    }
+    const getInitials = (name) => {
+        const parts = String(name || "")
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean);
+        if (!parts.length) return "IC";
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+    };
 
-    // Obtém datas de início e fim a partir de data-start-date/data-end-date ou de "Período:"
-    function getPeriodDates(card) {
-        const metaSpans = Array.from(card.querySelectorAll('.ext-card__meta span'));
-        const periodSpan = metaSpans.find((el) => /per[ií]odo/i.test(el.textContent));
-        const sourceText = periodSpan
-            ? periodSpan.textContent
-            : (card.querySelector('.ext-card__meta')?.textContent || '');
-        const foundDates = sourceText.match(/\d{2}\/\d{2}\/\d{4}/g) || [];
-
-        const startDate = card.dataset.startDate
-            ? parseLocalDate(card.dataset.startDate, false)
-            : (foundDates.length > 0 ? parseLocalDate(foundDates[0], false) : null);
-
-        const endDate = card.dataset.endDate
-            ? parseLocalDate(card.dataset.endDate, true)
-            : (foundDates.length > 0 ? parseLocalDate(foundDates[foundDates.length - 1], true) : null);
-
-        return { startDate, endDate };
-    }
-
-    function getCoordinatorName(card) {
-        const metaSpans = Array.from(card.querySelectorAll('.ext-card__meta span'));
-        const coordSpan = metaSpans.find((el) => /coordena[cç][aã]o/i.test(el.textContent));
-        if (!coordSpan) return '';
-        return coordSpan.textContent.replace(/.*coordena[cç][aã]o\s*:\s*/i, '').trim();
-    }
-
-    function setStatusBadge(card, status) {
-        const badge = card.querySelector('.ext-card__top > .ext-badge');
-        if (!badge) return;
-
-        if (status === 'concluido') {
-            badge.className = 'ext-badge ext-badge--done';
-            badge.innerHTML = '<i class="ri-checkbox-circle-line"></i> Concluído';
-        } else if (status === 'inscricoes-abertas') {
-            badge.className = 'ext-badge ext-badge--open';
-            badge.innerHTML = '<i class="ri-checkbox-blank-circle-fill"></i> Inscrições abertas';
-        } else if (status === 'em-andamento') {
-            badge.className = 'ext-badge ext-badge--ongoing';
-            badge.innerHTML = '<i class="ri-loader-4-line"></i> Em andamento';
-        }
-    }
-
-    // Cria automaticamente o bloco de inscrição para novos cards ativos caso não exista no HTML
-    function buildEnrollElement(card) {
-        const type = card.dataset.type;
-        const box = document.createElement('div');
-        box.className = 'ext-card__enroll';
-
-        const title = document.createElement('h4');
-        title.className = 'ext-card__enroll-title';
-
-        const steps = document.createElement('ol');
-        steps.className = 'ext-card__enroll-steps';
-
-        if (type === 'projeto') {
-            title.innerHTML = '<i class="ri-folder-3-line"></i> Inscrição em projeto ativo';
-
-            const step1 = document.createElement('li');
-            step1.innerHTML = 'Acesse o <strong>SIGAA</strong> da UFRN.';
-
-            const step2 = document.createElement('li');
-            step2.innerHTML = 'Vá em <strong>Bolsas &gt; Oportunidades de Bolsas</strong>.';
-
-            const step3 = document.createElement('li');
-            step3.append('Pesquise pelo ');
-            const projStrong = document.createElement('strong');
-            projStrong.textContent = 'nome do projeto';
-            step3.append(projStrong, ' ou pelo ');
-            const profStrong = document.createElement('strong');
-            profStrong.textContent = 'nome do professor';
-            step3.append(profStrong, ' responsável');
-
-            const coord = getCoordinatorName(card);
-            if (coord) {
-                step3.append(' (');
-                const em = document.createElement('em');
-                em.textContent = coord;
-                step3.append(em, ')');
-            }
-            step3.append('.');
-
-            steps.append(step1, step2, step3);
-            box.append(title, steps);
-        } else {
-            const label = type === 'evento' ? 'Inscrição no evento' : 'Inscrição no curso';
-            title.innerHTML = `<i class="ri-graduation-cap-line"></i> ${label}`;
-
-            const step1 = document.createElement('li');
-            step1.textContent = 'Acesse o portal público de cursos e eventos de extensão.';
-
-            const step2 = document.createElement('li');
-            step2.innerHTML = 'Entre com sua conta <strong>GOV</strong>.';
-
-            const step3 = document.createElement('li');
-            step3.innerHTML = 'Vá em <strong>Inscrições Abertas</strong>.';
-
-            const link = document.createElement('a');
-            link.href = COURSE_EVENT_PORTAL_URL;
-            link.target = '_blank';
-            link.rel = 'noopener noreferrer';
-            link.className = 'ext-card__link';
-            link.innerHTML = 'Acessar portal de cursos e eventos <i class="ri-external-link-line"></i>';
-
-            steps.append(step1, step2, step3);
-            box.append(title, steps, link);
-        }
-
-        return box;
-    }
-
-    function toggleEnrollment(card, show) {
-        let enrollBox = card.querySelector('.ext-card__enroll');
-
-        if (show) {
-            if (!enrollBox) {
-                enrollBox = buildEnrollElement(card);
-                const anchor = card.querySelector('.ext-card__actions') || card.querySelector('.ext-card__details');
-                if (anchor) {
-                    card.insertBefore(enrollBox, anchor);
-                } else {
-                    card.appendChild(enrollBox);
+    const PROJETOS_PESQUISA = [
+        {
+            codigo: "PVA25032-2026",
+            tituloHtml:
+                "Morfometria e caracterização cromossômica de moscas-das-frutas, seus parasitoides e entomofauna associada a frutos do Rio Grande do Norte, Brasil",
+            tituloTexto:
+                "Morfometria e caracterização cromossômica de moscas-das-frutas, seus parasitoides e entomofauna associada a frutos do Rio Grande do Norte, Brasil",
+            tipo: "INTERNO",
+            subtipo: "Projeto Novo",
+            natureza: "Projeto de Pesquisa",
+            tipoPesquisa: "Pesquisa Básica",
+            situacaoSigaa: "EM EXECUÇÃO",
+            statusVisual: "exec",
+            statusLabel: "Em execução",
+            categoriaPeriodo: "recente",
+            periodo: "01/09/2026 a 31/08/2027",
+            edital: "Edital nº 04/2026 – Iniciação Científica",
+            cota: "2026–2027 (PIBIC)",
+            processo: "23077.076001/2026-84",
+            unidade: "CB – Departamento de Biologia Celular e Genética (DBG)",
+            centro: "Centro de Biociências (CB)",
+            email: "laboratoriodemoscasdasfrutas@gmail.com",
+            area: "Ciências Biológicas / Zoologia / Taxonomia dos Grupos Recentes",
+            grupo: "Estudo da Biologia, Ecologia e Genética das Moscas-das-Frutas (GCA012-00)",
+            linha: "Biologia populacional e genética de moscas-das-frutas",
+            palavrasChave: [
+                "Tephritidae",
+                "Citogenética de Insetos",
+                "Morfometria Geométrica",
+                "Taxonomia Integrativa",
+                "Parasitoides"
+            ],
+            resumoHtml:
+                "A biodiversidade entomológica no ecótono Caatinga–Mata Atlântica do Rio Grande do Norte apresenta lacunas significativas quanto à integração de dados morfológicos e genéticos. Este projeto propõe uma abordagem de taxonomia integrativa para caracterizar moscas-das-frutas (Diptera: Tephritidae), seus parasitoides (Hymenoptera: Braconidae, Figitidae e Diapriidae) e a entomofauna associada (como Stratiomyidae e Lonchaeidae) no estado, combinando coleta ativa de frutos e armadilhas McPhail com morfometria linear/geométrica alar e caracterização citogenética (Giemsa, bandeamento C, Ag-RONs e FISH para rDNA 18S e 5S).",
+            justificativaHtml:
+                "<p>No Nordeste brasileiro, inventários que integrem morfologia e genética são essenciais para reduzir déficits lineanos e wallaceanos em áreas de transição Caatinga–Mata Atlântica. Como o Rio Grande do Norte se destaca na exportação de frutas, compreender complexos de espécies crípticas, plasticidade fenotípica induzida por hospedeiros e inimigos naturais fornece base tanto para estudos evolutivos quanto para o manejo fitossanitário e a conservação da biodiversidade potiguar.</p>",
+            objetivoGeralHtml:
+                "Caracterizar a diversidade morfológica e cromossômica de moscas-das-frutas (Tephritidae), seus parasitoides e a entomofauna associada no estado do Rio Grande do Norte, utilizando Tephritidae como grupo modelo para aprimorar a diagnose taxonômica, compreender padrões de variação populacional e inferir processos evolutivos em áreas de transição ecológica.",
+            objetivosEspecificosHtml: [
+                "Realizar levantamento faunístico de Tephritidae e parasitoides associados (Hymenoptera: Braconidae, Figitidae e Diapriidae) em fitofisionomias de Caatinga, Mata Atlântica e agrossistemas do RN.",
+                "Quantificar o dimorfismo sexual e a variação morfológica populacional por meio de morfometria linear e geométrica alar.",
+                "Determinar o número diploide, a fórmula cariotípica e os padrões de heterocromatina constitutiva (bandeamento C) das espécies coletadas.",
+                "Mapear fisicamente sequências de DNA repetitivo (rDNA 18S e 5S) em cromossomos mitóticos via Hibridização <i>in situ</i> Fluorescente (FISH).",
+                "Correlacionar dados morfométricos e citogenéticos para diagnosticar potenciais espécies crípticas e linhagens evolutivas distintas."
+            ],
+            metodoHtml: [
+                "<strong>Área e amostragem:</strong> Coleta ativa de frutos hospedeiros (acondicionados sobre vermiculita em bandejas com voil) e armadilhas McPhail com proteína hidrolisada de milho a 5% na Caatinga, Mata Atlântica, ecótonos e ZPAs urbanas (ex.: Parque das Dunas, Natal).",
+                "<strong>Processamento e identificação:</strong> Triagem semanal da vermiculita, emergência dos adultos e autoclavagem do substrato (1 atm / 120 °C por 20 min). Identificação com chaves dicotômicas neotropicais e montagem de lâminas permanentes do acúleo para confirmação de fêmeas de <i>Anastrepha</i> (Motic Images Plus 2.0).",
+                "<strong>Morfometria:</strong> Morfometria linear com 7 variáveis (LC, LF, CT e comprimento/largura alar bilateral) no ImageJ v. 1.54 e morfometria geométrica com 18 marcos anatômicos alares digitalizados no tpsDig2 v. 2.31, analisados por GPA, PCA, CVA e Procrustes ANOVA no MorphoJ v. 1.08.02.",
+                "<strong>Citogenética e análises:</strong> Preparações mitóticas (gânglios cerebrais de L3 ou gônadas jovens), coloração Giemsa 5%, bandeamento C (Sumner), Ag-RONs (Howell &amp; Black) e FISH de rDNA 18S e 5S (Pinkel et al.). Estatísticas em Python e R (α = 0,05) e cariogramas/idiogramas em Adobe Photoshop."
+            ],
+            equipe: [
+                { nome: "João Maria Gomes Alencar de Souza", categoria: "Docente", funcao: "Coordenador(a)", ch: "4h" },
+                { nome: "João Victor Nicacio Basílio", categoria: "Discente", funcao: "Colaborador(a)", ch: "20h" }
+            ],
+            planos: [
+                {
+                    tituloHtml:
+                        "Morfometria geométrica e caracterização citogenética de <i>Ptecticus testaceus</i> (Fabricius, 1805) (Diptera: Stratiomyidae) em remanescentes de Mata Atlântica e Caatinga.",
+                    alunos: ["Gabrielly Alves do Nascimento"],
+                    bolsa: "VOLUNTÁRIO (IC)",
+                    situacao: "EM ANDAMENTO"
+                },
+                {
+                    tituloHtml:
+                        "Modelagem de nicho ecológico de <i>Anastrepha grandis</i> (Macquart, 1846) (Diptera: Tephritidae) e suas plantas hospedeiras: predição de adequabilidadeespacial e suporte a Áreas Livres de Pragas.",
+                    alunos: ["Maria Vitória Teixeira Pereira"],
+                    bolsa: "VOLUNTÁRIO (IC)",
+                    situacao: "EM ANDAMENTO"
+                },
+                {
+                    tituloHtml:
+                        "Morfometria geométrica e linear temporal em <i>Ceratitis capitata</i> (Diptera: Tephritidae): avaliando flutuações fenotípicas ao longo de três anos consecutivos(2001-2003).",
+                    alunos: ["Andryeli Jeniffer dos Santos Oliveira"],
+                    bolsa: "VOLUNTÁRIO (IC)",
+                    situacao: "EM ANDAMENTO"
                 }
-            }
-            enrollBox.hidden = false;
-        } else if (enrollBox) {
-            enrollBox.hidden = true;
+            ],
+            referencias: [
+                "ADAMS, D. C.; ROHLF, F. J.; SLICE, D. E. Geometric morphometrics: ten years of progress following the 'revolution'. Italian Journal of Zoology, v. 71, n. 1, p. 5–16, 2004.",
+                "ALUJA, M.; MANGAN, R. L. Fruit fly (Diptera: Tephritidae) research in Latin America: myths, realities, and opportunities. Annual Review of Entomology, v. 53, p. 311–335, 2008.",
+                "ARAÚJO, E. L.; FERNANDES, E. C. Moscas-das-frutas, suas plantas hospedeiras e parasitoides no estado do Rio Grande do Norte. In: ZUCCHI, R. A. et al. (Eds.). Moscas-das-frutas no Brasil: conhecimento básico e aplicado. FEALQ, 2023. v. 2, p. 289–298.",
+                "BASÍLIO, J. V. N. Moscas-das-Frutas (Diptera: Tephritidae) no Rio Grande do Norte, Brasil: Diversidade, Aspectos Ecológicos e Morfometria. Dissertação (Mestrado) – UFRN, Natal, 2026.",
+                "CANEJO, R. P. R. et al. Host effect on morphology of the fruit fly Anastrepha zenildae (Diptera: Tephritidae) from the Semi-Arid region of Rio Grande do Norte. Papéis Avulsos de Zoologia, v. 64, e202464014, 2024.",
+                "GRIMALDI, D.; ENGEL, M. S. Evolution of the Insects. Cambridge University Press, 2005.",
+                "HORTAL, J. et al. Seven shortfalls that beset large-scale knowledge of biodiversity. Annual Review of Ecology, Evolution, and Systematics, v. 46, p. 523–549, 2015.",
+                "HOWELL, W. M.; BLACK, D. A. Controlled silver-staining of nucleolus organizer regions with a protective colloidal developer. Experientia, v. 36, n. 8, p. 1014–1015, 1980.",
+                "PINKEL, D.; STRAUME, T.; GRAY, J. W. Cytogenetic analysis using quantitative, high-sensitivity, fluorescence hybridization. PNAS, v. 83, n. 9, p. 2934–2938, 1986.",
+                "SOUZA, J. M. G. A. et al. Sexual dimorphism and morphological variation in the wings of two morphotypes of Anastrepha fraterculus species complex. Biota Amazônia, v. 12, n. 1, p. 26–30, 2022.",
+                "SUMNER, A. T. A simple technique for demonstrating centromeric heterochromatin. Experimental Cell Research, v. 75, n. 1, p. 304–306, 1972.",
+                "ZUCCHI, R. A.; MORAES, R. C. B. Fruit flies in Brazil: Anastrepha and Ceratitis (Diptera, Tephritidae). 2. ed. FEALQ, 2023. p. 1–25."
+            ]
+        },
+        {
+            codigo: "PVA24203-2025",
+            tituloHtml:
+                "Diversidade de moscas-das-frutas (Diptera: Tephritidae), seus parasitoides e entomofauna associada a plantas hospedeiras nas Zonas de Proteção Ambiental (ZPAs) de Natal, Rio Grande do Norte",
+            tituloTexto:
+                "Diversidade de moscas-das-frutas (Diptera: Tephritidae), seus parasitoides e entomofauna associada a plantas hospedeiras nas Zonas de Proteção Ambiental (ZPAs) de Natal, Rio Grande do Norte",
+            tipo: "EXTERNO",
+            subtipo: "1ª Renovação",
+            natureza: "Projeto de Pesquisa",
+            tipoPesquisa: "Pesquisa Básica",
+            situacaoSigaa: "RENOVADO",
+            statusVisual: "renov",
+            statusLabel: "Renovado",
+            categoriaPeriodo: "recente",
+            periodo: "01/09/2026 a 31/08/2027",
+            edital: "Projeto Externo (Resolução 001/2022 – CONSEPE/CONSAD)",
+            cota: "1ª Renovação (aprovado em 19/04/2026)",
+            processo: "23077.161988/2025-51",
+            unidade: "CB – Departamento de Biologia Celular e Genética (DBG)",
+            centro: "Centro de Biociências (CB)",
+            email: "joao.maria.alencar@ufrn.br",
+            area: "Ciências Biológicas / Zoologia / Taxonomia dos Grupos Recentes",
+            grupo: "Estudo da Biologia, Ecologia e Genética das Moscas-das-Frutas (GCA012-00)",
+            linha: "Sistemática e Ecologia de Insetos",
+            palavrasChave: [
+                "Moscas-das-frutas",
+                "Hospedeiros vegetais",
+                "Parasitoides",
+                "ZPAs de Natal",
+                "Redes tritróficas"
+            ],
+            resumoHtml:
+                "As Zonas de Proteção Ambiental (ZPAs) de Natal, RN, representam fragmentos de Mata Atlântica e ecossistemas costeiros associados em meio à matriz urbana. O projeto caracteriza a comunidade de moscas-das-frutas (Diptera: Tephritidae), seus parasitoides (Hymenoptera) e a entomofauna associada a frutos hospedeiros nas ZPAs, combinando coletas de campo (frutos e armadilhas McPhail) com revisão do acervo entomológico histórico do Labmosca, gerando subsídios para conservação da biodiversidade urbana e manejo integrado de pragas.",
+            justificativaHtml:
+                "<p>Instituídas pelo Plano Diretor de Natal (Lei Complementar nº 082/2007), as dez ZPAs funcionam como refúgios de Mata Atlântica, dunas e tabuleiros costeiros. Compreender quais tefritídeos e inimigos naturais habitam esses fragmentos permite avaliar seu papel ecológico tanto na conservação quanto na dinâmica de espécies de importância agrícola no Rio Grande do Norte.</p>",
+            objetivoGeralHtml:
+                "Estudar a composição e diversidade de moscas-das-frutas (Diptera: Tephritidae), seus parasitoides e a entomofauna associada a frutos de plantas hospedeiras nas Zonas de Proteção Ambiental (ZPAs) de Natal, RN, caracterizando suas interações ecológicas.",
+            objetivosEspecificosHtml: [
+                "Coletar frutos de plantas hospedeiras silvestres e cultivadas nas ZPAs de Natal.",
+                "Utilizar armadilhas McPhail com proteína hidrolisada de milho a 5% para monitoramento semanal.",
+                "Obter adultos de moscas-das-frutas, parasitoides e insetos associados via criação (rearing) em laboratório.",
+                "Analisar o acervo histórico do Labmosca referente a coletas prévias nas áreas das ZPAs.",
+                "Identificar taxonomicamente os espécimes de Tephritidae, Hymenoptera e demais grupos obtidos e mapear suas plantas hospedeiras."
+            ],
+            problemasPesquisaHtml: [
+                "Qual a composição da fauna de moscas-das-frutas (Tephritidae) e seus parasitoides associados a frutos hospedeiros nas ZPAs de Natal?",
+                "Quais são as principais plantas hospedeiras que sustentam as populações desses insetos nos fragmentos de Mata Atlântica urbanos?"
+            ],
+            metodoHtml: [
+                "<strong>Coleta de campo e acervo:</strong> Coleta direta de frutos (georreferenciados em aplicativo móvel) transportados em bandejas com vermiculita e voil, armadilhas McPhail semanais (proteína hidrolisada 5%, preservação em álcool 70%) e levantamento retrospectivo de espécimes históricos do Labmosca.",
+                "<strong>Triagem e conservação:</strong> Pesagem dos frutos, peneiramento semanal da vermiculita para recuperação de imaturos, manutenção em recipientes de emergência, autoclavagem (1 atm / 120 °C por 20 min), contagem e sexagem sob estereomicroscópio.",
+                "<strong>Identificação taxonômica:</strong> Chaves dicotômicas para <i>Anastrepha</i> e <i>Ceratitis</i>, montagem permanente e morfometria microscópica do acúleo para espécies crípticas, e identificação especializada dos parasitoides e entomofauna associada."
+            ],
+            resultadosEsperadosHtml: [
+                "Inventário taxonômico de Tephritidae e parasitoides nas ZPAs de Natal e mapeamento das interações tritróficas planta–mosca–parasitoide.",
+                "Subsídios técnicos à gestão das ZPAs e ao Manejo Integrado de Pragas (MIP) regional.",
+                "Ampliação e curadoria da Coleção Entomológica Adalberto Antônio Varela Freire com espécimes-testemunho georreferenciados."
+            ],
+            equipe: [
+                { nome: "João Maria Gomes Alencar de Souza", categoria: "Docente", funcao: "Coordenador(a)", ch: "8h" },
+                { nome: "Anamaria Dal Molin", categoria: "Docente", funcao: "Coordenador(a) Adjunto(a)", ch: "8h" },
+                { nome: "João Victor Nicacio Basílio", categoria: "Discente", funcao: "Colaborador(a)", ch: "20h" },
+                { nome: "Ítalo Sérgio de Oliveira Costa", categoria: "Externo", funcao: "Colaborador(a)", ch: "6h" },
+                { nome: "Rafael Sobral Alves", categoria: "Externo", funcao: "Colaborador(a)", ch: "4h" },
+                { nome: "Bryan Andre de Lima Egli", categoria: "Discente", funcao: "Colaborador(a)", ch: "2h" },
+                { nome: "Maria Eloisa Gomes Teixeira Peixoto", categoria: "Discente", funcao: "Colaborador(a)", ch: "2h" }
+            ],
+            planos: [
+                {
+                    tituloHtml:
+                        "Levantamento de Moscas-das-Frutas (Diptera: Tephritidae), seus Parasitoides e Entomofauna na Zona de Proteção Ambiental 5 (ZPA-05) – Região de Lagoinha.",
+                    alunos: ["Pedro Vítor Carvalho Ferreira da Silva"],
+                    bolsa: "VOLUNTÁRIO (IC)",
+                    situacao: "FINALIZADO"
+                },
+                {
+                    tituloHtml:
+                        "Levantamento de Moscas-das-Frutas (Diptera: Tephritidae), seus Parasitoides e Entomofauna na Zona de Proteção Ambiental 7 (ZPA-07) – Forte dos ReisMagos e seu Entorno.",
+                    alunos: ["Wesllen Dhenmyz Brito Ferreira"],
+                    bolsa: "VOLUNTÁRIO (IC)",
+                    situacao: "FINALIZADO"
+                },
+                {
+                    tituloHtml:
+                        "Percepção Pública e Conhecimento Etnozoológico sobre Moscas-das-Frutas (Diptera: Tephritidae) na Matriz Urbana de Natal, RN.",
+                    alunos: ["Sara Crhistiny Medeiros da Cruz"],
+                    bolsa: "VOLUNTÁRIO (IC)",
+                    situacao: "FINALIZADO"
+                },
+                {
+                    tituloHtml:
+                        "Levantamento de Moscas-das-Frutas (Diptera: Tephritidae), seus Parasitoides e entomofauna na Zona de Proteção Ambiental 6 (ZPA-6) - Morro do Careca eDunas Associadas.",
+                    alunos: ["Marcia Vitoria Fernandes Ferreira"],
+                    bolsa: "VOLUNTÁRIO (IC)",
+                    situacao: "FINALIZADO"
+                },
+                {
+                    tituloHtml:
+                        "Levantamento de Moscas-das-Frutas (Diptera: Tephritidae), seus Parasitoides e Entomofauna na Zona de Proteção Ambiental 8 (ZPA-08) – Estuário do RioPotengi e Manguezal.",
+                    alunos: ["Andryeli Jeniffer dos Santos Oliveira"],
+                    bolsa: "VOLUNTÁRIO (IC)",
+                    situacao: "FINALIZADO"
+                },
+                {
+                    tituloHtml:
+                        "Diversidade de Moscas-das-Frutas (Diptera: Tephritidae), seus Parasitoides e entomofauna na Zona de Proteção Ambiental 2 (ZPA-2) - Parque Estadual dasDunas de Natal \"Jornalista Luiz Maria Alves\".",
+                    alunos: ["Mateus Amaral da Silva"],
+                    bolsa: "VOLUNTÁRIO (IC)",
+                    situacao: "FINALIZADO"
+                },
+                {
+                    tituloHtml:
+                        "Levantamento de Moscas-das-Frutas (Diptera: Tephritidae), seus Parasitoides e Entomofauna na Zona de Proteção Ambiental 1 (ZPA-01) – Parque da CidadeDom Nivaldo Monte.",
+                    alunos: ["Ronald Wictor Avelino de Lima"],
+                    bolsa: "VOLUNTÁRIO (IC)",
+                    situacao: "FINALIZADO"
+                },
+                {
+                    tituloHtml:
+                        "Estacionalidade e redes tritróficas de moscas-das-frutas (Diptera: Tephritidae) e seus parasitoides (Hymenoptera) na Zona de Proteção Ambiental 7 (ZPA-07),Natal, Rio Grande do Norte.",
+                    alunos: ["Wesllen Dhenmyz Brito Ferreira"],
+                    bolsa: "VOLUNTÁRIO (IC)",
+                    situacao: "EM ANDAMENTO"
+                },
+                {
+                    tituloHtml:
+                        "Diversidade e Associações Ecológicas de Moscas-Soldado (Diptera: Stratiomyidae) nas Zonas de Proteção Ambiental (ZPAs) de Natal, Rio Grande do Norte.",
+                    alunos: ["Marcia Vitoria Fernandes Ferreira"],
+                    bolsa: "VOLUNTÁRIO (IC)",
+                    situacao: "EM ANDAMENTO"
+                },
+                {
+                    tituloHtml:
+                        "Diversidade de moscas frugívoras da família Lonchaeidae (Diptera: Tephritoidea) na Zona de Proteção Ambiental 2 (ZPA-2) - Parque Estadual das Dunas deNatal \"Jornalista Luiz Maria Alves\".",
+                    alunos: ["Guilherme Marques Fernandes"],
+                    bolsa: "VOLUNTÁRIO (IC)",
+                    situacao: "EM ANDAMENTO"
+                },
+                {
+                    tituloHtml:
+                        "Diversidade e associações tritróficas de vespas parasitoides (Hymenoptera: Braconidae, Figitidae e Pteromalidae) associadas a moscas-das-frutas e bichos-das-frutas (Diptera: Tephritidae e Lonchaeidae) nas Zonas de Proteção Ambiental de Natal, Rio Grande do Norte.",
+                    alunos: ["Pedro Vítor Carvalho Ferreira da Silva"],
+                    bolsa: "VOLUNTÁRIO (IC)",
+                    situacao: "EM ANDAMENTO"
+                },
+                {
+                    tituloHtml:
+                        "Estacionalidade e Redes de Interações Tritróficas de Moscas-das-Frutas (Diptera: Tephritidae), seus Parasitoides e Plantas Hospedeiras na Zona de ProteçãoAmbiental 2 (ZPA-2) - Parque Estadual das Dunas de Natal.",
+                    alunos: ["Mateus Amaral da Silva"],
+                    bolsa: "VOLUNTÁRIO (IC)",
+                    situacao: "EM ANDAMENTO"
+                },
+                {
+                    tituloHtml:
+                        "Diversidade e distribuição espacial de Coleoptera (Insecta) no gradiente ecológico da Zona de Proteção Ambiental 2 (ZPA-2) - Parque Estadual das Dunas doNatal \"Jornalista Luiz Maria Alves\".",
+                    alunos: ["Felipe Alves da Silveira"],
+                    bolsa: "VOLUNTÁRIO (IC)",
+                    situacao: "EM ANDAMENTO"
+                }
+            ],
+            referencias: [
+                "ARAÚJO, E. L.; FERNANDES, E. C. Moscas-das-frutas, suas plantas hospedeiras e parasitoides no estado do Rio Grande do Norte. In: ZUCCHI, R. A. et al. (org.). Moscas-das-frutas no Brasil. Holos, 2010. p. 739–752.",
+                "CANAL, N. A.; ZUCCHI, R. A. Parasitoides – Braconidae. In: MALAVASI, A.; ZUCCHI, R. A. (Ed.). Moscas-das-frutas de importância econômica no Brasil. Holos, 2000. p. 119–126.",
+                "GUIMARÃES, J. A.; ZUCCHI, R. A.; TAUFIK, M. Parasitoid-induced mortality of Anastrepha spp. in guava orchards in northern Minas Gerais. Neotropical Entomology, v. 32, n. 2, p. 329–335, 2003.",
+                "MALAVASI, A.; ZUCCHI, R. A. (Ed.). Moscas-das-frutas de importância econômica no Brasil: conhecimento básico e aplicado. Holos, 2000.",
+                "NATAL (Município). Lei Complementar nº 082/2007 – Plano Diretor de Natal. Diário Oficial do Município, 22 jun. 2007.",
+                "NORRBOM, A. L. et al. Anastrepha and Toxotrypana: descriptions, illustrations, and interactive keys. USDA, 2000.",
+                "PARMESAN, C. Ecological and evolutionary responses to recent climate change. Annual Review of Ecology, Evolution, and Systematics, v. 37, p. 637–669, 2006.",
+                "PARRA, J. R. P.; BOTELHO, P. S. M.; CORRÊA-FERREIRA, B. S. Controle biológico: uma visão geral. In: Controle Biológico no Brasil. Manole, 2015. p. 1–25."
+            ]
+        },
+        {
+            codigo: "PVA24205-2025",
+            tituloHtml:
+                "Diversidade de moscas-das-frutas (Diptera: Tephritidae) e seus parasitoides em hospedeiros vegetais em pomares domésticos do Agreste Litoral Sul do Rio Grande do Norte",
+            tituloTexto:
+                "Diversidade de moscas-das-frutas (Diptera: Tephritidae) e seus parasitoides em hospedeiros vegetais em pomares domésticos do Agreste Litoral Sul do Rio Grande do Norte",
+            tipo: "EXTERNO",
+            subtipo: "Projeto Novo",
+            natureza: "Projeto de Pesquisa",
+            tipoPesquisa: "Pesquisa Básica",
+            situacaoSigaa: "EM EXECUÇÃO (vigência cadastrada até 31/08/2026)",
+            statusVisual: "exec",
+            statusLabel: "Em execução (SIGAA)",
+            categoriaPeriodo: "recente",
+            periodo: "01/09/2025 a 31/08/2026",
+            notaHtml:
+                "No SIGAA, o projeto permanece com situação <strong>EM EXECUÇÃO</strong>, embora a vigência cadastrada tenha se encerrado em 31/08/2026 (com seus planos de trabalho já finalizados).",
+            edital: "Projeto Externo (Resolução 130/2018 – CONSEPE)",
+            cota: "Validado em 16/12/2025",
+            processo: "23077.161994/2025-16",
+            unidade: "CB – Departamento de Biologia Celular e Genética (DBG)",
+            centro: "Centro de Biociências (CB)",
+            email: "joao.maria.alencar@ufrn.br",
+            area: "Ciências Biológicas / Zoologia / Taxonomia dos Grupos Recentes",
+            grupo: "Estudo da Biologia, Ecologia e Genética das Moscas-das-Frutas (GCA012-00)",
+            linha: "Sistemática e Ecologia de Insetos",
+            palavrasChave: [
+                "Moscas-das-frutas",
+                "Hospedeiros vegetais",
+                "Parasitoides",
+                "Pomares domésticos",
+                "Agreste Litoral Sul"
+            ],
+            resumoHtml:
+                "Pomares domésticos (quintais produtivos) mantêm alta diversidade de fruteiras em áreas reduzidas, funcionando como reservatórios tanto para pragas quanto para agentes de controle biológico. Este projeto caracteriza a comunidade de moscas-das-frutas (Diptera: Tephritidae) e seus parasitoides (Hymenoptera: Braconidae) associados a frutos de hospedeiros como goiaba (<i>Psidium guajava</i>), manga (<i>Mangifera indica</i>), seriguela (<i>Spondias purpurea</i>) e cajarana no Agreste Litoral Sul potiguar.",
+            justificativaHtml:
+                "<p>Embora estudos no RN se concentrem frequentemente em pomares comerciais do semiárido, a composição de espécies, a preferência por hospedeiros e os índices de parasitismo em quintais do Agreste Litoral Sul ainda apresentavam lacuna de conhecimento relevante para o manejo integrado de pragas na agricultura familiar e comercial.</p>",
+            objetivoGeralHtml:
+                "Realizar o levantamento da diversidade de espécies de moscas-das-frutas (Diptera: Tephritidae) e seus parasitoides (Hymenoptera: Braconidae) associados a frutos de plantas hospedeiras em pomares domésticos de municípios do Agreste Litoral Sul do Rio Grande do Norte.",
+            objetivosEspecificosHtml: [
+                "Coletar frutos hospedeiros potenciais (ex.: <i>Psidium guajava</i>, <i>Mangifera indica</i>, <i>Spondias purpurea</i> e <i>Spondias</i> sp.) em pomares domésticos selecionados.",
+                "Obter espécimes adultos de moscas-das-frutas e parasitoides em laboratório.",
+                "Identificar taxonomicamente Tephritidae e Braconidae obtidos.",
+                "Determinar índices de infestação e percentuais de parasitismo para cada hospedeiro amostrado.",
+                "Listar as espécies vegetais que atuam como hospedeiras de moscas-das-frutas e parasitoides nos ambientes avaliados."
+            ],
+            problemasPesquisaHtml: [
+                "Qual a diversidade de moscas-das-frutas (Tephritidae) e parasitoides (Braconidae) presente em pomares domésticos no Agreste Litoral Sul potiguar?",
+                "Quais são as principais plantas hospedeiras que sustentam essas populações?",
+                "Existem diferenças nos índices de infestação e parasitismo entre os hospedeiros amostrados?"
+            ],
+            metodoHtml: [
+                "<strong>Áreas e coleta:</strong> Coletas quinzenais durante 12 meses em pomares domésticos de municípios do Agreste Litoral Sul (ex.: Várzea, Espírito Santo, Goianinha, Canguaretama e Santo Antônio), com registro de coordenadas via GPS.",
+                "<strong>Processamento e identificação:</strong> Contagem e pesagem dos frutos, incubação sobre vermiculita esterilizada, peneiramento após cerca de 15 dias, emergência controlada, preservação em álcool 70% e identificação por chaves taxonômicas (<i>Anastrepha</i>/acúleo, <i>Ceratitis capitata</i> e Braconidae).",
+                "<strong>Índices ecológicos:</strong> Infestação (pupários/kg de fruto e pupários/fruto) e percentual de parasitismo ((parasitoides emergidos / total de pupários) × 100)."
+            ],
+            resultadosEsperadosHtml: [
+                "Inventário inédito de Tephritidae, Braconidae e interações tritróficas em quintais do Agreste Litoral Sul do RN.",
+                "Tabelas comparativas de infestação e parasitismo para suporte ao Manejo Integrado de Pragas (MIP).",
+                "Ampliação da Coleção Entomológica Adalberto Antônio Varela Freire."
+            ],
+            equipe: [
+                { nome: "João Maria Gomes Alencar de Souza", categoria: "Docente", funcao: "Coordenador(a)", ch: "8h" },
+                { nome: "João Victor Nicacio Basílio", categoria: "Discente", funcao: "Colaborador(a)", ch: "20h" },
+                { nome: "Maria Eloisa Gomes Teixeira Peixoto", categoria: "Discente", funcao: "Colaborador(a)", ch: "20h" }
+            ],
+            planos: [
+                {
+                    tituloHtml:
+                        "Levantamento de Moscas-das-Frutas (Diptera: Tephritidae) e seus Parasitoides em Pomares Domésticos no Município de Espírito Santo, Rio Grande do Norte.",
+                    alunos: ["Gabrielly Alves do Nascimento"],
+                    bolsa: "VOLUNTÁRIO (IC)",
+                    situacao: "FINALIZADO"
+                },
+                {
+                    tituloHtml:
+                        "Levantamento de Moscas-das-Frutas (Diptera: Tephritidae) e seus Parasitoides em Pomares Domésticos no Município de Várzea, Rio Grande do Norte.",
+                    alunos: ["Ronald Wictor Avelino de Lima"],
+                    bolsa: "VOLUNTÁRIO (IC)",
+                    situacao: "FINALIZADO"
+                }
+            ],
+            referencias: [
+                "ALVARENGA, C. D. et al. Moscas-das-frutas (Diptera: Tephritidae) e seus parasitoides em plantas hospedeiras de três municípios do norte de Minas Gerais. Arquivos do Instituto Biológico, v. 76, n. 2, p. 195–204, 2009.",
+                "ARAÚJO, E. L.; ZUCCHI, R. A. Parasitóides (Hymenoptera: Braconidae) de moscas-das-frutas na região de Mossoró/Assu, RN. Arquivos do Instituto Biológico, v. 69, n. 2, p. 65–68, 2002.",
+                "ARAÚJO, E. L.; ZUCCHI, R. A. Moscas-das-frutas no Semi-Árido do Rio Grande do Norte: plantas hospedeiras e índices de infestação. Neotropical Entomology, v. 32, n. 2, p. 295–300, 2003.",
+                "BOMFIM, D. A. et al. Biodiversidade de moscas-das-frutas em matas nativas e pomares domésticos no Tocantins. Revista Brasileira de Entomologia, v. 51, n. 2, p. 217–223, 2007.",
+                "CANAL, N. A.; ZUCCHI, R. A. Parasitoides – Braconidae. In: MALAVASI, A.; ZUCCHI, R. A. (Ed.). Moscas-das-frutas de importância econômica no Brasil. Holos, 2000. p. 119–126.",
+                "WHARTON, R. A. Subfamily Opiinae. In: Manual of the New World genera of the family Braconidae (Hymenoptera). 1997. p. 378–430.",
+                "ZUCCHI, R. A. Taxonomia. In: MALAVASI, A.; ZUCCHI, R. A. (Ed.). Moscas-das-frutas de importância econômica no Brasil. Holos, 2000. p. 13–24."
+            ]
+        },
+        {
+            codigo: "PVA1573-2008",
+            tituloHtml:
+                "Variações fenotípicas em espécies de moscas-das-frutas (Diptera: Tephritidae) em resposta a densidade larval",
+            tituloTexto:
+                "Variações fenotípicas em espécies de moscas-das-frutas (Diptera: Tephritidae) em resposta a densidade larval",
+            tipo: "INTERNO",
+            subtipo: "Projeto Histórico",
+            natureza: "Projeto de Pesquisa",
+            tipoPesquisa: "Pesquisa Básica",
+            situacaoSigaa: "FINALIZADO (cota 2008–2009)",
+            statusVisual: "hist",
+            statusLabel: "Histórico (2008–2009)",
+            categoriaPeriodo: "historico",
+            periodo: "01/08/2008 a 31/07/2009",
+            edital: "Distribuição de Bolsas de Iniciação Científica (PIBIC e PROPESQ)",
+            cota: "2008–2009 (01/08/2008 a 31/07/2009)",
+            processo: "Não informado no SIGAA",
+            unidade: "CB – Departamento de Biologia Celular e Genética (DBG)",
+            centro: "Centro de Biociências (CB)",
+            email: "joao.maria.alencar@ufrn.br",
+            area: "Ciências Biológicas / Zoologia / Taxonomia dos Grupos Recentes",
+            grupo: "Estudo da Biologia, Ecologia e Genética das Moscas-das-Frutas (GCA012-00)",
+            linha: "Comportamento de moscas-das-frutas",
+            palavrasChave: [
+                "Anastrepha fraterculus",
+                "Tephritidae",
+                "Assimetria flutuante",
+                "Ovipositor",
+                "Hibridização"
+            ],
+            resumoHtml:
+                "Avaliação da assimetria flutuante nos dentes do ápice do ovipositor em amostras de populações simpátricas e alopátricas e em híbridos do complexo <i>Anastrepha fraterculus</i> (Diptera: Tephritidae).",
+            justificativaHtml:
+                "<p>Projeto histórico vinculado ao plano de iniciação científica (PROPESQ) da cota 2008–2009 sob orientação do Prof. Dr. João Maria Gomes Alencar de Souza.</p>",
+            objetivoGeralHtml:
+                "Descrever os níveis de assimetria nos dentes do ápice do ovipositor em amostras do complexo <i>Anastrepha fraterculus</i> e avaliar o efeito da hibridização sobre essa assimetria.",
+            objetivosEspecificosHtml: [
+                "Descrever os níveis de assimetria nos dentes do ápice do ovipositor em amostras de <i>A.</i> sp. 1 aff. <i>fraterculus</i> e <i>A.</i> sp. 2 aff. <i>fraterculus</i> oriundas de populações simpátricas ou alopátricas com diferentes regimes climáticos e híbridos do complexo <i>Anastrepha fraterculus</i>.",
+                "Avaliar se a hibridização entre as duas espécies evolutivamente próximas promove mudança no nível de assimetria."
+            ],
+            metodoHtml: [
+                "<strong>Preparação e contagem:</strong> Retirada dos ovipositores com estilete, montagem entre lâmina e lamínula, fotodocumentação em estereomicroscópio com microcâmera digital e contagem bilateral dos dentes para cálculo de assimetria."
+            ],
+            equipe: [
+                { nome: "João Maria Gomes Alencar de Souza", categoria: "Docente", funcao: "Coordenador(a)", ch: "—" }
+            ],
+            planos: [
+                {
+                    tituloHtml:
+                        "Assimetria nos dentes do ápice do ovipositor em espécies e híbridos do complexo <i>Anastrepha fraterculus</i> (Diptera: Tephritidae).",
+                    alunos: ["Alice de Castro Canela"],
+                    bolsa: "PROPESQ (IC)",
+                    situacao: "FINALIZADO"
+                }
+            ],
+            referencias: []
+        },
+        {
+            codigo: "PVA10986-2014",
+            tituloHtml:
+                "Biodiversidade de moscas-das-frutas do gênero <i>Anastrepha</i> (Diptera: Tephritidae) e suas interações com o endossimbionte <i>Wolbachia</i> e parasitoide (Hymenoptera: Braconidae) em uma área de Tabuleiro Costeiro do Rio Grande do Norte",
+            tituloTexto:
+                "Biodiversidade de moscas-das-frutas do gênero Anastrepha (Diptera: Tephritidae) e suas interações com o endossimbionte Wolbachia e parasitoide (Hymenoptera: Braconidae) em uma área de Tabuleiro Costeiro do Rio Grande do Norte",
+            tipo: "EXTERNO",
+            subtipo: "Projeto Novo",
+            natureza: "Projeto de Pesquisa",
+            tipoPesquisa: "Não informado no SIGAA",
+            situacaoSigaa: "EM EXECUÇÃO (registro histórico 2014–2016)",
+            statusVisual: "hist",
+            statusLabel: "Histórico (2014–2016)",
+            categoriaPeriodo: "historico",
+            periodo: "30/01/2014 a 30/01/2016",
+            notaHtml:
+                "Consta no SIGAA como <strong>EM EXECUÇÃO</strong>, porém o período cadastrado refere-se ao biênio <strong>2014–2016</strong> (acervo histórico do laboratório).",
+            edital: "Projeto Externo",
+            cota: "Sem cota PIBIC cadastrada",
+            processo: "Não informado no SIGAA",
+            unidade: "CB – Departamento de Biologia Celular e Genética (DBG)",
+            centro: "Centro de Biociências (CB)",
+            email: "jmsouza@cb.ufrn.br",
+            area: "Ciências Biológicas / Zoologia / Zoologia Aplicada / Controle Populacional de Animais",
+            grupo: "Estudo da Biologia, Ecologia e Genética das Moscas-das-Frutas (GCA012-00)",
+            linha: "Biologia, Ecologia e Genética das moscas-das-frutas",
+            palavrasChave: [
+                "Tephritidae",
+                "Moscas-das-frutas",
+                "Wolbachia",
+                "Parasitoide",
+                "Tabuleiro Costeiro"
+            ],
+            resumoHtml:
+                "Investigação da diversidade de moscas-das-frutas do gênero <i>Anastrepha</i> (Diptera: Tephritidae), suas plantas hospedeiras silvestres, parasitoides associados (Hymenoptera: Braconidae) e linhagens do endossimbionte intracelular <i>Wolbachia</i> (gene <i>wsp</i>) em área de tabuleiro costeiro na Base Militar da Barreira do Inferno, Rio Grande do Norte, incluindo análises de incompatibilidade citoplasmática e filogenia molecular.",
+            justificativaHtml:
+                "<p>Os tabuleiros costeiros abrigam flora nativa com hospedeiros pouco estudados fora dos polos agrícolas comerciais. Prospectar espécies de tefritídeos, parasitoides e linhagens de <i>Wolbachia</i> nessas áreas amplia o conhecimento sobre transmissão horizontal, especiação e potencial de controle biológico no RN.</p>",
+            objetivoGeralHtml:
+                "Identificar espécies de tefritídeos e seus parasitoides e caracterizar molecularmente as linhagens de <i>Wolbachia</i> presentes nos hospedeiros em área de tabuleiro costeiro localizada na Base Militar da Barreira do Inferno, RN.",
+            objetivosEspecificosHtml: [
+                "Identificar hospedeiros silvestres de espécies de moscas-das-frutas.",
+                "Realizar levantamento populacional via coleta de frutos e armadilhas McPhail.",
+                "Determinar índices de infestação, MAD e índices de parasitismo.",
+                "Prospectar, caracterizar supergrupos e estimar a densidade populacional de <i>Wolbachia</i> por marcadores moleculares.",
+                "Comparar filogeneticamente as linhagens identificadas com sequências conhecidas de outros hospedeiros."
+            ],
+            metodoHtml: [
+                "<strong>Amostragem de campo e índices:</strong> Coleta de frutos e armadilhas McPhail com hidrolisado enzimático de proteínas a 5% (revisão a cada 7 dias). Cálculo de MAD, índice de infestação (pupas/fruto) e índice de parasitismo (IP).",
+                "<strong>Extração de DNA e PCR:</strong> Protocolo adaptado de \"Single fly DNA extraction\" (Jowett, 1986), tratamento com RNase A e amplificação do gene <i>wsp</i> (iniciadores 81F e 691R) e controle eucariótico 28S rDNA em géis de agarose 1%.",
+                "<strong>Sequenciamento e filogenia:</strong> Purificação, sequenciamento automático com BigDye 2.0 (iniciadores DF2 e DR2; ABI-377), alinhamento em ClustalW/BioEdit, haplótipos no DnaSP v5, seleção de modelo no Modeltest e inferência por Máxima Verossimilhança no MEGA4."
+            ],
+            equipe: [
+                { nome: "João Maria Gomes Alencar de Souza", categoria: "Docente", funcao: "Coordenador(a)", ch: "10h" },
+                { nome: "Francisco Pepino de Macedo", categoria: "Docente", funcao: "Coordenador(a) Adjunto(a)", ch: "10h" },
+                { nome: "Lucia Maria de Almeida", categoria: "Docente", funcao: "Colaborador(a)", ch: "10h" },
+                { nome: "Mayara Madja Fernandes Medeiros Santos", categoria: "Servidor", funcao: "Colaborador(a)", ch: "10h" },
+                { nome: "Tibério Graco Araújo da Silva", categoria: "Servidor", funcao: "Colaborador(a)", ch: "10h" }
+            ],
+            planos: [],
+            referencias: [
+                "ARAÚJO, E. L. et al. Moscas-das-Frutas (Diptera: Tephritidae) no Semi-Árido do Rio Grande do Norte. Neotropical Entomology, v. 34, n. 6, p. 889–894, 2005.",
+                "BALDO, L.; WERREN, J. H. Revisiting Wolbachia supergroup typing based on wsp. Current Microbiology, v. 55, p. 81–87, 2007.",
+                "COSCRATO, V. E. et al. Wolbachia in Anastrepha Fruit Flies (Diptera: Tephritidae). 2009.",
+                "HILGENBOECKER, K. et al. How many species are infected with Wolbachia? FEMS Microbiology Letters, v. 281, p. 215–220, 2008.",
+                "ROCHA, L. S. et al. Occurrence of Wolbachia in Brazilian samples of Ceratitis capitata. Neotropical Entomology, v. 34, p. 1013–1015, 2005.",
+                "SELIVON, D. et al. Wolbachia endosymbiont in a species of Anastrepha fraterculus complex. Invertebrate Reproduction & Development, v. 42, p. 121–127, 2002.",
+                "WERREN, J. H.; GUO, L. R.; WINDSOR, D. Distribution of Wolbachia in neotropical arthropods. Proc. R. Soc. Lond. B, v. 262, p. 197–204, 1995.",
+                "ZHOU, W.; ROUSSET, F.; O'NEILL, S. Phylogeny and PCR based classification of Wolbachia strains using wsp gene sequences. Proc. R. Soc. Lond. B, v. 261, p. 55–63, 1998."
+            ]
+        },
+        {
+            codigo: "PVA8656-2012",
+            tituloHtml:
+                "A importância dos caracteres morfológicos na escolha de parceiros sexuais na espécie de moscas-das-frutas <i>Anastrepha obliqua</i> (Diptera: Tephritidae)",
+            tituloTexto:
+                "A importância dos caracteres morfológicos na escolha de parceiros sexuais na espécie de moscas-das-frutas Anastrepha obliqua (Diptera: Tephritidae)",
+            tipo: "INTERNO",
+            subtipo: "Projeto Novo",
+            natureza: "Projeto de Pesquisa",
+            tipoPesquisa: "Não informado no SIGAA",
+            situacaoSigaa: "EM EXECUÇÃO (cota histórica 2012–2013)",
+            statusVisual: "hist",
+            statusLabel: "Histórico (2012–2013)",
+            categoriaPeriodo: "historico",
+            periodo: "01/08/2012 a 31/07/2013",
+            notaHtml:
+                "Consta no SIGAA como <strong>EM EXECUÇÃO</strong>, porém a cota vinculada corresponde ao período <strong>2012–2013</strong> (acervo histórico do laboratório). Nota editorial: o texto original do SIGAA também cita contextualização referente a <i>Anastrepha zenildae</i> na justificativa/resumo.",
+            edital: "Edital PIBIC / PIBIC-AF / PIBIT 2012–2013",
+            cota: "2012–2013 (01/08/2012 a 31/07/2013)",
+            processo: "Não informado no SIGAA",
+            unidade: "CB – Departamento de Biologia Celular e Genética (DBG)",
+            centro: "Centro de Biociências (CB)",
+            email: "jmsouza@cb.ufrn.br",
+            area: "Ciências Biológicas / Zoologia / Zoologia Aplicada / Controle Populacional de Animais",
+            grupo: "Estudo da Biologia, Ecologia e Genética das Moscas-das-Frutas (GCA012-00)",
+            linha: "Comportamento de moscas-das-frutas",
+            palavrasChave: [
+                "Anastrepha",
+                "Tephritidae",
+                "Seleção sexual",
+                "Morfometria",
+                "Comportamento"
+            ],
+            resumoHtml:
+                "Compreender os fatores comportamentais e morfológicos que regem a seleção sexual em <i>Anastrepha</i> subsidia programas de monitoramento e a Técnica do Inseto Estéril (TIE). Este projeto avalia a competição entre machos na formação de <i>lek</i>, a aceitação pelas fêmeas e a influência de caracteres morfométricos e merísticos (como cerdas da placa frontal e medidas alares/corporais) no sucesso de cópula de <i>Anastrepha obliqua</i>.",
+            justificativaHtml:
+                "<p>Como o Rio Grande do Norte concentra áreas expressivas de fruticultura voltadas à exportação e mantém área livre de <i>Anastrepha grandis</i>, estudos sobre comportamento reprodutivo natural e assimetria flutuante auxiliam no aperfeiçoamento de estratégias de controle e na formação interdisciplinar de estudantes em entomologia, ecologia e genética.</p>",
+            objetivoGeralHtml:
+                "Investigar o papel dos caracteres morfológicos na seleção sexual de <i>Anastrepha obliqua</i>.",
+            objetivosEspecificosHtml: [
+                "Avaliar o grau de competitividade entre machos e identificar aspectos do comportamento de corte que influenciam a receptividade feminina.",
+                "Identificar diferenças morfológicas (comprimento e forma das asas, comprimento do corpo, pernas e número/assimetria de cerdas da placa frontal) entre machos aceitos e rejeitados durante a corte e cópula."
+            ],
+            metodoHtml: [
+                "<strong>Criação e arenas experimentais:</strong> Espécimes de <i>A. obliqua</i> obtidos de goiaba e manga mantidos a 23 ± 2 °C, UR 80 ± 5% e fotoperíodo 12:12 h. Unidades experimentais com 6 machos e 1 fêmea (virgens, 14–16 dias pós-eclosão) observadas pelo método de \"todas as ocorrências\" por até 6 h.",
+                "<strong>Análise morfológica e assimetria:</strong> Classificação dos machos conforme vitória/derrota no <i>lek</i> e sucesso de cópula. Medição digital (Motic Images Plus 2.0) de asa, tórax, cabeça, face, tíbia e fêmur (1º e 3º pares) e contagem bilateral das cerdas frontais (|D − E|).",
+                "<strong>Estatística:</strong> Teste de normalidade Kolmogorov–Smirnov, ANOVA (p &lt; 0,05), regressão logística múltipla e razão de chances (<i>odds ratio</i>) no software Statistica® 5.5."
+            ],
+            equipe: [
+                { nome: "João Maria Gomes Alencar de Souza", categoria: "Docente", funcao: "Coordenador(a)", ch: "30h" },
+                { nome: "Francisco Pepino de Macedo", categoria: "Docente", funcao: "Coordenador(a) Adjunto(a)", ch: "10h" },
+                { nome: "Lucia Maria de Almeida", categoria: "Docente", funcao: "Colaborador(a)", ch: "10h" }
+            ],
+            planos: [],
+            referencias: [
+                "ALUJA, M. et al. Behavior and interactions between Anastrepha ludens and A. obliqua on field cage mango tree I. Fruit Flies of Economic Importance, 1983.",
+                "ANDERSSON, M. Sexual Selection. Princeton University Press, 1994.",
+                "CALKINS, C. O.; ASHLEY, T. R. The impact of poor quality of mass-reared Mediterranean fruit flies on the Sterile Insect Technique. Journal of Applied Entomology, v. 108, p. 401–408, 1989.",
+                "MOLLER, A. P.; POMIANKOWSKI, A. Fluctuating asymmetry and sexual selection. Genetica, v. 89, p. 267–269, 1993.",
+                "RODRIGUERO, M. S. et al. Morphometric traits and sexual selection in Medfly under field cage conditions. Florida Entomologist, 2002.",
+                "SCIURANO, R. B. et al. Sexual selection on multivariate phenotype in Anastrepha fraterculus from Argentina. Florida Entomologist, v. 90, p. 163–170, 2007.",
+                "SOUZA, J. M. G. A. et al. Asymmetry of frontal bristles and postocular setae in species and hybrids of Anastrepha fraterculus complex. Genetics and Molecular Biology, v. 30, n. 1, p. 145–151, 2007."
+            ]
+        },
+        {
+            codigo: "PVA8744-2012",
+            tituloHtml:
+                "Avaliação do potencial do endossimbionte <i>Wolbachia</i> no controle populacional de <i>Ceratitis capitata</i> (Diptera: Tephritidae) no Rio Grande do Norte",
+            tituloTexto:
+                "Avaliação do potencial do endossimbionte Wolbachia no controle populacional de Ceratitis capitata (Diptera: Tephritidae) no Rio Grande do Norte",
+            tipo: "INTERNO",
+            subtipo: "Projeto Novo",
+            natureza: "Projeto de Pesquisa",
+            tipoPesquisa: "Não informado no SIGAA",
+            situacaoSigaa: "EM EXECUÇÃO (cota histórica 2012–2013)",
+            statusVisual: "hist",
+            statusLabel: "Histórico (2012–2013)",
+            categoriaPeriodo: "historico",
+            periodo: "01/08/2012 a 31/07/2013",
+            notaHtml:
+                "Consta no SIGAA como <strong>EM EXECUÇÃO</strong>, porém refere-se à cota <strong>2012–2013</strong>. A importação deste registro está parcial (o texto original foi interrompido na seção de PCR do gene eucariótico 28S rDNA); equipe, referências e planos ainda aguardam complementação.",
+            edital: "Edital PIBIC / PIBIC-AF / PIBIT 2012–2013",
+            cota: "2012–2013 (01/08/2012 a 31/07/2013)",
+            processo: "Não informado no SIGAA",
+            unidade: "CB – Departamento de Biologia Celular e Genética (DBG)",
+            centro: "Centro de Biociências (CB)",
+            email: "jmsouza@cb.ufrn.br",
+            area: "Ciências Biológicas / Genética / Genética Molecular e de Microrganismos",
+            grupo: "Estudo da Biologia, Ecologia e Genética das Moscas-das-Frutas (GCA012-00)",
+            linha: "Biologia das interações simbióticas",
+            palavrasChave: [
+                "Wolbachia",
+                "Tephritidae",
+                "Incompatibilidade citoplasmática",
+                "Ceratitis capitata"
+            ],
+            resumoHtml:
+                "Estudo da diversidade de linhagens de <i>Wolbachia</i> e de testes de incompatibilidade citoplasmática (unidirecional e bidirecional) em cruzamentos intraespecíficos de <i>Ceratitis capitata</i> (Diptera: Tephritidae) no Rio Grande do Norte, por meio de amplificação via PCR do gene <i>wsp</i>, sequenciamento e análises filogenéticas.",
+            justificativaHtml:
+                "<p>A incompatibilidade citoplasmática induzida pela α-proteobactéria endossimbionte <i>Wolbachia</i> altera a viabilidade embrionária conforme o status de infecção dos parentais, representando uma ferramenta investigativa relevante para compreender dinâmicas reprodutivas e subsidiar alternativas de controle populacional em tefritídeos.</p>",
+            objetivoGeralHtml:
+                "Avaliar a ocorrência e a diversidade molecular de <i>Wolbachia</i> e testar seu potencial via incompatibilidade citoplasmática no controle populacional de <i>Ceratitis capitata</i> no Rio Grande do Norte.",
+            objetivosEspecificosHtml: [
+                "Registro parcial importado do SIGAA — objetivos específicos detalhados ainda não disponíveis neste arquivo."
+            ],
+            metodoHtml: [
+                "<strong>Cruzamentos intraespecíficos:</strong> Caixas populacionais (30 × 30 × 30 cm; 7 a 15 casais) contemplando as quatro combinações de status de infecção (infectado × infectado, infectado × não infectado, não infectado × infectado e não infectado × não infectado).",
+                "<strong>Extração de DNA e PCR:</strong> Extração individual do abdômen (Jowett, 1986) com tratamento por RNase A, seguida de amplificação do gene <i>wsp</i> (iniciadores 81F e 691R) e controle positivo/qualidade com o gene eucariótico 28S rDNA (linhagem controle de <i>C. capitata</i> segundo Rocha et al., 2005).",
+                "<strong>Análise molecular:</strong> Sequenciamento dos fragmentos amplificados para análises filogenéticas (detalhes complementares do protocolo pendentes de importação integral do SIGAA)."
+            ],
+            equipe: [],
+            planos: [],
+            referencias: []
+        }
+    ];
+
+    /* Lista achatada de planos para o Bloco 2 */
+    const TODOS_PLANOS = PROJETOS_PESQUISA.flatMap((proj) =>
+        proj.planos.map((plano) => ({
+            ...plano,
+            alunos: Array.isArray(plano.alunos) ? plano.alunos : (plano.aluno ? [plano.aluno] : []),
+            projetoCodigo: proj.codigo,
+            projetoTitulo: proj.tituloTexto
+        }))
+    );
+
+    /* ---------- Utilidades ---------- */
+    const normalizeText = (str) =>
+        String(str || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase();
+
+    const stripHtml = (html) => {
+        const div = document.createElement("div");
+        div.innerHTML = html;
+        return div.textContent || div.innerText || "";
+    };
+
+    const getStatusBadgeClass = (status) => {
+        const s = normalizeText(status);
+        if (s.includes("andamento")) return "pesq-badge--exec";
+        if (s.includes("finalizado")) return "pesq-badge--fin";
+        if (s.includes("expirado")) return "pesq-badge--exp";
+        return "pesq-badge--fin";
+    };
+
+    const getProjectStatusClass = (statusVisual) => {
+        if (statusVisual === "exec") return "pesq-badge--exec";
+        if (statusVisual === "renov") return "pesq-badge--renov";
+        if (statusVisual === "hist") return "pesq-badge--hist";
+        return "pesq-badge--fin";
+    };
+
+    const renderStudentsHtml = (alunos) => {
+        if (!Array.isArray(alunos) || !alunos.length) {
+            return `
+                <div class="pesq-plan-students pesq-plan-students--empty">
+                    <i class="ri-user-line"></i>
+                    <span>Discente não informado</span>
+                </div>
+            `;
         }
 
-        // Oculta links diretos do portal que estejam fora do bloco de inscrição (se houver)
-        const portalLinks = card.querySelectorAll('a[href*="loginCursosEventosExtensao.jsf"]');
-        portalLinks.forEach((link) => {
-            if (enrollBox && enrollBox.contains(link)) return;
-            link.hidden = !show;
+        const items = alunos
+            .map((nome) => {
+                const candidates = getStudentPhotos(nome);
+                const photoSrc = candidates[0] || "";
+                const fallbackSrc = candidates[1] || "";
+                const initials = getInitials(nome);
+                const onErrorAttr = fallbackSrc
+                    ? `if (!this.dataset.triedPos) { this.dataset.triedPos = '1'; this.src = '${fallbackSrc}'; } else { this.style.display = 'none'; this.parentElement.classList.add('is-fallback'); }`
+                    : `this.style.display = 'none'; this.parentElement.classList.add('is-fallback');`;
+
+                return `
+                    <div class="pesq-student-chip">
+                        <span class="pesq-student-avatar" data-initials="${initials}">
+                            <img
+                                src="${photoSrc}"
+                                alt="Foto de ${nome}"
+                                loading="lazy"
+                                onerror="${onErrorAttr}"
+                            >
+                            <span class="pesq-student-initials">${initials}</span>
+                        </span>
+                        <span class="pesq-student-name">${nome}</span>
+                    </div>
+                `;
+            })
+            .join("");
+
+        return `<div class="pesq-plan-students">${items}</div>`;
+    };
+
+    /* ---------- Estado dos filtros e paginação ---------- */
+    const getEffectivePageSize = (chosenSize, desktopDefault) => {
+        if (isMobileViewport()) return 1;
+        if (chosenSize === "todos") return Infinity;
+        return Number(chosenSize) || desktopDefault;
+    };
+
+    const buildPageSequence = (currentPage, totalPages) => {
+        if (totalPages <= 10) {
+            return Array.from({ length: totalPages }, (_, i) => i + 1);
+        }
+        const pages = new Set([1, totalPages, currentPage - 1, currentPage, currentPage + 1]);
+        for (let p = 1; p <= Math.min(3, totalPages); p++) pages.add(p);
+        const sorted = Array.from(pages)
+            .filter((p) => p >= 1 && p <= totalPages)
+            .sort((a, b) => a - b);
+
+        const result = [];
+        for (let i = 0; i < sorted.length; i++) {
+            if (i > 0 && sorted[i] - sorted[i - 1] > 1) {
+                result.push("...");
+            }
+            result.push(sorted[i]);
+        }
+        return result;
+    };
+
+    const state = {
+        projPeriod: "todos",
+        projTipo: "todos",
+        projLinha: "todas",
+        projSearch: "",
+        projPageSize: isMobileViewport() ? 1 : DEFAULT_PROJ_PER_PAGE,
+        projUserSelectedSize: false,
+        projPage: 1,
+
+        planStatus: "todos",
+        planProjeto: "todos",
+        planSearch: "",
+        planPageSize: isMobileViewport() ? 1 : DEFAULT_PLAN_PER_PAGE,
+        planUserSelectedSize: false,
+        planPage: 1,
+
+        currentProjectCode: null,
+        currentTab: "visao-geral",
+        lastFocused: null
+    };
+
+    /* ---------- Inicialização quando DOM estiver pronto ---------- */
+    document.addEventListener("DOMContentLoaded", () => {
+        const dom = {
+            statTotalProj: document.getElementById("stat-total-projetos"),
+            statVigentes: document.getElementById("stat-vigentes"),
+            statHistoricos: document.getElementById("stat-historicos"),
+            statTotalPlanos: document.getElementById("stat-total-planos"),
+
+            projPeriodBtns: document.querySelectorAll("#proj-period-filters .pesq-filter-btn"),
+            projSearch: document.getElementById("proj-search"),
+            projTipo: document.getElementById("proj-tipo-filter"),
+            projLinha: document.getElementById("proj-linha-filter"),
+            projReset: document.getElementById("proj-reset-btn"),
+            projEmptyReset: document.getElementById("proj-empty-reset"),
+            projCount: document.getElementById("proj-results-count"),
+            projGrid: document.getElementById("pesq-projects-grid"),
+            projPagination: document.getElementById("proj-pagination"),
+            projEmpty: document.getElementById("proj-empty"),
+
+            planStatusBtns: document.querySelectorAll("#plan-status-filters .pesq-filter-btn"),
+            planSearch: document.getElementById("plan-search"),
+            planProjeto: document.getElementById("plan-project-filter"),
+            planReset: document.getElementById("plan-reset-btn"),
+            planEmptyReset: document.getElementById("plan-empty-reset"),
+            planCount: document.getElementById("plan-results-count"),
+            planGrid: document.getElementById("pesq-workplans-grid"),
+            planPagination: document.getElementById("plan-pagination"),
+            planEmpty: document.getElementById("plan-empty"),
+
+            modalOverlay: document.getElementById("pesq-modal-overlay"),
+            modal: document.getElementById("pesq-modal"),
+            modalBadges: document.getElementById("pesq-modal-badges"),
+            modalTitle: document.getElementById("pesq-modal-title"),
+            modalSub: document.getElementById("pesq-modal-sub"),
+            modalBody: document.getElementById("pesq-modal-body"),
+            modalClose: document.getElementById("pesq-modal-close"),
+            modalCloseFooter: document.getElementById("pesq-modal-close-footer"),
+            modalCopyBtn: document.getElementById("pesq-copy-link-btn"),
+            modalTabBtns: document.querySelectorAll("#pesq-modal-tabs .pesq-tab-btn"),
+            tabCountEquipe: document.getElementById("tab-count-equipe"),
+            tabCountPlanos: document.getElementById("tab-count-planos"),
+            tabCountRefs: document.getElementById("tab-count-refs")
+        };
+
+        /* KPIs dinâmicos */
+        dom.statTotalProj.textContent = PROJETOS_PESQUISA.length;
+        dom.statVigentes.textContent = PROJETOS_PESQUISA.filter(
+            (p) => p.categoriaPeriodo === "recente"
+        ).length;
+        dom.statHistoricos.textContent = PROJETOS_PESQUISA.filter(
+            (p) => p.categoriaPeriodo === "historico"
+        ).length;
+        dom.statTotalPlanos.textContent = TODOS_PLANOS.length;
+
+        /* Preencher dropdown de Linhas de Pesquisa */
+        const linhasUnicas = Array.from(new Set(PROJETOS_PESQUISA.map((p) => p.linha)));
+        linhasUnicas.forEach((linha) => {
+            const opt = document.createElement("option");
+            opt.value = linha;
+            opt.textContent = linha;
+            dom.projLinha.appendChild(opt);
         });
 
-        const actions = card.querySelector('.ext-card__actions');
-        if (actions) {
-            const hasVisibleChild = Array.from(actions.children).some((child) => !child.hidden);
-            actions.hidden = !hasVisibleChild;
-        }
-    }
+        /* Preencher dropdown de Projetos no Bloco 2 */
+        const projetosComPlanos = PROJETOS_PESQUISA.filter((p) => p.planos.length > 0);
+        projetosComPlanos.forEach((proj) => {
+            const opt = document.createElement("option");
+            opt.value = proj.codigo;
+            opt.textContent = `${proj.codigo} (${proj.planos.length})`;
+            dom.planProjeto.appendChild(opt);
+        });
 
-    function updateStatusesAndEnrollment() {
-        const now = new Date();
+        /* Atualizar contadores nos botões de filtro dos planos */
+        dom.planStatusBtns.forEach((btn) => {
+            const st = btn.dataset.status;
+            const total =
+                st === "todos"
+                    ? TODOS_PLANOS.length
+                    : TODOS_PLANOS.filter((pl) => pl.situacao === st).length;
+            btn.textContent = `${btn.textContent} (${total})`;
+        });
 
-        cards.forEach((card) => {
-            const type = card.dataset.type;
-            let status = card.dataset.status;
-            const { startDate, endDate } = getPeriodDates(card);
-
-            // 1. Passou da data de término -> vira "concluido"
-            if (status !== 'concluido' && endDate && now > endDate) {
-                status = 'concluido';
-                card.dataset.status = 'concluido';
-                setStatusBadge(card, 'concluido');
+        /* Controle genérico de barra de paginação */
+        const renderPaginationBar = ({
+            container,
+            totalItems,
+            pageSize,
+            currentPage,
+            sizeOptions,
+            activeSizeValue,
+            onPageChange,
+            onSizeChange
+        }) => {
+            if (!container) return;
+            if (totalItems === 0) {
+                container.innerHTML = "";
+                container.hidden = true;
+                return;
             }
+            container.hidden = false;
 
-            // 2. Define exibição da área de inscrição por tipo e prazo
-            let canEnroll = false;
+            const effectiveSize = getEffectivePageSize(pageSize, DEFAULT_PROJ_PER_PAGE);
+            const totalPages = Number.isFinite(effectiveSize)
+                ? Math.max(1, Math.ceil(totalItems / effectiveSize))
+                : 1;
+            const safePage = Math.min(Math.max(1, currentPage), totalPages);
 
-            if (status === 'concluido') {
-                canEnroll = false;
-            } else if (type === 'projeto') {
-                // Projeto ativo: inscrição sempre disponível enquanto não concluir
-                canEnroll = true;
-            } else {
-                // Curso ou evento: inscrição apenas antes da data de início
-                // (ou até data-enroll-end, caso você informe uma data limite diferente)
-                const hasCustomEnrollEnd = Boolean(card.dataset.enrollEnd);
-                const cutoff = hasCustomEnrollEnd
-                    ? parseLocalDate(card.dataset.enrollEnd, true)
-                    : startDate;
+            const sizeButtonsHtml = sizeOptions
+                .map((opt) => {
+                    const isActive = String(activeSizeValue) === String(opt);
+                    const label = opt === "todos" ? "Todos" : String(opt);
+                    return `<button type="button" class="pesq-size-btn ${isActive ? "active" : ""}" data-page-size="${opt}">${label}</button>`;
+                })
+                .join("");
 
-                if (cutoff) {
-                    canEnroll = hasCustomEnrollEnd ? (now <= cutoff) : (now < cutoff);
-
-                    if (!canEnroll && status === 'inscricoes-abertas') {
-                        status = 'em-andamento';
-                        card.dataset.status = 'em-andamento';
-                        setStatusBadge(card, 'em-andamento');
-                    } else if (canEnroll && status === 'em-andamento') {
-                        status = 'inscricoes-abertas';
-                        card.dataset.status = 'inscricoes-abertas';
-                        setStatusBadge(card, 'inscricoes-abertas');
+            const pageSeq = buildPageSequence(safePage, totalPages);
+            const pageButtonsHtml = pageSeq
+                .map((item) => {
+                    if (item === "...") {
+                        return `<span class="pesq-page-ellipsis" aria-hidden="true">...</span>`;
                     }
+                    const isCurrent = item === safePage;
+                    return `<button type="button" class="pesq-page-btn ${isCurrent ? "active" : ""}" data-page="${item}" aria-current="${isCurrent ? "page" : "false"}">${item}</button>`;
+                })
+                .join("");
+
+            container.innerHTML = `
+                <div class="pesq-size-control">
+                    <span class="pesq-pagination-label">Exibir por seção:</span>
+                    <div class="pesq-size-group" role="group" aria-label="Quantidade de itens por página">
+                        ${sizeButtonsHtml}
+                    </div>
+                </div>
+                <nav class="pesq-page-nav" aria-label="Seções de resultados">
+                    <button type="button" class="pesq-page-arrow" data-page="${safePage - 1}" ${safePage <= 1 ? "disabled" : ""} aria-label="Seção anterior">
+                        <i class="ri-arrow-left-s-line"></i>
+                    </button>
+                    <div class="pesq-page-list">
+                        ${pageButtonsHtml}
+                    </div>
+                    <button type="button" class="pesq-page-arrow" data-page="${safePage + 1}" ${safePage >= totalPages ? "disabled" : ""} aria-label="Próxima seção">
+                        <i class="ri-arrow-right-s-line"></i>
+                    </button>
+                </nav>
+            `;
+
+            container.querySelectorAll("[data-page-size]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    onSizeChange(btn.dataset.pageSize);
+                });
+            });
+
+            container.querySelectorAll("[data-page]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    if (btn.disabled) return;
+                    const nextPage = Number(btn.dataset.page);
+                    if (!Number.isNaN(nextPage)) {
+                        onPageChange(nextPage);
+                    }
+                });
+            });
+        };
+
+        /* ---------- Renderização: Bloco 1 (Projetos) ---------- */
+        const renderProjects = (scrollToTop = false) => {
+            const q = normalizeText(state.projSearch.trim());
+            const filtered = PROJETOS_PESQUISA.filter((proj) => {
+                if (state.projPeriod !== "todos" && proj.categoriaPeriodo !== state.projPeriod) {
+                    return false;
+                }
+                if (state.projTipo !== "todos" && proj.tipo !== state.projTipo) {
+                    return false;
+                }
+                if (state.projLinha !== "todas" && proj.linha !== state.projLinha) {
+                    return false;
+                }
+                if (q) {
+                    const haystack = normalizeText(
+                        [
+                            proj.codigo,
+                            proj.tituloTexto,
+                            proj.linha,
+                            proj.tipo,
+                            proj.situacaoSigaa,
+                            proj.palavrasChave.join(" "),
+                            stripHtml(proj.resumoHtml),
+                            proj.equipe.map((m) => m.nome).join(" ")
+                        ].join(" ")
+                    );
+                    if (!haystack.includes(q)) return false;
+                }
+                return true;
+            });
+
+            const effectiveSize = getEffectivePageSize(state.projPageSize, DEFAULT_PROJ_PER_PAGE);
+            const totalPages = Number.isFinite(effectiveSize)
+                ? Math.max(1, Math.ceil(filtered.length / effectiveSize))
+                : 1;
+            if (state.projPage > totalPages) state.projPage = totalPages;
+            if (state.projPage < 1) state.projPage = 1;
+
+            const startIdx = Number.isFinite(effectiveSize)
+                ? (state.projPage - 1) * effectiveSize
+                : 0;
+            const visibleItems = Number.isFinite(effectiveSize)
+                ? filtered.slice(startIdx, startIdx + effectiveSize)
+                : filtered;
+
+            if (!filtered.length) {
+                dom.projCount.textContent = `Exibindo 0 de ${PROJETOS_PESQUISA.length} projeto(s).`;
+            } else {
+                const endIdx = startIdx + visibleItems.length;
+                dom.projCount.textContent = `Exibindo ${startIdx + 1}–${endIdx} de ${filtered.length} filtrado(s) (${PROJETOS_PESQUISA.length} no total) · Seção ${state.projPage} de ${totalPages}.`;
+            }
+
+            dom.projGrid.innerHTML = "";
+            dom.projEmpty.hidden = filtered.length > 0;
+
+            visibleItems.forEach((proj) => {
+                const card = document.createElement("article");
+                card.className = "pesq-card";
+
+                const tagsHtml = proj.palavrasChave
+                    .slice(0, 4)
+                    .map((kw) => `<span class="pesq-tag">${kw}</span>`)
+                    .join("");
+
+                const coord =
+                    proj.equipe.find((m) => m.funcao.toLowerCase().startsWith("coordenador(a)"))?.nome ||
+                    "Prof. Dr. João Maria Gomes Alencar de Souza";
+
+                card.innerHTML = `
+                    <div class="pesq-badges">
+                        <span class="pesq-badge pesq-badge--code">${proj.codigo}</span>
+                        <span class="pesq-badge ${getProjectStatusClass(proj.statusVisual)}">${proj.statusLabel}</span>
+                        <span class="pesq-badge ${proj.tipo === "INTERNO" ? "pesq-badge--interno" : "pesq-badge--externo"}">${proj.tipo}</span>
+                    </div>
+                    <h4 class="pesq-card-title">${proj.tituloHtml}</h4>
+                    <div class="pesq-card-meta">
+                        <span><i class="ri-calendar-line"></i> ${proj.periodo}</span>
+                        <span><i class="ri-user-star-line"></i> Coord.: ${coord}</span>
+                        <span><i class="ri-git-branch-line"></i> ${proj.linha}</span>
+                    </div>
+                    <p class="pesq-card-summary">${proj.resumoHtml}</p>
+                    <div class="pesq-tags">${tagsHtml}</div>
+                    <div class="pesq-card-footer">
+                        <div class="pesq-card-counts">
+                            <span title="Membros registrados"><i class="ri-team-line"></i> ${proj.equipe.length || "—"}</span>
+                            <span title="Planos de trabalho vinculados"><i class="ri-file-list-3-line"></i> ${proj.planos.length}</span>
+                        </div>
+                        <button type="button" class="pesq-btn-primary" data-open-project="${proj.codigo}">
+                            <i class="ri-eye-line"></i> Ver detalhes
+                        </button>
+                    </div>
+                `;
+                dom.projGrid.appendChild(card);
+            });
+
+            renderPaginationBar({
+                container: dom.projPagination,
+                totalItems: filtered.length,
+                pageSize: state.projPageSize,
+                currentPage: state.projPage,
+                sizeOptions: PROJ_PAGE_SIZE_OPTIONS,
+                activeSizeValue: isMobileViewport() && !state.projUserSelectedSize ? 1 : state.projPageSize,
+                onSizeChange: (val) => {
+                    state.projUserSelectedSize = true;
+                    state.projPageSize = val === "todos" ? "todos" : Number(val);
+                    state.projPage = 1;
+                    renderProjects(true);
+                },
+                onPageChange: (page) => {
+                    state.projPage = page;
+                    renderProjects(true);
+                }
+            });
+
+            if (scrollToTop) {
+                dom.projGrid.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+        };
+
+        /* ---------- Renderização: Bloco 2 (Planos de Trabalho) ---------- */
+        const renderWorkplans = (scrollToTop = false) => {
+            const q = normalizeText(state.planSearch.trim());
+            const filtered = TODOS_PLANOS.filter((plano) => {
+                if (state.planStatus !== "todos" && plano.situacao !== state.planStatus) {
+                    return false;
+                }
+                if (state.planProjeto !== "todos" && plano.projetoCodigo !== state.planProjeto) {
+                    return false;
+                }
+                if (q) {
+                    const haystack = normalizeText(
+                        [
+                            stripHtml(plano.tituloHtml),
+                            (plano.alunos || []).join(" "),
+                            plano.projetoCodigo,
+                            plano.situacao,
+                            plano.bolsa
+                        ].join(" ")
+                    );
+                    if (!haystack.includes(q)) return false;
+                }
+                return true;
+            });
+
+            const effectiveSize = getEffectivePageSize(state.planPageSize, DEFAULT_PLAN_PER_PAGE);
+            const totalPages = Number.isFinite(effectiveSize)
+                ? Math.max(1, Math.ceil(filtered.length / effectiveSize))
+                : 1;
+            if (state.planPage > totalPages) state.planPage = totalPages;
+            if (state.planPage < 1) state.planPage = 1;
+
+            const startIdx = Number.isFinite(effectiveSize)
+                ? (state.planPage - 1) * effectiveSize
+                : 0;
+            const visibleItems = Number.isFinite(effectiveSize)
+                ? filtered.slice(startIdx, startIdx + effectiveSize)
+                : filtered;
+
+            if (!filtered.length) {
+                dom.planCount.textContent = `Exibindo 0 de ${TODOS_PLANOS.length} plano(s) de trabalho.`;
+            } else {
+                const endIdx = startIdx + visibleItems.length;
+                dom.planCount.textContent = `Exibindo ${startIdx + 1}–${endIdx} de ${filtered.length} filtrado(s) (${TODOS_PLANOS.length} no total) · Seção ${state.planPage} de ${totalPages}.`;
+            }
+
+            dom.planGrid.innerHTML = "";
+            dom.planEmpty.hidden = filtered.length > 0;
+
+            visibleItems.forEach((plano) => {
+                const card = document.createElement("article");
+                card.className = "pesq-plan-card";
+                card.innerHTML = `
+                    <div class="pesq-badges">
+                        <span class="pesq-badge ${getStatusBadgeClass(plano.situacao)}">${plano.situacao}</span>
+                        <span class="pesq-badge pesq-badge--code">${plano.projetoCodigo}</span>
+                    </div>
+                    <p class="pesq-plan-title">${plano.tituloHtml}</p>
+                    ${renderStudentsHtml(plano.alunos)}
+                    <div class="pesq-plan-footer">
+                        <span class="pesq-plan-type"><i class="ri-award-line"></i> ${plano.bolsa}</span>
+                        <button type="button" class="pesq-link-btn" data-open-project="${plano.projetoCodigo}" data-open-tab="planos">
+                            Ver projeto vinculado <i class="ri-arrow-right-up-line"></i>
+                        </button>
+                    </div>
+                `;
+                dom.planGrid.appendChild(card);
+            });
+
+            renderPaginationBar({
+                container: dom.planPagination,
+                totalItems: filtered.length,
+                pageSize: state.planPageSize,
+                currentPage: state.planPage,
+                sizeOptions: PLAN_PAGE_SIZE_OPTIONS,
+                activeSizeValue: isMobileViewport() && !state.planUserSelectedSize ? 1 : state.planPageSize,
+                onSizeChange: (val) => {
+                    state.planUserSelectedSize = true;
+                    state.planPageSize = val === "todos" ? "todos" : Number(val);
+                    state.planPage = 1;
+                    renderWorkplans(true);
+                },
+                onPageChange: (page) => {
+                    state.planPage = page;
+                    renderWorkplans(true);
+                }
+            });
+
+            if (scrollToTop) {
+                dom.planGrid.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+        };
+
+        /* ---------- Modal ---------- */
+        const renderModalContent = (proj, tab) => {
+            dom.modalTabBtns.forEach((btn) => {
+                const isActive = btn.dataset.tab === tab;
+                btn.classList.toggle("active", isActive);
+                btn.setAttribute("aria-selected", String(isActive));
+            });
+
+            const noteHtml = proj.notaHtml
+                ? `<div class="pesq-note-box"><i class="ri-information-line"></i><div>${proj.notaHtml}</div></div>`
+                : "";
+
+            if (tab === "visao-geral") {
+                const kwHtml = proj.palavrasChave
+                    .map((kw) => `<span class="pesq-tag">${kw}</span>`)
+                    .join("");
+
+                dom.modalBody.innerHTML = `
+                    ${noteHtml}
+                    <div class="pesq-info-grid">
+                        <div class="pesq-info-item">
+                            <span class="pesq-info-label">Código / Natureza</span>
+                            <span class="pesq-info-value">${proj.codigo} · ${proj.natureza} (${proj.subtipo})</span>
+                        </div>
+                        <div class="pesq-info-item">
+                            <span class="pesq-info-label">Situação no SIGAA</span>
+                            <span class="pesq-info-value">${proj.situacaoSigaa}</span>
+                        </div>
+                        <div class="pesq-info-item">
+                            <span class="pesq-info-label">Período / Vigência</span>
+                            <span class="pesq-info-value">${proj.periodo}</span>
+                        </div>
+                        <div class="pesq-info-item">
+                            <span class="pesq-info-label">Tipo de Pesquisa</span>
+                            <span class="pesq-info-value">${proj.tipoPesquisa}</span>
+                        </div>
+                        <div class="pesq-info-item">
+                            <span class="pesq-info-label">Edital / Cota</span>
+                            <span class="pesq-info-value">${proj.edital} · ${proj.cota}</span>
+                        </div>
+                        <div class="pesq-info-item">
+                            <span class="pesq-info-label">Processo Associado</span>
+                            <span class="pesq-info-value">${proj.processo}</span>
+                        </div>
+                        <div class="pesq-info-item">
+                            <span class="pesq-info-label">Área de Conhecimento</span>
+                            <span class="pesq-info-value">${proj.area}</span>
+                        </div>
+                        <div class="pesq-info-item">
+                            <span class="pesq-info-label">Contato do Projeto</span>
+                            <span class="pesq-info-value"><a href="mailto:${proj.email}">${proj.email}</a></span>
+                        </div>
+                        <div class="pesq-info-item">
+                            <span class="pesq-info-label">Grupo de Pesquisa</span>
+                            <span class="pesq-info-value">${proj.grupo}</span>
+                        </div>
+                        <div class="pesq-info-item">
+                            <span class="pesq-info-label">Linha de Pesquisa</span>
+                            <span class="pesq-info-value">${proj.linha}</span>
+                        </div>
+                    </div>
+
+                    <div class="pesq-modal-block">
+                        <h4><i class="ri-file-text-line"></i> Resumo</h4>
+                        <p>${proj.resumoHtml}</p>
+                    </div>
+
+                    <div class="pesq-modal-block">
+                        <h4><i class="ri-lightbulb-line"></i> Contextualização e Justificativa</h4>
+                        ${proj.justificativaHtml}
+                    </div>
+
+                    <div class="pesq-modal-block">
+                        <h4><i class="ri-price-tag-3-line"></i> Palavras-chave</h4>
+                        <div class="pesq-tags">${kwHtml}</div>
+                    </div>
+                `;
+            } else if (tab === "objetivos-metodo") {
+                const espList = proj.objetivosEspecificosHtml
+                    .map((item) => `<li>${item}</li>`)
+                    .join("");
+                const metList = proj.metodoHtml.map((item) => `<li>${item}</li>`).join("");
+
+                const probBlock = proj.problemasPesquisaHtml?.length
+                    ? `<div class="pesq-modal-block">
+                        <h4><i class="ri-question-line"></i> Problemas de Pesquisa</h4>
+                        <ul class="pesq-modal-list">${proj.problemasPesquisaHtml.map((q) => `<li>${q}</li>`).join("")}</ul>
+                       </div>`
+                    : "";
+
+                const resBlock = proj.resultadosEsperadosHtml?.length
+                    ? `<div class="pesq-modal-block">
+                        <h4><i class="ri-checkbox-circle-line"></i> Resultados Esperados</h4>
+                        <ul class="pesq-modal-list">${proj.resultadosEsperadosHtml.map((r) => `<li>${r}</li>`).join("")}</ul>
+                       </div>`
+                    : "";
+
+                dom.modalBody.innerHTML = `
+                    ${noteHtml}
+                    <div class="pesq-modal-block">
+                        <h4><i class="ri-focus-2-line"></i> Objetivo Geral</h4>
+                        <p>${proj.objetivoGeralHtml}</p>
+                    </div>
+                    <div class="pesq-modal-block">
+                        <h4><i class="ri-list-check-2"></i> Objetivos Específicos</h4>
+                        <ul class="pesq-modal-list">${espList}</ul>
+                    </div>
+                    ${probBlock}
+                    <div class="pesq-modal-block">
+                        <h4><i class="ri-flask-line"></i> Método Científico (síntese)</h4>
+                        <ul class="pesq-modal-list">${metList}</ul>
+                    </div>
+                    ${resBlock}
+                `;
+            } else if (tab === "equipe") {
+                if (!proj.equipe.length) {
+                    dom.modalBody.innerHTML = `
+                        ${noteHtml}
+                        <p>A relação completa de membros deste projeto ainda não consta no arquivo importado.</p>
+                    `;
                 } else {
-                    canEnroll = status === 'inscricoes-abertas';
+                    const rows = proj.equipe
+                        .map(
+                            (m) => `
+                            <tr>
+                                <td>${m.nome}</td>
+                                <td>${m.categoria}</td>
+                                <td>${m.funcao}</td>
+                                <td>${m.ch}</td>
+                            </tr>`
+                        )
+                        .join("");
+
+                    dom.modalBody.innerHTML = `
+                        <div class="pesq-table-wrap">
+                            <table class="pesq-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Categoria</th>
+                                        <th>Função</th>
+                                        <th>CH Dedicada</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${rows}</tbody>
+                            </table>
+                        </div>
+                    `;
+                }
+            } else if (tab === "planos") {
+                if (!proj.planos.length) {
+                    dom.modalBody.innerHTML = `
+                        ${noteHtml}
+                        <p>Não há planos de trabalho de iniciação científica cadastrados para este projeto neste registro.</p>
+                    `;
+                } else {
+                    const items = proj.planos
+                        .map(
+                            (pl) => `
+                            <div class="pesq-modal-plan-item">
+                                <div class="pesq-badges">
+                                    <span class="pesq-badge ${getStatusBadgeClass(pl.situacao)}">${pl.situacao}</span>
+                                    <span class="pesq-badge pesq-badge--fin">${pl.bolsa}</span>
+                                </div>
+                                <p>${pl.tituloHtml}</p>
+                                ${renderStudentsHtml(pl.alunos)}
+                            </div>`
+                        )
+                        .join("");
+
+                    dom.modalBody.innerHTML = `<div class="pesq-modal-plans">${items}</div>`;
+                }
+            } else if (tab === "referencias") {
+                if (!proj.referencias.length) {
+                    dom.modalBody.innerHTML = `
+                        ${noteHtml}
+                        <p>Referências bibliográficas não disponíveis no trecho importado deste projeto.</p>
+                    `;
+                } else {
+                    const items = proj.referencias.map((r) => `<li>${r}</li>`).join("");
+                    dom.modalBody.innerHTML = `
+                        <div class="pesq-modal-block">
+                            <h4><i class="ri-book-2-line"></i> Referências principais</h4>
+                            <ol class="pesq-refs-list">${items}</ol>
+                        </div>
+                    `;
                 }
             }
 
-            toggleEnrollment(card, canEnroll);
+            dom.modalBody.scrollTop = 0;
+        };
+
+        const updateUrlParam = (code) => {
+            try {
+                const url = new URL(window.location.href);
+                if (code) {
+                    url.searchParams.set("projeto", code);
+                } else {
+                    url.searchParams.delete("projeto");
+                }
+                window.history.replaceState({}, "", url.toString());
+            } catch (_) {
+                /* Ignora em ambientes locais file:// restritos */
+            }
+        };
+
+        const openModal = (code, initialTab = "visao-geral") => {
+            const proj = PROJETOS_PESQUISA.find((p) => p.codigo === code);
+            if (!proj) return;
+
+            state.lastFocused = document.activeElement;
+            state.currentProjectCode = code;
+            state.currentTab = initialTab;
+
+            dom.modalBadges.innerHTML = `
+                <span class="pesq-badge pesq-badge--code">${proj.codigo}</span>
+                <span class="pesq-badge ${getProjectStatusClass(proj.statusVisual)}">${proj.statusLabel}</span>
+                <span class="pesq-badge ${proj.tipo === "INTERNO" ? "pesq-badge--interno" : "pesq-badge--externo"}">${proj.tipo}</span>
+            `;
+            dom.modalTitle.innerHTML = proj.tituloHtml;
+            dom.modalSub.textContent = `${proj.unidade} · ${proj.periodo}`;
+
+            dom.tabCountEquipe.textContent = proj.equipe.length;
+            dom.tabCountPlanos.textContent = proj.planos.length;
+            dom.tabCountRefs.textContent = proj.referencias.length;
+
+            renderModalContent(proj, initialTab);
+
+            dom.modalOverlay.hidden = false;
+            document.body.classList.add("pesq-modal-open");
+            updateUrlParam(code);
+
+            setTimeout(() => dom.modalClose.focus(), 20);
+        };
+
+        const closeModal = () => {
+            if (dom.modalOverlay.hidden) return;
+            dom.modalOverlay.hidden = true;
+            document.body.classList.remove("pesq-modal-open");
+            state.currentProjectCode = null;
+            updateUrlParam(null);
+
+            if (state.lastFocused && typeof state.lastFocused.focus === "function") {
+                state.lastFocused.focus();
+            }
+        };
+
+        /* ---------- Eventos ---------- */
+        dom.projPeriodBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                dom.projPeriodBtns.forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                state.projPeriod = btn.dataset.period;
+                state.projPage = 1;
+                renderProjects();
+            });
         });
-    }
 
-    function applyFilters() {
-        const year = yearSelect ? yearSelect.value : 'all';
-        const type = typeSelect ? typeSelect.value : 'all';
-        const status = statusSelect ? statusSelect.value : 'all';
-        let visible = 0;
-
-        cards.forEach((card) => {
-            const matchYear = year === 'all' || card.dataset.year === year;
-            const matchType = type === 'all' || card.dataset.type === type;
-            const matchStatus = status === 'all' || card.dataset.status === status;
-            const show = matchYear && matchType && matchStatus;
-
-            card.hidden = !show;
-            if (show) visible++;
+        dom.projSearch.addEventListener("input", (e) => {
+            state.projSearch = e.target.value;
+            state.projPage = 1;
+            renderProjects();
         });
 
-        const total = cards.length;
-        const noun = visible === 1 ? 'ação' : 'ações';
-        if (countEl) countEl.textContent = `Exibindo ${visible} de ${total} ${noun}`;
+        dom.projTipo.addEventListener("change", (e) => {
+            state.projTipo = e.target.value;
+            state.projPage = 1;
+            renderProjects();
+        });
 
-        if (emptyEl) {
-            emptyEl.hidden = visible > 0;
+        dom.projLinha.addEventListener("change", (e) => {
+            state.projLinha = e.target.value;
+            state.projPage = 1;
+            renderProjects();
+        });
+
+        const resetProjects = () => {
+            state.projPeriod = "todos";
+            state.projTipo = "todos";
+            state.projLinha = "todas";
+            state.projSearch = "";
+            state.projPage = 1;
+            dom.projSearch.value = "";
+            dom.projTipo.value = "todos";
+            dom.projLinha.value = "todas";
+            dom.projPeriodBtns.forEach((b) =>
+                b.classList.toggle("active", b.dataset.period === "todos")
+            );
+            renderProjects();
+        };
+
+        dom.projReset.addEventListener("click", resetProjects);
+        dom.projEmptyReset.addEventListener("click", resetProjects);
+
+        /* Filtros Bloco 2 */
+        dom.planStatusBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                dom.planStatusBtns.forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                state.planStatus = btn.dataset.status;
+                state.planPage = 1;
+                renderWorkplans();
+            });
+        });
+
+        dom.planSearch.addEventListener("input", (e) => {
+            state.planSearch = e.target.value;
+            state.planPage = 1;
+            renderWorkplans();
+        });
+
+        dom.planProjeto.addEventListener("change", (e) => {
+            state.planProjeto = e.target.value;
+            state.planPage = 1;
+            renderWorkplans();
+        });
+
+        const resetWorkplans = () => {
+            state.planStatus = "todos";
+            state.planProjeto = "todos";
+            state.planSearch = "";
+            state.planPage = 1;
+            dom.planSearch.value = "";
+            dom.planProjeto.value = "todos";
+            dom.planStatusBtns.forEach((b) =>
+                b.classList.toggle("active", b.dataset.status === "todos")
+            );
+            renderWorkplans();
+        };
+
+        dom.planReset.addEventListener("click", resetWorkplans);
+        dom.planEmptyReset.addEventListener("click", resetWorkplans);
+
+        /* Reajusta ao alternar entre celular e computador */
+        let wasMobile = isMobileViewport();
+        window.addEventListener("resize", () => {
+            const nowMobile = isMobileViewport();
+            if (nowMobile !== wasMobile) {
+                wasMobile = nowMobile;
+                if (nowMobile) {
+                    state.projPageSize = 1;
+                    state.planPageSize = 1;
+                    state.projUserSelectedSize = false;
+                    state.planUserSelectedSize = false;
+                } else {
+                    if (!state.projUserSelectedSize) state.projPageSize = DEFAULT_PROJ_PER_PAGE;
+                    if (!state.planUserSelectedSize) state.planPageSize = DEFAULT_PLAN_PER_PAGE;
+                }
+                state.projPage = 1;
+                state.planPage = 1;
+                renderProjects();
+                renderWorkplans();
+            }
+        });
+
+        /* Delegação para abrir o modal em ambos os blocos */
+        document.addEventListener("click", (e) => {
+            const trigger = e.target.closest("[data-open-project]");
+            if (trigger) {
+                openModal(trigger.dataset.openProject, trigger.dataset.openTab || "visao-geral");
+            }
+        });
+
+        /* Abas do modal */
+        dom.modalTabBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const proj = PROJETOS_PESQUISA.find((p) => p.codigo === state.currentProjectCode);
+                if (!proj) return;
+                state.currentTab = btn.dataset.tab;
+                renderModalContent(proj, state.currentTab);
+            });
+        });
+
+        /* Fechamento do modal */
+        dom.modalClose.addEventListener("click", closeModal);
+        dom.modalCloseFooter.addEventListener("click", closeModal);
+        dom.modalOverlay.addEventListener("click", (e) => {
+            if (e.target === dom.modalOverlay) closeModal();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (dom.modalOverlay.hidden) return;
+            if (e.key === "Escape") {
+                closeModal();
+            } else if (e.key === "Tab") {
+                const focusables = dom.modal.querySelectorAll(
+                    'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                );
+                if (!focusables.length) return;
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+
+        /* Copiar link direto para o projeto */
+        dom.modalCopyBtn.addEventListener("click", async () => {
+            if (!state.currentProjectCode) return;
+            const span = dom.modalCopyBtn.querySelector("span");
+            const original = span.textContent;
+            let shareUrl = window.location.href;
+            try {
+                const url = new URL(window.location.href);
+                url.searchParams.set("projeto", state.currentProjectCode);
+                shareUrl = url.toString();
+            } catch (_) {
+                /* Fallback mantendo URL atual */
+            }
+
+            try {
+                await navigator.clipboard.writeText(shareUrl);
+                span.textContent = "Link copiado!";
+            } catch (_) {
+                span.textContent = `Código: ${state.currentProjectCode}`;
+            }
+
+            setTimeout(() => {
+                span.textContent = original;
+            }, 2200);
+        });
+
+        /* Renderização inicial */
+        renderProjects();
+        renderWorkplans();
+
+        /* Abertura automática se vier via ?projeto=CODIGO */
+        try {
+            const params = new URLSearchParams(window.location.search);
+            const codeFromUrl = params.get("projeto");
+            if (codeFromUrl && PROJETOS_PESQUISA.some((p) => p.codigo === codeFromUrl)) {
+                openModal(codeFromUrl, "visao-geral");
+            }
+        } catch (_) {
+            /* Sem ação caso o navegador não permita */
         }
-
-        if (resetBtn) {
-            resetBtn.disabled = year === 'all' && type === 'all' && status === 'all';
-        }
-    }
-
-    [yearSelect, typeSelect, statusSelect].forEach((select) => {
-        if (select) select.addEventListener('change', applyFilters);
     });
+})();
 
-    if (resetBtn) {
-        resetBtn.addEventListener('click', () => {
-            if (yearSelect) yearSelect.value = 'all';
-            if (typeSelect) typeSelect.value = 'all';
-            if (statusSelect) statusSelect.value = 'all';
-            applyFilters();
+document.addEventListener("DOMContentLoaded", () => {
+    const themeButton = document.getElementById("theme-button");
+    const darkThemeClass = "dark-theme";
+    const iconThemeClass = "ri-sun-line";
+
+    const applyTheme = (isDark) => {
+        document.body.classList.toggle(darkThemeClass, isDark);
+        if (themeButton) {
+            themeButton.classList.toggle(iconThemeClass, isDark);
+            themeButton.classList.toggle("ri-moon-line", !isDark);
+        }
+    };
+
+    const savedTheme = localStorage.getItem("labmosca-theme");
+    if (savedTheme !== null) {
+        applyTheme(savedTheme === "dark");
+    }
+
+    if (themeButton) {
+        themeButton.addEventListener("click", () => {
+            const nextIsDark = !document.body.classList.contains(darkThemeClass);
+            applyTheme(nextIsDark);
+            localStorage.setItem("labmosca-theme", nextIsDark ? "dark" : "light");
         });
     }
 
-    updateStatusesAndEnrollment();
-    applyFilters();
+    if (typeof Swiper !== "undefined" && document.querySelector(".hero__swiper")) {
+        new Swiper(".hero__swiper", {
+            slidesPerView: 1,
+            loop: true,
+            grabCursor: true,
+            navigation: {
+                nextEl: ".hero__swiper .swiper-button-next",
+                prevEl: ".hero__swiper .swiper-button-prev",
+            },
+            pagination: {
+                el: ".hero__swiper .swiper-pagination",
+                clickable: true,
+            },
+        });
+    }
+});
+
+/* =========================================================
+   PRODUÇÃO CIENTÍFICA + ATUALIZAÇÃO DOS INDICADORES + MODAL
+   ========================================================= */
+(function () {
+    "use strict";
+
+    const ARTIGOS_CIENTIFICOS = [
+        {
+            id: "art-1",
+            ano: 2024,
+            categoria: "artigos",
+            tipo: "Artigo publicado",
+            tituloPt: "Efeito do Hospedeiro na Morfologia de <i>Anastrepha zenildae</i> (2024)",
+            tituloOriginal: "Host effect on morphology of fruit fly <i>Anastrepha zenildae</i> (Diptera: Tephritidae) from the semi-arid region of Rio Grande do Norte",
+            autores: "R. P. R. Canejo, F. W. Canejo, L. L. L. Medeiros & J. M. G. A. Souza",
+            veiculo: "Papéis Avulsos de Zoologia, v. 64, e202464014, 2024",
+            linkLabel: "DOI",
+            url: "https://doi.org/10.11606/1807-0205/2024.64.014",
+            foto: "assets/images/Pesquisa/Artigos/Host_effect.png",
+            logo: "assets/images/Pesquisa/Logos/Papeis.png",
+            descricao: "Investiga como diferentes plantas hospedeiras da região semiárida do Rio Grande do Norte influenciam a variação morfológica de <i>Anastrepha zenildae</i>, destacando a plasticidade fenotípica dessa espécie de mosca-das-frutas.",
+            resumo: "Investiga como diferentes plantas hospedeiras da região semiárida do Rio Grande do Norte influenciam a variação morfológica de <i>Anastrepha zenildae</i> (Diptera: Tephritidae), avaliando a plasticidade fenotípica associada aos hospedeiros.",
+            palavrasChave: ["Anastrepha zenildae", "Tephritidae", "Morfologia", "Hospedeiros", "Semiárido", "Rio Grande do Norte"]
+        },
+        {
+            id: "art-2",
+            ano: 2023,
+            categoria: "artigos",
+            tipo: "Artigo publicado",
+            tituloPt: "Novos Registros de Plantas Hospedeiras Nativas no Nordeste (2023)",
+            tituloOriginal: "New native host plant records for frugivorous flies (Diptera: Tephritidae, Lonchaeidae) in Northeastern Brazil",
+            autores: "F. W. G. Canejo, R. P. R. Canejo, A. Dal Molin & J. M. A. Souza",
+            veiculo: "Entomological Communications, v. 5, p. ec05040, 2023",
+            linkLabel: "DOI",
+            url: "https://doi.org/10.37486/2675-1305.ec05040",
+            foto: "assets/images/Pesquisa/Artigos/New_native.png",
+            logo: "assets/images/Pesquisa/Logos/Entomological.png",
+            descricao: "Documenta novos registros de plantas hospedeiras nativas para moscas frugívoras (Tephritidae e Lonchaeidae) no Nordeste brasileiro, ampliando o conhecimento sobre interações inseto-planta e reservatórios naturais de pragas.",
+            resumo: "Documenta novos registros de plantas hospedeiras nativas para moscas frugívoras das famílias Tephritidae e Lonchaeidae no Nordeste do Brasil, ampliando o conhecimento sobre redes de interação planta–inseto e hospedeiros naturais.",
+            palavrasChave: ["Tephritidae", "Lonchaeidae", "Plantas hospedeiras nativas", "Nordeste do Brasil", "Moscas frugívoras"]
+        },
+        {
+            id: "art-3",
+            ano: 2022,
+            categoria: "artigos",
+            tipo: "Artigo publicado",
+            tituloPt: "Dimorfismo Sexual e Morfometria Alar no Complexo <i>Anastrepha fraterculus</i> (2022)",
+            tituloOriginal: "Sexual dimorphism and morphological variation in the wings of two morphotypes of <i>Anastrepha fraterculus</i> species complex (Diptera: Tephritidae) and their reciprocal hybrids using geometric morphometrics",
+            autores: "J. M. G. A. Souza, P. A. Lima Filho, L. M. Almeida & W. F. Molina",
+            veiculo: "Biota Amazônia, v. 12, n. 1, p. 26–30, 2022",
+            linkLabel: "DOI",
+            url: "http://dx.doi.org/10.18561/2179-5746/biotaamazonia.v12n1pxx-xx",
+            foto: "assets/images/Pesquisa/Artigos/Sexual_dimorphism.png",
+            logo: "assets/images/Pesquisa/Logos/Biota.png",
+            descricao: "Aplica morfometria geométrica para avaliar o dimorfismo sexual e a variação morfológica das asas entre dois morfotipos do complexo <i>Anastrepha fraterculus</i> e seus híbridos recíprocos, contribuindo para a delimitação taxonômica do grupo.",
+            resumo: "Avalia o dimorfismo sexual e a variação na conformação e tamanho das asas por meio de morfometria geométrica em dois morfotipos do complexo de espécies <i>Anastrepha fraterculus</i> e seus híbridos recíprocos.",
+            palavrasChave: ["Anastrepha fraterculus", "Complexo de espécies", "Morfometria geométrica", "Dimorfismo sexual", "Híbridos"]
+        },
+        {
+            id: "art-4",
+            ano: 2015,
+            categoria: "artigos",
+            tipo: "Artigo publicado",
+            tituloPt: "Morfometria Alar e Sinais Acústicos em <i>Ceratitis capitata</i> (2015)",
+            tituloOriginal: "Wing Morphometry and Acoustic Signals in Sterile and Wild Males: Implications for Mating Success in <i>Ceratitis capitata</i>",
+            autores: "J. M. G. A. Souza, P. A. Lima-Filho, W. F. Molina, L. M. Almeida, M. B. Gouveia, F. P. Macêdo, R. A. Laumann & B. A. J. Paranhos",
+            veiculo: "The Scientific World Journal, v. 2015, p. 1–9, 2015",
+            linkLabel: "DOI",
+            url: "https://doi.org/10.1155/2015/526969",
+            foto: "assets/images/Pesquisa/Artigos/Ceratitis.png",
+            logo: "assets/images/Pesquisa/Logos/The_cientific.png",
+            descricao: "Compara a morfometria das asas e os sinais acústicos de corte entre machos estéreis e selvagens de <i>Ceratitis capitata</i>, avaliando como essas características impactam o sucesso de acasalamento em programas de Técnica do Inseto Estéril (TIE).",
+            resumo: "Compara caracteres morfométricos das asas e sinais acústicos de corte entre machos estéreis e selvagens de <i>Ceratitis capitata</i>, discutindo implicações para o sucesso de cópula e para a Técnica do Inseto Estéril (TIE).",
+            palavrasChave: ["Ceratitis capitata", "Morfometria alar", "Sinais acústicos", "Sucesso de acasalamento", "Técnica do Inseto Estéril"]
+        },
+        {
+            id: "art-5",
+            ano: 2013,
+            categoria: "artigos",
+            tipo: "Artigo publicado",
+            tituloPt: "Escolha de Parceiros Sexuais em <i>Anastrepha zenildae</i> (2013)",
+            tituloOriginal: "Escolha de parceiros sexuais em <i>Anastrepha zenildae</i> (Zucchi, 1979, Diptera: Tephritidae): papel dos caracteres morfológicos",
+            autores: "L. M. Almeida, L. L. Rocha, M. L. Souza, N. H. D. Mendes & J. M. G. A. Souza",
+            veiculo: "Biotemas, v. 26, n. 2, p. 113–120, 2013",
+            linkLabel: "DOI",
+            url: "https://doi.org/10.5007/2175-7925.2013v26n2p113",
+            foto: "assets/images/Pesquisa/Artigos/Parceiros.png",
+            logo: "assets/images/Pesquisa/Logos/Biotemas.png",
+            descricao: "Analisa o papel dos caracteres morfológicos na seleção sexual e na escolha de parceiros em <i>Anastrepha zenildae</i>, identificando traços que favorecem o sucesso reprodutivo em laboratório.",
+            resumo: "Investiga a influência de caracteres morfológicos na seleção sexual e no sucesso de acasalamento em <i>Anastrepha zenildae</i> em condições experimentais de laboratório.",
+            palavrasChave: ["Anastrepha zenildae", "Seleção sexual", "Escolha de parceiros", "Morfologia", "Tephritidae"]
+        },
+        {
+            id: "art-6",
+            ano: 2011,
+            categoria: "artigos",
+            tipo: "Artigo publicado",
+            tituloPt: "Padrão Temporal do Comportamento de Acasalamento de <i>Anastrepha zenildae</i> (2011)",
+            tituloOriginal: "The temporal pattern of mating behavior of the fruit fly, <i>Anastrepha zenildae</i> in the laboratory",
+            autores: "L. M. Almeida, Araújo, N. H. D. Mendes, J. M. G. A. Souza & A. A. L. Menezes",
+            veiculo: "Journal of Insect Science, v. 11, p. 1–8, 2011",
+            linkLabel: "DOI",
+            url: "https://doi.org/10.1673/031.011.15101",
+            foto: "assets/images/Pesquisa/Artigos/The_temporal.png",
+            logo: "assets/images/Pesquisa/Logos/Internacional.png",
+            descricao: "Caracteriza a distribuição horária e os padrões temporais do comportamento de corte e cópula de <i>Anastrepha zenildae</i> em condições laboratoriais, fornecendo base para estudos de cronobiologia e manejo.",
+            resumo: "Descreve a dinâmica temporal e a distribuição ao longo do fotoperíodo dos eventos de corte e cópula em <i>Anastrepha zenildae</i> mantida em laboratório.",
+            palavrasChave: ["Anastrepha zenildae", "Comportamento de acasalamento", "Ritmo temporal", "Fotoperíodo", "Tephritidae"]
+        },
+        {
+            id: "art-7",
+            ano: 2007,
+            categoria: "artigos",
+            tipo: "Artigo publicado",
+            tituloPt: "Assimetria de Cerdas em Espécies e Híbridos de <i>Anastrepha fraterculus</i> (2007)",
+            tituloOriginal: "Asymmetry of frontal bristles and postocular setae in species and hybrids of the <i>Anastrepha fraterculus</i> complex (Diptera, Tephritidae)",
+            autores: "J. M. G. A. Souza, M. B. Gouveia, A. L. P. Perondini & D. Selivon",
+            veiculo: "Genetics and Molecular Biology, v. 30, n. 1, p. 145–151, 2007",
+            linkLabel: "DOI",
+            url: "https://doi.org/10.1590/S1415-47572007000100025",
+            foto: "assets/images/Pesquisa/Artigos/Asymmetry.png",
+            logo: "assets/images/Pesquisa/Logos/Genetics.png",
+            descricao: "Avalia a assimetria flutuante de cerdas frontais e pós-oculares em espécies e híbridos do complexo <i>Anastrepha fraterculus</i>, investigando a estabilidade do desenvolvimento em cruzamentos interespecíficos.",
+            resumo: "Examina a assimetria de cerdas frontais e pós-oculares em espécies crípticas e híbridos do complexo <i>Anastrepha fraterculus</i> como indicador de estabilidade do desenvolvimento.",
+            palavrasChave: ["Anastrepha fraterculus", "Assimetria", "Cerdas frontais", "Cerdas pós-oculares", "Híbridos"]
+        }
+    ];
+
+    const EVENTOS_CIENTIFICOS = [
+        {
+            id: "ev-1",
+            ano: 2026,
+            categoria: "demais",
+            titulo: "XXXVII Congresso de Iniciação Científica e Tecnológica da UFRN (eCICT 2026) — Natal, RN",
+            tiposProducao: "8 Trabalhos completos + Apresentações",
+            promovidoPor: "UFRN / PROPESQ",
+            foto: "assets/images/Pesquisa/Congressos/Cict_2026.png",
+            logo: "assets/images/Pesquisa/Logos/UFRN.png",
+            url: "https://cict.propesq.ufrn.br/anais.php",
+            descricao: "Apresentação de 8 trabalhos completos de iniciação científica sobre diversidade de moscas-das-frutas, parasitoides Braconidae e Stratiomyidae em Zonas de Proteção Ambiental de Natal (ZPA-01, ZPA-02 e ZPA-07), morfometria de <i>Ptecticus testaceus</i>, espécies florícolas e percepção etnozoológica urbana.",
+            trabalhos: [
+                {
+                    titulo: "Levantamento de Moscas-das-Frutas (Diptera: Tephritidae), seus Parasitoides e Entomofauna na ZPA-01 — Parque da Cidade Dom Nivaldo Monte",
+                    autores: "Ronald Wictor Avelino de Lima, João Maria Gomes Alencar de Souza et al."
+                },
+                {
+                    titulo: "Diversidade de Moscas-das-Frutas (Diptera: Tephritidae) e seus Parasitoides na ZPA-02 — Parque Estadual das Dunas de Natal",
+                    autores: "Mateus Amaral da Silva, João Maria Gomes Alencar de Souza et al."
+                },
+                {
+                    titulo: "Estacionalidade e Redes Tritróficas de Moscas-das-Frutas e Parasitoides na ZPA-07, Natal, RN",
+                    autores: "Wesllen Dhenmyz Brito Ferreira, João Maria Gomes Alencar de Souza et al."
+                },
+                {
+                    titulo: "Diversidade e Associações Ecológicas de Moscas-Soldado (Diptera: Stratiomyidae) nas ZPAs de Natal, RN",
+                    autores: "Marcia Vitoria Fernandes Ferreira, João Maria Gomes Alencar de Souza et al."
+                },
+                {
+                    titulo: "Morfometria Geométrica e Caracterização de Ptecticus testaceus (Diptera: Stratiomyidae)",
+                    autores: "Gabrielly Alves do Nascimento, João Victor Nicacio Basílio, João Maria Gomes Alencar de Souza"
+                },
+                {
+                    titulo: "Percepção Pública e Conhecimento Etnozoológico sobre Moscas-das-Frutas na Matriz Urbana de Natal, RN",
+                    autores: "Sara Crhistiny Medeiros da Cruz, João Maria Gomes Alencar de Souza et al."
+                }
+            ]
+        },
+        {
+            id: "ev-2",
+            ano: 2026,
+            categoria: "demais",
+            titulo: "XXX Congresso Brasileiro de Entomologia (CBE 2026) — Recife, PE",
+            tiposProducao: "Apresentações de trabalho",
+            promovidoPor: "Sociedade Entomológica do Brasil (SEB)",
+            foto: "assets/images/Pesquisa/Congressos/CBE_2026.png",
+            logo: "assets/images/Pesquisa/Logos/SEB.png",
+            url: "https://seb.org.br/cbe",
+            descricao: "Participação com estudos sobre distribuição espacial e diversidade de Tephritidae no RN, dimorfismo sexual por morfometria linear e geométrica (<i>Anastrepha macrura</i> e <i>Ptecticus testaceus</i>), chaves pictóricas ilustradas, redes tritróficas em restinga urbana, novos registros de plantas hospedeiras, razão sexual e fenologia.",
+            trabalhos: [
+                {
+                    titulo: "Dimorfismo Sexual e Morfometria Alar em Ptecticus testaceus (Diptera: Stratiomyidae) no Rio Grande do Norte",
+                    autores: "João Victor Nicacio Basílio, Maria Carolina de Oliveira Guerreiro, João Maria Gomes Alencar de Souza"
+                },
+                {
+                    titulo: "Morfometria Geométrica da Venação Alar em Espécies de Anastrepha (Diptera: Tephritidae) no Rio Grande do Norte",
+                    autores: "João Victor Nicacio Basílio, João Maria Gomes Alencar de Souza et al."
+                },
+                {
+                    titulo: "Distribuição Espacial e Diversidade de Tephritidae e Parasitoides em Remanescentes do Rio Grande do Norte",
+                    autores: "Equipe Labmosca / UFRN, João Maria Gomes Alencar de Souza"
+                }
+            ]
+        },
+        {
+            id: "ev-3",
+            ano: 2010,
+            categoria: "demais",
+            titulo: "XXIII Congresso Brasileiro de Entomologia (CBE 2010) — Natal, RN",
+            tiposProducao: "5 Resumos + 4 Apresentações",
+            promovidoPor: "Sociedade Entomológica do Brasil (SEB)",
+            foto: "assets/images/Pesquisa/Congressos/CBE_2010.png",
+            logo: "assets/images/Pesquisa/Logos/SEB.png",
+            url: "https://seb.org.br/cbe",
+            descricao: "Cinco resumos apresentados abordando infestação e diversidade de moscas-das-frutas e parasitoides em goiaba (<i>Psidium guajava</i>), flutuação populacional no Baixo Assú, levantamento no Campus Central da UFRN e morfometria associada ao sucesso de cópula em <i>Anastrepha zenildae</i>.",
+            trabalhos: [
+                {
+                    titulo: "Infestação e Diversidade de Moscas-das-Frutas e Parasitoides em Goiaba (Psidium guajava) no Rio Grande do Norte",
+                    autores: "João Maria Gomes Alencar de Souza et al."
+                },
+                {
+                    titulo: "Flutuação Populacional de Tephritidae no Baixo Assú, Rio Grande do Norte",
+                    autores: "João Maria Gomes Alencar de Souza et al."
+                },
+                {
+                    titulo: "Levantamento de Moscas-das-Frutas no Campus Central da UFRN",
+                    autores: "João Maria Gomes Alencar de Souza et al."
+                },
+                {
+                    titulo: "Caracteres Morfológicos Associados ao Sucesso de Cópula em Anastrepha zenildae",
+                    autores: "L. M. Almeida, L. L. Rocha, M. L. Souza, N. H. D. Mendes, João Maria Gomes Alencar de Souza"
+                }
+            ]
+        },
+        {
+            id: "ev-4",
+            ano: 2010,
+            categoria: "demais",
+            titulo: "V European Conference on Behavioural Biology (ECBB 2010) — Ferrara, Itália",
+            tiposProducao: "1 Resumo publicado em anais",
+            promovidoPor: "ESBB / Università degli Studi di Ferrara",
+            foto: "assets/images/Pesquisa/Congressos/EECB_2010.png",
+            logo: "assets/images/Pesquisa/Logos/SIE.png",
+            url: "https://flore.unifi.it/retrieve/e398c378-c202-179a-e053-3705fe0a4cff/Abstract%20Book%20ECBB%202010.pdf",
+            descricao: "Apresentação internacional sobre ecologia comportamental de moscas-das-frutas desenvolvida pelo laboratório em colaboração com o grupo de cronobiologia e comportamento da UFRN.",
+            trabalhos: [
+                {
+                    titulo: "Temporal and Behavioural Aspects of Mating in Fruit Flies (Diptera: Tephritidae)",
+                    autores: "L. M. Almeida, João Maria Gomes Alencar de Souza, A. A. L. Menezes et al."
+                }
+            ]
+        },
+        {
+            id: "ev-5",
+            ano: 2007,
+            categoria: "demais",
+            titulo: "XXV Encontro Anual de Etologia (EAE 2007) — São José do Rio Preto, SP",
+            tiposProducao: "2 Resumos publicados em anais",
+            promovidoPor: "Sociedade Brasileira de Etologia (SBEt)",
+            foto: "assets/images/Pesquisa/Congressos/EAE.png",
+            logo: "assets/images/Pesquisa/Logos/SBET.png",
+            url: "https://www.etologiabrasil.org.br/eae/encontro-anual-de-etologia-2007/",
+            descricao: "Dois resumos dedicados à caracterização do comportamento reprodutivo, variação fenotípica e seleção sexual em <i>Anastrepha zenildae</i>.",
+            trabalhos: [
+                {
+                    titulo: "Comportamento Reprodutivo e Seleção Sexual em Anastrepha zenildae (Diptera: Tephritidae)",
+                    autores: "L. M. Almeida, João Maria Gomes Alencar de Souza et al."
+                },
+                {
+                    titulo: "Variação Fenotípica e Sucesso de Acasalamento em Anastrepha zenildae",
+                    autores: "João Maria Gomes Alencar de Souza, L. M. Almeida et al."
+                }
+            ]
+        },
+        {
+            id: "ev-6",
+            ano: 2007,
+            categoria: "demais",
+            titulo: "X Simpósio de Controle Biológico (SICONBIOL 2007) — Brasília, DF",
+            tiposProducao: "2 Resumos publicados em anais",
+            promovidoPor: "Sociedade Entomológica do Brasil (SEB)",
+            foto: "assets/images/Pesquisa/Congressos/Siconbiol.png",
+            logo: "assets/images/Pesquisa/Logos/SEB.png",
+            url: "https://seb.org.br/siconbiol",
+            descricao: "Levantamentos de parasitoides associados a moscas-das-frutas em plantas nativas no Campus da UFRN e em pomar comercial de goiaba (<i>Psidium guajava</i>) no município de Nísia Floresta, RN.",
+            trabalhos: [
+                {
+                    titulo: "Parasitoides de Moscas-das-Frutas em Plantas Nativas no Campus da UFRN, Natal, RN",
+                    autores: "João Maria Gomes Alencar de Souza et al."
+                },
+                {
+                    titulo: "Ocorrência de Parasitoides de Tephritidae em Pomar Comercial de Goiaba em Nísia Floresta, RN",
+                    autores: "João Maria Gomes Alencar de Souza et al."
+                }
+            ]
+        },
+        {
+            id: "ev-7",
+            ano: 2006,
+            categoria: "demais",
+            titulo: "XXI Congresso Brasileiro de Entomologia (CBE 2006) — Recife, PE",
+            tiposProducao: "6 Trabalhos completos + 2 Resumos",
+            promovidoPor: "Sociedade Entomológica do Brasil (SEB)",
+            foto: "assets/images/Pesquisa/Congressos/CBE_2006.png",
+            logo: "assets/images/Pesquisa/Logos/SEB.png",
+            url: "https://seb.org.br/cbe",
+            descricao: "Seis trabalhos completos e dois resumos cobrindo infestação em <i>Ximenia americana</i> no Parque das Dunas, tefritídeos no Campus Central da UFRN, diversidade em pomar de goiaba, padrão diário de <i>Anastrepha alveata</i>, além de comportamento agonístico e oviposição em <i>Anastrepha zenildae</i>.",
+            trabalhos: [
+                {
+                    titulo: "Infestação por Moscas-das-Frutas em Ximenia americana no Parque Estadual das Dunas de Natal, RN",
+                    autores: "João Maria Gomes Alencar de Souza et al."
+                },
+                {
+                    titulo: "Padrão Diário de Atividade de Anastrepha alveata em Condições de Laboratório",
+                    autores: "João Maria Gomes Alencar de Souza et al."
+                },
+                {
+                    titulo: "Comportamento Agonístico e Oviposição em Anastrepha zenildae (Diptera: Tephritidae)",
+                    autores: "João Maria Gomes Alencar de Souza et al."
+                },
+                {
+                    titulo: "Diversidade de Tephritidae em Pomar de Goiaba (Psidium guajava) no Rio Grande do Norte",
+                    autores: "João Maria Gomes Alencar de Souza et al."
+                }
+            ]
+        },
+        {
+            id: "ev-8",
+            ano: 2006,
+            categoria: "demais",
+            titulo: "7th International Symposium on Fruit Flies of Economic Importance (2006) — Salvador, BA",
+            tiposProducao: "3 Resumos publicados em anais",
+            promovidoPor: "WGFFWH / SEB",
+            foto: "assets/images/Pesquisa/Congressos/7th_International.png",
+            logo: "assets/images/Pesquisa/Logos/Grupo.png",
+            url: "https://repositorio.usp.br/item/001709928",
+            descricao: "Três resumos internacionais tratando da distribuição temporal do acasalamento e análise morfológica em <i>Anastrepha zenildae</i>, bem como da caracterização de área de baixa prevalência de moscas-das-frutas em pomar comercial de manga em Nísia Floresta, RN.",
+            trabalhos: [
+                {
+                    titulo: "Temporal Distribution of Mating and Morphological Traits in Anastrepha zenildae",
+                    autores: "João Maria Gomes Alencar de Souza, L. M. Almeida et al."
+                },
+                {
+                    titulo: "Fruit Fly Survey in Commercial Mango Orchards in Nísia Floresta, Rio Grande do Norte, Brazil",
+                    autores: "João Maria Gomes Alencar de Souza et al."
+                }
+            ]
+        },
+        {
+            id: "ev-9",
+            ano: 2005,
+            categoria: "demais",
+            titulo: "XVI Congresso de Iniciação Científica da UFRN (CIENTEC 2005) — Natal, RN",
+            tiposProducao: "1 Resumo publicado em anais",
+            promovidoPor: "UFRN",
+            foto: "assets/images/Pesquisa/Congressos/eCIT_2015.png",
+            logo: "assets/images/Pesquisa/Logos/UFRN.png",
+            url: "https://cict.propesq.ufrn.br/anais.php",
+            descricao: "Apresentação de resumo investigando o comportamento agonístico em <i>Anastrepha zenildae</i>.",
+            trabalhos: [
+                {
+                    titulo: "Comportamento Agonístico em Anastrepha zenildae (Diptera: Tephritidae)",
+                    autores: "João Maria Gomes Alencar de Souza et al."
+                }
+            ]
+        },
+        {
+            id: "ev-10",
+            ano: 2004,
+            categoria: "demais",
+            titulo: "XX Congresso Brasileiro de Entomologia (CBE 2004) — Gramado, RS",
+            tiposProducao: "1 Resumo publicado em anais",
+            promovidoPor: "Sociedade Entomológica do Brasil (SEB)",
+            foto: "assets/images/Pesquisa/Congressos/CBE_2024.png",
+            logo: "assets/images/Pesquisa/Logos/SEB.png",
+            url: "https://seb.org.br/cbe",
+            descricao: "Registro da ocorrência de moscas-das-frutas (Diptera: Tephritidae) em pomar comercial de manga (<i>Mangifera indica</i> cv. Tommy Atkins) na região litorânea do Rio Grande do Norte.",
+            trabalhos: [
+                {
+                    titulo: "Ocorrência de Moscas-das-Frutas (Diptera: Tephritidae) em Pomar Comercial de Manga (Mangifera indica cv. Tommy Atkins) no RN",
+                    autores: "João Maria Gomes Alencar de Souza et al."
+                }
+            ]
+        },
+        {
+            id: "ev-11",
+            ano: 1993,
+            categoria: "demais",
+            titulo: "XIV Congresso Brasileiro de Entomologia (CBE 1993) — Piracicaba, SP",
+            tiposProducao: "1 Resumo publicado em anais",
+            promovidoPor: "Sociedade Entomológica do Brasil (SEB)",
+            foto: "assets/images/Pesquisa/Congressos/CBE_1993.png",
+            logo: "assets/images/Pesquisa/Logos/SEB.png",
+            url: "https://seb.org.br/cbe",
+            descricao: "Trabalho pioneiro documentando a ocorrência da mosca-do-mediterrâneo (<i>Ceratitis capitata</i> Wied., 1824) em Natal, Rio Grande do Norte.",
+            trabalhos: [
+                {
+                    titulo: "Ocorrência de Ceratitis capitata (Wied., 1824) (Diptera: Tephritidae) em Natal, Rio Grande do Norte",
+                    autores: "João Maria Gomes Alencar de Souza et al."
+                }
+            ]
+        }
+    ];
+
+    const GUIA_TIPOS_PRODUCAO = [
+        {
+            icone: "ri-article-line",
+            titulo: "Artigo",
+            descricao: "Estudo científico completo, revisado por pares e publicado em revista especializada, com resultados, discussão e conclusões consolidadas.",
+            nota: "Artigo publicado em periódico"
+        },
+        {
+            icone: "ri-file-text-line",
+            titulo: "Trabalho completo",
+            descricao: "Texto mais extenso publicado nos anais de um evento científico (com introdução, metodologia, resultados e conclusões), porém com formato e revisão geralmente mais curtos que os de um artigo de periódico.",
+            nota: "Trabalho completo em anais"
+        },
+        {
+            icone: "ri-file-list-2-line",
+            titulo: "Resumo expandido",
+            descricao: "Versão intermediária entre o resumo simples e o trabalho completo (normalmente de 2 a 4 páginas), apresentando os principais métodos, resultados e conclusões em formato condensado.",
+            nota: "Sem registros no material enviado"
+        },
+        {
+            icone: "ri-draft-line",
+            titulo: "Resumo",
+            descricao: "Síntese curta (em geral de 250 a 500 palavras) publicada no livro de resumos ou anais de um evento, com o objetivo, a metodologia, os principais achados e a conclusão do estudo.",
+            nota: "Resumo simples em anais"
+        },
+        {
+            icone: "ri-presentation-line",
+            titulo: "Apresentação",
+            descricao: "Exposição oral ou em pôster realizada durante um evento científico (congresso, simpósio ou encontro), podendo ou não gerar publicação em anais.",
+            nota: "Comunicação ou pôster em evento"
+        }
+    ];
+
+    const stripTags = (html) => String(html || "").replace(/<[^>]*>/g, "");
+
+    const norm = (str) =>
+        stripTags(str)
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase();
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const guideGrid = document.getElementById("prod-guide-grid");
+        const artigosGrid = document.getElementById("prod-artigos-grid");
+        const eventosGrid = document.getElementById("prod-eventos-grid");
+        const subblockArtigos = document.getElementById("prod-subblock-artigos");
+        const subblockEventos = document.getElementById("prod-subblock-eventos");
+        const countArtigos = document.getElementById("prod-count-artigos");
+        const countEventos = document.getElementById("prod-count-eventos");
+        const resultsCount = document.getElementById("prod-results-count");
+        const emptyBox = document.getElementById("prod-empty");
+
+        const filterBtns = document.querySelectorAll("#prod-category-filters .pesq-filter-btn");
+        const searchInput = document.getElementById("prod-search");
+        const yearSelect = document.getElementById("prod-year-filter");
+        const resetBtn = document.getElementById("prod-reset-btn");
+        const emptyResetBtn = document.getElementById("prod-empty-reset");
+
+        const prodModalOverlay = document.getElementById("prod-modal-overlay");
+        const prodModalBadges = document.getElementById("prod-modal-badges");
+        const prodModalTitle = document.getElementById("prod-modal-title");
+        const prodModalSub = document.getElementById("prod-modal-sub");
+        const prodModalBody = document.getElementById("prod-modal-body");
+        const prodModalExtLink = document.getElementById("prod-modal-ext-link");
+        const prodModalClose = document.getElementById("prod-modal-close");
+        const prodModalCloseFooter = document.getElementById("prod-modal-close-footer");
+
+        if (!artigosGrid || !eventosGrid) return;
+
+        if (guideGrid) {
+            guideGrid.innerHTML = GUIA_TIPOS_PRODUCAO.map(
+                (item) => `
+                <article class="prod-guide-card">
+                    <span class="prod-guide-card__icon"><i class="${item.icone}"></i></span>
+                    <h5 class="prod-guide-card__title">${item.titulo}</h5>
+                    <p class="prod-guide-card__desc">${item.descricao}</p>
+                    <span class="prod-guide-card__note">${item.nota}</span>
+                </article>
+            `
+            ).join("");
+        }
+
+        if (yearSelect) {
+            const anos = Array.from(
+                new Set([
+                    ...ARTIGOS_CIENTIFICOS.map((a) => a.ano),
+                    ...EVENTOS_CIENTIFICOS.map((e) => e.ano)
+                ])
+            ).sort((a, b) => b - a);
+
+            anos.forEach((ano) => {
+                const opt = document.createElement("option");
+                opt.value = String(ano);
+                opt.textContent = `Ano: ${ano}`;
+                yearSelect.appendChild(opt);
+            });
+        }
+
+        const prodState = {
+            categoria: "todos",
+            busca: "",
+            ano: "todos"
+        };
+
+        const renderArtigoCard = (art) => `
+            <article class="prod-item-card" title="${stripTags(art.tituloPt)}">
+                <div class="prod-item-card__media">
+                    <img
+                        src="${art.foto}"
+                        alt="${stripTags(art.tituloPt)}"
+                        class="prod-item-card__img"
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.parentElement.classList.add('is-img-error');"
+                    >
+                    <div class="prod-item-card__fallback">
+                        <i class="ri-article-line"></i>
+                        <span>${art.foto}</span>
+                    </div>
+                    <div class="prod-item-card__logo" title="${art.veiculo}">
+                        <img
+                            src="${art.logo}"
+                            alt="Logo periódico - ${art.veiculo}"
+                            loading="lazy"
+                            onerror="this.parentElement.classList.add('is-logo-error');"
+                        >
+                    </div>
+                </div>
+                <div class="prod-item-card__body">
+                    <div class="pesq-badges">
+                        <span class="pesq-badge pesq-badge--artigo">${art.tipo}</span>
+                        <span class="pesq-badge pesq-badge--code">${art.ano}</span>
+                    </div>
+                    <h5 class="prod-item-card__title">${art.tituloPt}</h5>
+                    <p class="prod-item-card__orig">${art.tituloOriginal}</p>
+                    <div class="prod-item-card__meta">
+                        <span><i class="ri-user-3-line"></i> ${art.autores}</span>
+                        <span><i class="ri-book-2-line"></i> ${art.veiculo}</span>
+                    </div>
+                    <p class="prod-item-card__desc">${art.descricao}</p>
+                    <div class="prod-item-card__footer">
+                        <span class="prod-item-card__year">${art.ano}</span>
+                        <div class="prod-item-card__actions">
+                            <button type="button" class="prod-expand-btn" data-open-prod="${art.id}" data-prod-type="artigo">
+                                <i class="ri-eye-line"></i> Expandir
+                            </button>
+                            <a href="${art.url}" target="_blank" rel="noopener noreferrer" class="prod-ext-link">
+                                ${art.linkLabel} <i class="ri-external-link-line"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        `;
+
+        const renderEventoCard = (ev) => `
+            <article class="prod-item-card" title="${stripTags(ev.titulo)}">
+                <div class="prod-item-card__media">
+                    <img
+                        src="${ev.foto}"
+                        alt="${stripTags(ev.titulo)}"
+                        class="prod-item-card__img"
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.parentElement.classList.add('is-img-error');"
+                    >
+                    <div class="prod-item-card__fallback">
+                        <i class="ri-presentation-line"></i>
+                        <span>${ev.foto}</span>
+                    </div>
+                    <div class="prod-item-card__logo" title="${ev.promovidoPor}">
+                        <img
+                            src="${ev.logo}"
+                            alt="Logo instituição - ${ev.promovidoPor}"
+                            loading="lazy"
+                            onerror="this.parentElement.classList.add('is-logo-error');"
+                        >
+                    </div>
+                </div>
+                <div class="prod-item-card__body">
+                    <div class="pesq-badges">
+                        <span class="pesq-badge pesq-badge--evento">Evento</span>
+                        <span class="pesq-badge pesq-badge--code">${ev.ano}</span>
+                    </div>
+                    <h5 class="prod-item-card__title">${ev.titulo}</h5>
+                    <div class="prod-item-card__meta">
+                        <span><i class="ri-file-list-3-line"></i> ${ev.tiposProducao}</span>
+                        <span><i class="ri-building-2-line"></i> ${ev.promovidoPor}</span>
+                    </div>
+                    <p class="prod-item-card__desc">${ev.descricao}</p>
+                    <div class="prod-item-card__footer">
+                        <span class="prod-item-card__year">${ev.ano}</span>
+                        <div class="prod-item-card__actions">
+                            <button type="button" class="prod-expand-btn" data-open-prod="${ev.id}" data-prod-type="evento">
+                                <i class="ri-eye-line"></i> Expandir
+                            </button>
+                            <a href="${ev.url}" target="_blank" rel="noopener noreferrer" class="prod-ext-link">
+                                Anais <i class="ri-external-link-line"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        `;
+
+        const matchesFilters = (item, isArticle) => {
+            if (prodState.categoria !== "todos" && item.categoria !== prodState.categoria) {
+                return false;
+            }
+            if (prodState.ano !== "todos" && String(item.ano) !== String(prodState.ano)) {
+                return false;
+            }
+            const q = norm(prodState.busca.trim());
+            if (q) {
+                const trabalhosTexto = Array.isArray(item.trabalhos)
+                    ? item.trabalhos.map((t) => `${t.titulo} ${t.autores}`).join(" ")
+                    : "";
+                const kwTexto = Array.isArray(item.palavrasChave)
+                    ? item.palavrasChave.join(" ")
+                    : "";
+                const text = isArticle
+                    ? [item.tituloPt, item.tituloOriginal, item.autores, item.veiculo, item.descricao, item.resumo, kwTexto, item.ano].join(" ")
+                    : [item.titulo, item.tiposProducao, item.promovidoPor, item.descricao, trabalhosTexto, item.ano].join(" ");
+                if (!norm(text).includes(q)) return false;
+            }
+            return true;
+        };
+
+        const renderProducao = () => {
+            const artigosFiltrados = ARTIGOS_CIENTIFICOS.filter((a) => matchesFilters(a, true));
+            const eventosFiltrados = EVENTOS_CIENTIFICOS.filter((e) => matchesFilters(e, false));
+
+            artigosGrid.innerHTML = artigosFiltrados.map(renderArtigoCard).join("");
+            eventosGrid.innerHTML = eventosFiltrados.map(renderEventoCard).join("");
+
+            if (subblockArtigos) subblockArtigos.hidden = artigosFiltrados.length === 0;
+            if (subblockEventos) subblockEventos.hidden = eventosFiltrados.length === 0;
+
+            if (countArtigos) countArtigos.textContent = `${artigosFiltrados.length} artigo(s)`;
+            if (countEventos) countEventos.textContent = `${eventosFiltrados.length} evento(s)`;
+
+            const totalFiltrado = artigosFiltrados.length + eventosFiltrados.length;
+            const totalGeral = ARTIGOS_CIENTIFICOS.length + EVENTOS_CIENTIFICOS.length;
+
+            if (resultsCount) {
+                resultsCount.textContent = `Exibindo ${totalFiltrado} de ${totalGeral} registro(s) (${artigosFiltrados.length} artigo(s) publicado(s) e ${eventosFiltrados.length} evento(s)/demais produções).`;
+            }
+
+            if (emptyBox) {
+                emptyBox.hidden = totalFiltrado > 0;
+            }
+        };
+
+        const closeProdModal = () => {
+            if (!prodModalOverlay || prodModalOverlay.hidden) return;
+            prodModalOverlay.hidden = true;
+            document.body.classList.remove("pesq-modal-open");
+        };
+
+        const openProdModal = (id, type) => {
+            if (!prodModalOverlay) return;
+
+            if (type === "artigo") {
+                const art = ARTIGOS_CIENTIFICOS.find((a) => a.id === id);
+                if (!art) return;
+
+                prodModalBadges.innerHTML = `
+                    <span class="pesq-badge pesq-badge--artigo">${art.tipo}</span>
+                    <span class="pesq-badge pesq-badge--code">${art.ano}</span>
+                `;
+                prodModalTitle.innerHTML = art.tituloPt;
+                prodModalSub.innerHTML = art.tituloOriginal;
+
+                const kwHtml = Array.isArray(art.palavrasChave) && art.palavrasChave.length
+                    ? art.palavrasChave.map((kw) => `<span class="pesq-tag">${kw}</span>`).join("")
+                    : `<span class="pesq-tag">Não informado</span>`;
+
+                prodModalBody.innerHTML = `
+                    <div class="pesq-info-grid">
+                        <div class="pesq-info-item">
+                            <span class="pesq-info-label">Autores</span>
+                            <span class="pesq-info-value">${art.autores}</span>
+                        </div>
+                        <div class="pesq-info-item">
+                            <span class="pesq-info-label">Revista / Periódico</span>
+                            <span class="pesq-info-value">${art.veiculo}</span>
+                        </div>
+                        <div class="pesq-info-item">
+                            <span class="pesq-info-label">DOI</span>
+                            <span class="pesq-info-value">
+                                <a href="${art.url}" target="_blank" rel="noopener noreferrer">${art.url}</a>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="pesq-modal-block">
+                        <h4><i class="ri-file-text-line"></i> Resumo</h4>
+                        <p>${art.resumo || art.descricao}</p>
+                    </div>
+
+                    <div class="pesq-modal-block">
+                        <h4><i class="ri-price-tag-3-line"></i> Palavras-chave</h4>
+                        <div class="pesq-tags">${kwHtml}</div>
+                    </div>
+                `;
+
+                if (prodModalExtLink) {
+                    prodModalExtLink.href = art.url;
+                    const labelEl = prodModalExtLink.querySelector("span");
+                    if (labelEl) labelEl.textContent = "Acessar DOI";
+                }
+            } else {
+                const ev = EVENTOS_CIENTIFICOS.find((e) => e.id === id);
+                if (!ev) return;
+
+                prodModalBadges.innerHTML = `
+                    <span class="pesq-badge pesq-badge--evento">Evento</span>
+                    <span class="pesq-badge pesq-badge--code">${ev.ano}</span>
+                `;
+                prodModalTitle.innerHTML = ev.titulo;
+                prodModalSub.textContent = `${ev.promovidoPor} · ${ev.tiposProducao}`;
+
+                const trabalhosHtml = Array.isArray(ev.trabalhos) && ev.trabalhos.length
+                    ? `<div class="prod-trabalhos-list">
+                        ${ev.trabalhos
+                            .map(
+                                (t) => `
+                                <div class="prod-trabalho-item">
+                                    <p class="prod-trabalho-titulo">${t.titulo}</p>
+                                    <p class="prod-trabalho-autores"><i class="ri-user-3-line"></i> <span>${t.autores}</span></p>
+                                </div>`
+                            )
+                            .join("")}
+                       </div>`
+                    : `<p>Os títulos e autores individuais deste evento ainda não foram cadastrados.</p>`;
+
+                prodModalBody.innerHTML = `
+                    <div class="pesq-modal-block">
+                        <h4><i class="ri-file-list-3-line"></i> Trabalhos apresentados (${ev.trabalhos ? ev.trabalhos.length : 0})</h4>
+                        ${trabalhosHtml}
+                    </div>
+                `;
+
+                if (prodModalExtLink) {
+                    prodModalExtLink.href = ev.url;
+                    const labelEl = prodModalExtLink.querySelector("span");
+                    if (labelEl) labelEl.textContent = "Acessar Anais";
+                }
+            }
+
+            prodModalOverlay.hidden = false;
+            document.body.classList.add("pesq-modal-open");
+            if (prodModalBody) prodModalBody.scrollTop = 0;
+            if (prodModalClose) setTimeout(() => prodModalClose.focus(), 20);
+        };
+
+        filterBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                filterBtns.forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                prodState.categoria = btn.dataset.prodCategory || "todos";
+                renderProducao();
+            });
+        });
+
+        if (searchInput) {
+            searchInput.addEventListener("input", (e) => {
+                prodState.busca = e.target.value;
+                renderProducao();
+            });
+        }
+
+        if (yearSelect) {
+            yearSelect.addEventListener("change", (e) => {
+                prodState.ano = e.target.value;
+                renderProducao();
+            });
+        }
+
+        const resetProducao = () => {
+            prodState.categoria = "todos";
+            prodState.busca = "";
+            prodState.ano = "todos";
+            if (searchInput) searchInput.value = "";
+            if (yearSelect) yearSelect.value = "todos";
+            filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.prodCategory === "todos"));
+            renderProducao();
+        };
+
+        if (resetBtn) resetBtn.addEventListener("click", resetProducao);
+        if (emptyResetBtn) emptyResetBtn.addEventListener("click", resetProducao);
+
+        document.addEventListener("click", (e) => {
+            const btn = e.target.closest("[data-open-prod]");
+            if (btn) {
+                openProdModal(btn.dataset.openProd, btn.dataset.prodType);
+            }
+        });
+
+        if (prodModalClose) prodModalClose.addEventListener("click", closeProdModal);
+        if (prodModalCloseFooter) prodModalCloseFooter.addEventListener("click", closeProdModal);
+        if (prodModalOverlay) {
+            prodModalOverlay.addEventListener("click", (e) => {
+                if (e.target === prodModalOverlay) closeProdModal();
+            });
+        }
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && prodModalOverlay && !prodModalOverlay.hidden) {
+                closeProdModal();
+            }
+        });
+
+        renderProducao();
+    });
 })();
