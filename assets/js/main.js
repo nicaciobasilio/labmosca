@@ -2490,3 +2490,56 @@ document.querySelectorAll(".nav__menu .nav__link").forEach((link) => {
         if (navMenu) navMenu.classList.remove("show-menu");
     });
 });
+
+/*=============== EMAIL JS (CONTATO) ===============*/
+const contactForm = document.getElementById('contact-form'),
+      contactSubject = document.getElementById('contact-subject'),
+      contactEmail = document.getElementById('contact-email'),
+      contactMessageText = document.getElementById('contact-message-text'),
+      contactFile = document.getElementById('contact-file'),
+      contactMessage = document.getElementById('contact-message');
+
+if (contactForm) {
+    const sendEmail = (e) => {
+        e.preventDefault(); // Impede a página de recarregar
+
+        if (
+            contactSubject.value.trim() === '' ||
+            contactEmail.value.trim() === '' ||
+            contactMessageText.value.trim() === ''
+        ) {
+            contactMessage.style.color = '#d93025';
+            contactMessage.textContent = 'Preencha assunto, e-mail e mensagem.';
+            return;
+        }
+
+        contactMessage.style.color = 'var(--text-color-light, #666)';
+        contactMessage.textContent = 'Enviando mensagem...';
+
+        // Troque pelos seus IDs reais do painel do EmailJS
+        emailjs.sendForm('SEU_SERVICE_ID', 'SEU_TEMPLATE_ID', '#contact-form', 'SUA_PUBLIC_KEY')
+            .then(() => {
+                contactMessage.style.color = '#188038';
+                contactMessage.textContent = 'Mensagem enviada com sucesso!';
+
+                contactForm.reset();
+                const fileName = document.getElementById('contact-file-name');
+                const clearBtn = document.getElementById('contact-file-clear');
+                if (fileName) {
+                    fileName.textContent = 'Nenhum arquivo selecionado';
+                    fileName.classList.remove('has-file');
+                }
+                if (clearBtn) clearBtn.hidden = true;
+
+                setTimeout(() => {
+                    contactMessage.textContent = '';
+                }, 5000);
+            }, (error) => {
+                contactMessage.style.color = '#d93025';
+                contactMessage.textContent = 'Erro ao enviar. Tente novamente ou use o WhatsApp/e-mail direto.';
+                console.error('Erro EmailJS:', error);
+            });
+    };
+
+    contactForm.addEventListener('submit', sendEmail);
+}
