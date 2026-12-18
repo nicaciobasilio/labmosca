@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,17 +7,18 @@
     <link rel="icon" type="image/svg+xml" href="./assets/images/Geral/LABMOSCA.svg">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
     <link rel="stylesheet" href="./assets/css/styles.css">
+    <link rel="stylesheet" href="./assets/css/contato.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"/>
     <title>Labmosca - Contato</title>
 </head>
 <body>
     <header class="header" id="header">
-    <nav class="nav container">
-        <a href="index.html" class="nav__logo">
-            <img src="./assets/images/Geral/LABMOSCA.svg" alt="Logo Labmosca" class="nav__logo-img logo-light">
-            <img src="./assets/images/Geral/LABMOSCA_BLACK.svg" alt="Logo Labmosca" class="nav__logo-img logo-dark">
-            Labmosca
-        </a>
+        <nav class="nav container">
+            <a href="index.html" class="nav__logo">
+                <img src="./assets/images/Geral/LABMOSCA.svg" alt="Logo Labmosca" class="nav__logo-img logo-light">
+                <img src="./assets/images/Geral/LABMOSCA_BLACK.svg" alt="Logo Labmosca" class="nav__logo-img logo-dark">
+                Labmosca
+            </a>
             <div class="nav__menu" id="nav-menu">
                 <ul class="nav__list grid">
                     <li class="nav__item"><a href="index.html" class="nav__link"><i class="ri-home-5-line"></i> Home</a></li>
@@ -39,49 +40,158 @@
     </header>
 
     <main class="main">
-        <section class="contact section" id="contact">
-            <h2 class="section__title">Me contacte</h2>
-            <span class="section__subtitle">Entre em contato</span>
+        <!-- SEÇÃO 1: Localização (Mapa + Vídeo vertical) -->
+        <section class="section lab-location-section" id="localizacao">
+            <h2 class="section__title">Como chegar</h2>
+            <span class="section__subtitle">Localização no mapa e trajeto saindo do DBG</span>
 
-            <div class="contact__continer container grid section__border">
-                <div class="contact__content">
-                    <h3 class="contact__title"><i class="ri-chat-3-line"></i> Fale comigo</h3>
-                    <div class="contact__info">
-                        <div class="contact__data">
-                            <span class="contact__data-title">Email</span>
-                            <span class="contact__data-info">laboratoriodemoscasdasfrutas@gmail.com</span>
+            <div class="lab-contact-wrap">
+                <div class="lab-location-grid">
+                    <!-- Mapa do Google -->
+                    <div class="lab-location-card">
+                        <h3 class="lab-contact-heading"><i class="ri-map-pin-2-line"></i> Laboratório de Moscas-das-Frutas</h3>
+                        <div class="lab-map-box">
+                            <iframe
+                                src="https://maps.google.com/maps?q=Laborat%C3%B3rio%20de%20Moscas%20das%20Frutas%20UFRN%20Natal%20RN&t=&z=17&ie=UTF8&iwloc=&output=embed"
+                                title="Mapa de localização do Laboratório de Moscas-das-Frutas na UFRN"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                allowfullscreen
+                            ></iframe>
                         </div>
-                        <div class="contact__data">
-                            <span class="contact__data-title">Whatsapp</span>
-                            <span class="contact__data-info">+55 84 9 9169-7052</span>
-                            <a href="https://api.whatsapp.com/send?phone=5584991697052" target="_blank" class="contact__button">Me escreva <i class="ri-arrow-right-line"></i></a>
+                        <p class="lab-location-caption">
+                            Centro de Biociências (CB) — Campus Universitário UFRN, Lagoa Nova, Natal–RN, CEP 59078-970.
+                        </p>
+                    </div>
+
+                    <!-- Vídeo vertical -->
+                    <div class="lab-location-card">
+                        <h3 class="lab-contact-heading"><i class="ri-video-line"></i> Caminho a partir do DBG</h3>
+                        <div class="lab-video-box">
+                            <video controls playsinline preload="metadata">
+                                <source src="./assets/images/Contato/Video_Caminho.mp4" type="video/mp4">
+                                Seu navegador não suporta a reprodução de vídeo HTML5.
+                            </video>
                         </div>
-                        <div class="contact__data">
-                            <span class="contact__data-title">Mensagem</span>
-                            <span class="contact__data-info">@nicaciobasilio</span>
-                            <a href="https://www.linkedin.com/in/nicaciobasilio/" target="_blank" class="contact__button">Me escreva <i class="ri-arrow-right-line"></i></a>
-                        </div>
+                        <p class="lab-location-caption">
+                            Passo a passo em vídeo saindo do Departamento de Biologia Celular e Genética (DBG) até o laboratório.
+                        </p>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <div class="contact__content">
-                    <h3 class="contact__title"><i class="ri-send-plane-line"></i> Me escreva seu projeto</h3>
-                    <form action="" class="contact__form" id="contact-form">
-                        <div class="contact__form-div">
-                            <label class="contact__form-tag">Nome</label>
-                            <input type="text" name="user_name" required placeholder="Escreva seu nome" class="contact__form-input" id="contact-name">
+        <!-- SEÇÃO 2: Canais de atendimento e Formulário -->
+        <section class="section lab-contact-section" id="contact">
+            <h2 class="section__title">Contato</h2>
+            <span class="section__subtitle">Fale com o Labmosca ou tire suas dúvidas</span>
+
+            <div class="lab-contact-wrap">
+                <div class="lab-contact-grid">
+                    <!-- Coluna esquerda: Canais -->
+                    <div class="lab-contact-col">
+                        <h3 class="lab-contact-heading"><i class="ri-chat-3-line"></i> Canais de atendimento</h3>
+                        <div class="lab-info-list">
+                            <div class="lab-info-card">
+                                <span class="lab-info-label">Email do laboratório</span>
+                                <span class="lab-info-value">laboratoriodemoscasdasfrutas@gmail.com</span>
+                                <a href="mailto:laboratoriodemoscasdasfrutas@gmail.com" class="lab-info-link">
+                                    Enviar e-mail <i class="ri-arrow-right-line"></i>
+                                </a>
+                            </div>
+
+                            <div class="lab-info-card">
+                                <span class="lab-info-label">WhatsApp</span>
+                                <span class="lab-info-value">+55 84 9 9169-7052</span>
+                                <a href="https://api.whatsapp.com/send?phone=5584991697052" target="_blank" rel="noopener noreferrer" class="lab-info-link">
+                                    Escrever mensagem <i class="ri-arrow-right-line"></i>
+                                </a>
+                            </div>
+
+                            <div class="lab-info-card">
+                                <span class="lab-info-label">Instagram</span>
+                                <span class="lab-info-value">@labmosca</span>
+                                <a href="https://www.instagram.com/labmosca/" target="_blank" rel="noopener noreferrer" class="lab-info-link">
+                                    Acessar perfil <i class="ri-arrow-right-line"></i>
+                                </a>
+                            </div>
+
+                            <div class="lab-info-card">
+                                <span class="lab-info-label">Endereço</span>
+                                <span class="lab-info-value">
+                                    Departamento de Biologia Celular e Genética (DBG) — Centro de Biociências (CB),
+                                    Campus Universitário UFRN, Lagoa Nova, Natal–RN, CEP 59078-970
+                                </span>
+                            </div>
                         </div>
-                        <div class="contact__form-div">
-                            <label class="contact__form-tag">Email</label>
-                            <input type="email" name="user_email" required placeholder="Escreva seu email" class="contact__form-input" id="contact-email">
-                        </div>
-                        <div class="contact__form-div contact__form-area">
-                            <label class="contact__form-tag">Projeto</label>
-                            <textarea name="user_project" placeholder="Escreva seu projeto" id="contact-project" class="contact__form-input"></textarea>
-                        </div>
-                        <p class="contact__message" id="contact-message"></p>
-                        <button type="submit" class="contact__button">Enviar <i class="ri-arrow-right-up-line"></i></button>
-                    </form>
+                    </div>
+
+                    <!-- Coluna direita: Formulário -->
+                    <div class="lab-contact-col">
+                        <h3 class="lab-contact-heading"><i class="ri-send-plane-line"></i> Tire suas dúvidas ou envie uma mensagem</h3>
+                        <form action="" class="lab-form" id="contact-form" enctype="multipart/form-data">
+                            <div class="lab-form-group">
+                                <label for="contact-subject" class="lab-form-label">Assunto</label>
+                                <input
+                                    type="text"
+                                    name="user_subject"
+                                    required
+                                    placeholder="Ex.: Dúvida sobre coleta, parceria, visita ou estágio"
+                                    class="lab-form-input"
+                                    id="contact-subject"
+                                >
+                            </div>
+
+                            <div class="lab-form-group">
+                                <label for="contact-email" class="lab-form-label">Email</label>
+                                <input
+                                    type="email"
+                                    name="user_email"
+                                    required
+                                    placeholder="Escreva seu email para retorno"
+                                    class="lab-form-input"
+                                    id="contact-email"
+                                >
+                            </div>
+
+                            <div class="lab-form-group">
+                                <label for="contact-message-text" class="lab-form-label">Mensagem</label>
+                                <textarea
+                                    name="user_message"
+                                    required
+                                    placeholder="Escreva sua dúvida, solicitação ou mensagem..."
+                                    id="contact-message-text"
+                                    class="lab-form-input"
+                                ></textarea>
+                            </div>
+
+                            <!-- Upload de arquivo customizado -->
+                            <div class="lab-form-group">
+                                <span class="lab-form-label">Anexo (opcional)</span>
+                                <input
+                                    type="file"
+                                    name="user_file"
+                                    id="contact-file"
+                                    class="lab-file-hidden"
+                                    accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt,.csv,.xlsx"
+                                >
+                                <div class="lab-file-box">
+                                    <label for="contact-file" class="lab-file-btn">
+                                        <i class="ri-attachment-2"></i> Escolher arquivo
+                                    </label>
+                                    <span class="lab-file-name" id="contact-file-name">Nenhum arquivo selecionado</span>
+                                    <button type="button" class="lab-file-clear" id="contact-file-clear" title="Remover arquivo" hidden>
+                                        <i class="ri-close-line"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <p class="contact__message" id="contact-message"></p>
+                            <button type="submit" class="lab-submit-btn">
+                                Enviar mensagem <i class="ri-arrow-right-up-line"></i>
+                            </button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </section>
@@ -127,5 +237,34 @@
     <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <script src="./assets/js/main.js"></script>
+
+    <!-- Atualiza o nome do arquivo selecionado no botão customizado -->
+    <script>
+        (function () {
+            const fileInput = document.getElementById('contact-file');
+            const fileName = document.getElementById('contact-file-name');
+            const clearBtn = document.getElementById('contact-file-clear');
+            if (!fileInput || !fileName || !clearBtn) return;
+
+            fileInput.addEventListener('change', function () {
+                if (this.files && this.files.length > 0) {
+                    fileName.textContent = this.files[0].name;
+                    fileName.classList.add('has-file');
+                    clearBtn.hidden = false;
+                } else {
+                    fileName.textContent = 'Nenhum arquivo selecionado';
+                    fileName.classList.remove('has-file');
+                    clearBtn.hidden = true;
+                }
+            });
+
+            clearBtn.addEventListener('click', function () {
+                fileInput.value = '';
+                fileName.textContent = 'Nenhum arquivo selecionado';
+                fileName.classList.remove('has-file');
+                clearBtn.hidden = true;
+            });
+        })();
+    </script>
 </body>
 </html>

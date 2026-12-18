@@ -33,11 +33,6 @@
         return PHOTO_FOLDERS.map((folder) => `${folder}/${fileName}.png`);
     };
 
-    const getStudentPhoto = (name, folderIndex = 0) => {
-        const candidates = getStudentPhotos(name);
-        return candidates[folderIndex] || "";
-    };
-
     const getInitials = (name) => {
         const parts = String(name || "")
             .trim()
@@ -239,7 +234,7 @@
                 },
                 {
                     tituloHtml:
-                        "Levantamento de Moscas-das-Frutas (Diptera: Tephritidae), seus Parasitoides e Entomofauna na Zona de Proteção Ambiental 8 (ZPA-08) – Estuário do RioPotengi e Manguezal.",
+                        "Levantamento de Moscas-das-Frutas (Diptera: Tephritidae), seus Parasitoides e entomofauna na Zona de Proteção Ambiental 8 (ZPA-08) – Estuário do RioPotengi e Manguezal.",
                     alunos: ["Andryeli Jeniffer dos Santos Oliveira"],
                     bolsa: "VOLUNTÁRIO (IC)",
                     situacao: "FINALIZADO"
@@ -253,7 +248,7 @@
                 },
                 {
                     tituloHtml:
-                        "Levantamento de Moscas-das-Frutas (Diptera: Tephritidae), seus Parasitoides e Entomofauna na Zona de Proteção Ambiental 1 (ZPA-01) – Parque da CidadeDom Nivaldo Monte.",
+                        "Levantamento de Moscas-das-Frutas (Diptera: Tephritidae), seus Parasitoides e entomofauna na Zona de Proteção Ambiental 1 (ZPA-01) – Parque da CidadeDom Nivaldo Monte.",
                     alunos: ["Ronald Wictor Avelino de Lima"],
                     bolsa: "VOLUNTÁRIO (IC)",
                     situacao: "FINALIZADO"
@@ -754,7 +749,7 @@
     };
 
     const state = {
-        projPeriod: "todos",
+        projStatus: "todos",
         projTipo: "todos",
         projLinha: "todas",
         projSearch: "",
@@ -778,11 +773,10 @@
     document.addEventListener("DOMContentLoaded", () => {
         const dom = {
             statTotalProj: document.getElementById("stat-total-projetos"),
-            statVigentes: document.getElementById("stat-vigentes"),
-            statHistoricos: document.getElementById("stat-historicos"),
+            statTotalArtigos: document.getElementById("stat-total-artigos"),
             statTotalPlanos: document.getElementById("stat-total-planos"),
 
-            projPeriodBtns: document.querySelectorAll("#proj-period-filters .pesq-filter-btn"),
+            projStatusBtns: document.querySelectorAll("#proj-status-filters .pesq-filter-btn"),
             projSearch: document.getElementById("proj-search"),
             projTipo: document.getElementById("proj-tipo-filter"),
             projLinha: document.getElementById("proj-linha-filter"),
@@ -819,32 +813,42 @@
         };
 
         /* KPIs dinâmicos */
-        dom.statTotalProj.textContent = PROJETOS_PESQUISA.length;
-        dom.statVigentes.textContent = PROJETOS_PESQUISA.filter(
-            (p) => p.categoriaPeriodo === "recente"
-        ).length;
-        dom.statHistoricos.textContent = PROJETOS_PESQUISA.filter(
-            (p) => p.categoriaPeriodo === "historico"
-        ).length;
-        dom.statTotalPlanos.textContent = TODOS_PLANOS.length;
+        if (dom.statTotalProj) dom.statTotalProj.textContent = PROJETOS_PESQUISA.length;
+        if (dom.statTotalPlanos) dom.statTotalPlanos.textContent = TODOS_PLANOS.length;
 
         /* Preencher dropdown de Linhas de Pesquisa */
-        const linhasUnicas = Array.from(new Set(PROJETOS_PESQUISA.map((p) => p.linha)));
-        linhasUnicas.forEach((linha) => {
-            const opt = document.createElement("option");
-            opt.value = linha;
-            opt.textContent = linha;
-            dom.projLinha.appendChild(opt);
-        });
+        if (dom.projLinha) {
+            const linhasUnicas = Array.from(new Set(PROJETOS_PESQUISA.map((p) => p.linha)));
+            linhasUnicas.forEach((linha) => {
+                const opt = document.createElement("option");
+                opt.value = linha;
+                opt.textContent = linha;
+                dom.projLinha.appendChild(opt);
+            });
+        }
+
+        /* Atualizar contadores nos botões de filtro dos projetos */
+        if (dom.projStatusBtns.length) {
+            dom.projStatusBtns.forEach((btn) => {
+                const st = btn.dataset.status;
+                const total =
+                    st === "todos"
+                        ? PROJETOS_PESQUISA.length
+                        : PROJETOS_PESQUISA.filter((p) => p.statusVisual === st).length;
+                btn.textContent = `${btn.textContent} (${total})`;
+            });
+        }
 
         /* Preencher dropdown de Projetos no Bloco 2 */
-        const projetosComPlanos = PROJETOS_PESQUISA.filter((p) => p.planos.length > 0);
-        projetosComPlanos.forEach((proj) => {
-            const opt = document.createElement("option");
-            opt.value = proj.codigo;
-            opt.textContent = `${proj.codigo} (${proj.planos.length})`;
-            dom.planProjeto.appendChild(opt);
-        });
+        if (dom.planProjeto) {
+            const projetosComPlanos = PROJETOS_PESQUISA.filter((p) => p.planos.length > 0);
+            projetosComPlanos.forEach((proj) => {
+                const opt = document.createElement("option");
+                opt.value = proj.codigo;
+                opt.textContent = `${proj.codigo} (${proj.planos.length})`;
+                dom.planProjeto.appendChild(opt);
+            });
+        }
 
         /* Atualizar contadores nos botões de filtro dos planos */
         dom.planStatusBtns.forEach((btn) => {
@@ -941,7 +945,7 @@
         const renderProjects = (scrollToTop = false) => {
             const q = normalizeText(state.projSearch.trim());
             const filtered = PROJETOS_PESQUISA.filter((proj) => {
-                if (state.projPeriod !== "todos" && proj.categoriaPeriodo !== state.projPeriod) {
+                if (state.projStatus !== "todos" && proj.statusVisual !== state.projStatus) {
                     return false;
                 }
                 if (state.projTipo !== "todos" && proj.tipo !== state.projTipo) {
@@ -1397,51 +1401,57 @@
         };
 
         /* ---------- Eventos ---------- */
-        dom.projPeriodBtns.forEach((btn) => {
+        dom.projStatusBtns.forEach((btn) => {
             btn.addEventListener("click", () => {
-                dom.projPeriodBtns.forEach((b) => b.classList.remove("active"));
+                dom.projStatusBtns.forEach((b) => b.classList.remove("active"));
                 btn.classList.add("active");
-                state.projPeriod = btn.dataset.period;
+                state.projStatus = btn.dataset.status;
                 state.projPage = 1;
                 renderProjects();
             });
         });
 
-        dom.projSearch.addEventListener("input", (e) => {
-            state.projSearch = e.target.value;
-            state.projPage = 1;
-            renderProjects();
-        });
+        if (dom.projSearch) {
+            dom.projSearch.addEventListener("input", (e) => {
+                state.projSearch = e.target.value;
+                state.projPage = 1;
+                renderProjects();
+            });
+        }
 
-        dom.projTipo.addEventListener("change", (e) => {
-            state.projTipo = e.target.value;
-            state.projPage = 1;
-            renderProjects();
-        });
+        if (dom.projTipo) {
+            dom.projTipo.addEventListener("change", (e) => {
+                state.projTipo = e.target.value;
+                state.projPage = 1;
+                renderProjects();
+            });
+        }
 
-        dom.projLinha.addEventListener("change", (e) => {
-            state.projLinha = e.target.value;
-            state.projPage = 1;
-            renderProjects();
-        });
+        if (dom.projLinha) {
+            dom.projLinha.addEventListener("change", (e) => {
+                state.projLinha = e.target.value;
+                state.projPage = 1;
+                renderProjects();
+            });
+        }
 
         const resetProjects = () => {
-            state.projPeriod = "todos";
+            state.projStatus = "todos";
             state.projTipo = "todos";
             state.projLinha = "todas";
             state.projSearch = "";
             state.projPage = 1;
-            dom.projSearch.value = "";
-            dom.projTipo.value = "todos";
-            dom.projLinha.value = "todas";
-            dom.projPeriodBtns.forEach((b) =>
-                b.classList.toggle("active", b.dataset.period === "todos")
+            if (dom.projSearch) dom.projSearch.value = "";
+            if (dom.projTipo) dom.projTipo.value = "todos";
+            if (dom.projLinha) dom.projLinha.value = "todas";
+            dom.projStatusBtns.forEach((b) =>
+                b.classList.toggle("active", b.dataset.status === "todos")
             );
             renderProjects();
         };
 
-        dom.projReset.addEventListener("click", resetProjects);
-        dom.projEmptyReset.addEventListener("click", resetProjects);
+        if (dom.projReset) dom.projReset.addEventListener("click", resetProjects);
+        if (dom.projEmptyReset) dom.projEmptyReset.addEventListener("click", resetProjects);
 
         /* Filtros Bloco 2 */
         dom.planStatusBtns.forEach((btn) => {
@@ -1454,33 +1464,37 @@
             });
         });
 
-        dom.planSearch.addEventListener("input", (e) => {
-            state.planSearch = e.target.value;
-            state.planPage = 1;
-            renderWorkplans();
-        });
+        if (dom.planSearch) {
+            dom.planSearch.addEventListener("input", (e) => {
+                state.planSearch = e.target.value;
+                state.planPage = 1;
+                renderWorkplans();
+            });
+        }
 
-        dom.planProjeto.addEventListener("change", (e) => {
-            state.planProjeto = e.target.value;
-            state.planPage = 1;
-            renderWorkplans();
-        });
+        if (dom.planProjeto) {
+            dom.planProjeto.addEventListener("change", (e) => {
+                state.planProjeto = e.target.value;
+                state.planPage = 1;
+                renderWorkplans();
+            });
+        }
 
         const resetWorkplans = () => {
             state.planStatus = "todos";
             state.planProjeto = "todos";
             state.planSearch = "";
             state.planPage = 1;
-            dom.planSearch.value = "";
-            dom.planProjeto.value = "todos";
+            if (dom.planSearch) dom.planSearch.value = "";
+            if (dom.planProjeto) dom.planProjeto.value = "todos";
             dom.planStatusBtns.forEach((b) =>
                 b.classList.toggle("active", b.dataset.status === "todos")
             );
             renderWorkplans();
         };
 
-        dom.planReset.addEventListener("click", resetWorkplans);
-        dom.planEmptyReset.addEventListener("click", resetWorkplans);
+        if (dom.planReset) dom.planReset.addEventListener("click", resetWorkplans);
+        if (dom.planEmptyReset) dom.planEmptyReset.addEventListener("click", resetWorkplans);
 
         /* Reajusta ao alternar entre celular e computador */
         let wasMobile = isMobileViewport();
@@ -1523,14 +1537,16 @@
         });
 
         /* Fechamento do modal */
-        dom.modalClose.addEventListener("click", closeModal);
-        dom.modalCloseFooter.addEventListener("click", closeModal);
-        dom.modalOverlay.addEventListener("click", (e) => {
-            if (e.target === dom.modalOverlay) closeModal();
-        });
+        if (dom.modalClose) dom.modalClose.addEventListener("click", closeModal);
+        if (dom.modalCloseFooter) dom.modalCloseFooter.addEventListener("click", closeModal);
+        if (dom.modalOverlay) {
+            dom.modalOverlay.addEventListener("click", (e) => {
+                if (e.target === dom.modalOverlay) closeModal();
+            });
+        }
 
         document.addEventListener("keydown", (e) => {
-            if (dom.modalOverlay.hidden) return;
+            if (!dom.modalOverlay || dom.modalOverlay.hidden) return;
             if (e.key === "Escape") {
                 closeModal();
             } else if (e.key === "Tab") {
@@ -1551,30 +1567,32 @@
         });
 
         /* Copiar link direto para o projeto */
-        dom.modalCopyBtn.addEventListener("click", async () => {
-            if (!state.currentProjectCode) return;
-            const span = dom.modalCopyBtn.querySelector("span");
-            const original = span.textContent;
-            let shareUrl = window.location.href;
-            try {
-                const url = new URL(window.location.href);
-                url.searchParams.set("projeto", state.currentProjectCode);
-                shareUrl = url.toString();
-            } catch (_) {
-                /* Fallback mantendo URL atual */
-            }
+        if (dom.modalCopyBtn) {
+            dom.modalCopyBtn.addEventListener("click", async () => {
+                if (!state.currentProjectCode) return;
+                const span = dom.modalCopyBtn.querySelector("span");
+                const original = span.textContent;
+                let shareUrl = window.location.href;
+                try {
+                    const url = new URL(window.location.href);
+                    url.searchParams.set("projeto", state.currentProjectCode);
+                    shareUrl = url.toString();
+                } catch (_) {
+                    /* Fallback mantendo URL atual */
+                }
 
-            try {
-                await navigator.clipboard.writeText(shareUrl);
-                span.textContent = "Link copiado!";
-            } catch (_) {
-                span.textContent = `Código: ${state.currentProjectCode}`;
-            }
+                try {
+                    await navigator.clipboard.writeText(shareUrl);
+                    span.textContent = "Link copiado!";
+                } catch (_) {
+                    span.textContent = `Código: ${state.currentProjectCode}`;
+                }
 
-            setTimeout(() => {
-                span.textContent = original;
-            }, 2200);
-        });
+                setTimeout(() => {
+                    span.textContent = original;
+                }, 2200);
+            });
+        }
 
         /* Renderização inicial */
         renderProjects();
@@ -1649,16 +1667,22 @@ document.addEventListener("DOMContentLoaded", () => {
             categoria: "artigos",
             tipo: "Artigo publicado",
             tituloPt: "Efeito do Hospedeiro na Morfologia de <i>Anastrepha zenildae</i> (2024)",
-            tituloOriginal: "Host effect on morphology of fruit fly <i>Anastrepha zenildae</i> (Diptera: Tephritidae) from the semi-arid region of Rio Grande do Norte",
-            autores: "R. P. R. Canejo, F. W. Canejo, L. L. L. Medeiros & J. M. G. A. Souza",
+            tituloOriginal: "Efeito do hospedeiro na morfologia da mosca-das-frutas <i>Anastrepha zenildae</i> (Diptera: Tephritidae) da região semiárida do Rio Grande do Norte",
+            autores: "Rafael Pablo Rodrigues Canejo, Frederico Wolfang Gonzales Canejo, Laiane Lane Lucena de Medeiros & João Maria Gomes Alencar de Souza",
             veiculo: "Papéis Avulsos de Zoologia, v. 64, e202464014, 2024",
             linkLabel: "DOI",
             url: "https://doi.org/10.11606/1807-0205/2024.64.014",
             foto: "assets/images/Pesquisa/Artigos/Host_effect.png",
             logo: "assets/images/Pesquisa/Logos/Papeis.png",
-            descricao: "Investiga como diferentes plantas hospedeiras da região semiárida do Rio Grande do Norte influenciam a variação morfológica de <i>Anastrepha zenildae</i>, destacando a plasticidade fenotípica dessa espécie de mosca-das-frutas.",
-            resumo: "Investiga como diferentes plantas hospedeiras da região semiárida do Rio Grande do Norte influenciam a variação morfológica de <i>Anastrepha zenildae</i> (Diptera: Tephritidae), avaliando a plasticidade fenotípica associada aos hospedeiros.",
-            palavrasChave: ["Anastrepha zenildae", "Tephritidae", "Morfologia", "Hospedeiros", "Semiárido", "Rio Grande do Norte"]
+            descricao: "Compara medidas corporais e morfometria geométrica de <i>Anastrepha zenildae</i> em goiaba e juá no semiárido do RN, evidenciando diferenças de tamanho, dimorfismo sexual e formato das asas.",
+            resumo: "Anastrepha zenildae Zucchi é uma importante praga na região semiárida do Rio Grande do Norte e em outros estados do Brasil, tendo a goiaba como seu principal hospedeiro. Alterações morfológicas induzidas pelo ambiente em moscas-das-frutas adultas podem levar a incompatibilidades de acasalamento entre populações da mesma espécie. Além disso, o isolamento sexual entre essas populações pode ser um dos primeiros passos no processo de especiação, como descrito para outras espécies de moscas tefritídeas. Neste estudo, comparamos diversas medidas corporais por meio de análise de variância e morfometria geométrica para avaliar diferenças morfológicas significativas entre moscas simpátricas de diferentes hospedeiros: goiaba e juá. Observamos diferenças significativas no tamanho corporal de ambos os sexos das moscas provenientes dos diferentes hospedeiros, sendo as moscas da goiaba maiores. Também foram detectados diferentes graus de dimorfismo sexual de tamanho entre as moscas de cada fruta. As moscas de diferentes frutas também apresentaram formatos de asas distintos, embora o padrão de dimorfismo sexual de forma tenha permanecido o mesmo para ambas as frutas. Esses resultados demonstram a influência dos frutos hospedeiros na morfologia da mosca-das-frutas adulta, um fenômeno que deve ser considerado na implementação de programas de controle de pragas, como a Técnica do Inseto Estéril (TIE). Estudos adicionais são necessários para explorar a preferência de acasalamento e a estrutura genética entre essas populações.",
+            palavrasChave: [
+                "Moscas-das-frutas",
+                "Goiaba",
+                "Jua",
+                "Semiárido",
+                "Morfometria Geométrica"
+            ]
         },
         {
             id: "art-2",
@@ -1667,15 +1691,21 @@ document.addEventListener("DOMContentLoaded", () => {
             tipo: "Artigo publicado",
             tituloPt: "Novos Registros de Plantas Hospedeiras Nativas no Nordeste (2023)",
             tituloOriginal: "New native host plant records for frugivorous flies (Diptera: Tephritidae, Lonchaeidae) in Northeastern Brazil",
-            autores: "F. W. G. Canejo, R. P. R. Canejo, A. Dal Molin & J. M. A. Souza",
+            autores: "Frederico W. G. Canejo, Rafael P. R. Canejo, Anamaria Dal Molin & João M. G. A. Souza",
             veiculo: "Entomological Communications, v. 5, p. ec05040, 2023",
             linkLabel: "DOI",
             url: "https://doi.org/10.37486/2675-1305.ec05040",
             foto: "assets/images/Pesquisa/Artigos/New_native.png",
             logo: "assets/images/Pesquisa/Logos/Entomological.png",
-            descricao: "Documenta novos registros de plantas hospedeiras nativas para moscas frugívoras (Tephritidae e Lonchaeidae) no Nordeste brasileiro, ampliando o conhecimento sobre interações inseto-planta e reservatórios naturais de pragas.",
-            resumo: "Documenta novos registros de plantas hospedeiras nativas para moscas frugívoras das famílias Tephritidae e Lonchaeidae no Nordeste do Brasil, ampliando o conhecimento sobre redes de interação planta–inseto e hospedeiros naturais.",
-            palavrasChave: ["Tephritidae", "Lonchaeidae", "Plantas hospedeiras nativas", "Nordeste do Brasil", "Moscas frugívoras"]
+            descricao: "Registra pela primeira vez <i>Anastrepha fraterculus</i>, <i>Anastrepha sororcula</i>, <i>Ceratitis capitata</i> e <i>Neosilba pendula</i> em <i>Campomanesia dichotoma</i> e <i>C. ilhoensis</i>, além de <i>Aganaspis pelleranoi</i> no RN.",
+            resumo: "The fruit flies Anastrepha fraterculus (Wiedemann, 1830), Anastrepha sororcula Zucchi, 1979, Ceratitis capitata (Wiedemann, 1824) (Diptera: Tephritidae) and Neosilba pendula (Bezzi, 1989) (Diptera: Lonchaeidae) are recorded for the first time emerging from Campomanesia dichotoma (O.Berg) Mattos and Campomanesia ilhoensis Mattos (Myrtaceae), two native species occurring in fragments of Atlantic Forest over dunes, in the northernmost limit of this biome in the state of Rio Grande do Norte, Brazil. The flies emerged from fruit samples obtained at the conservation area at Parque Estadual Dunas do Natal. The parasitoids that emerged from the puparia were also recorded, with Aganaspis pelleranoi (Brèthes) being recorded for the first time for the state. These records are of importance for monitoring and further understanding of the cycles on alternative hosts especially where these species are considered agricultural pests.",
+            palavrasChave: [
+                "Anastrepha fraterculus",
+                "Anastrepha sororcula",
+                "Ceratitis capitata",
+                "Neosilba pendula",
+                "Myrtaceae"
+            ]
         },
         {
             id: "art-3",
@@ -1683,16 +1713,21 @@ document.addEventListener("DOMContentLoaded", () => {
             categoria: "artigos",
             tipo: "Artigo publicado",
             tituloPt: "Dimorfismo Sexual e Morfometria Alar no Complexo <i>Anastrepha fraterculus</i> (2022)",
-            tituloOriginal: "Sexual dimorphism and morphological variation in the wings of two morphotypes of <i>Anastrepha fraterculus</i> species complex (Diptera: Tephritidae) and their reciprocal hybrids using geometric morphometrics",
-            autores: "J. M. G. A. Souza, P. A. Lima Filho, L. M. Almeida & W. F. Molina",
+            tituloOriginal: "Sexual dimorphism and morphological variation in the wings of two morphotypes of <i>Anastrepha fraterculus</i> species complex (Diptera: Tephritidae) and their reciprocal hybrids using geometrics morphometrics",
+            autores: "João Maria Gomes Alencar de Souza, Paulo Augusto Lima-Filho, Lucia Maria de Almeida & Wagner Franco Molina",
             veiculo: "Biota Amazônia, v. 12, n. 1, p. 26–30, 2022",
             linkLabel: "DOI",
             url: "http://dx.doi.org/10.18561/2179-5746/biotaamazonia.v12n1pxx-xx",
             foto: "assets/images/Pesquisa/Artigos/Sexual_dimorphism.png",
             logo: "assets/images/Pesquisa/Logos/Biota.png",
-            descricao: "Aplica morfometria geométrica para avaliar o dimorfismo sexual e a variação morfológica das asas entre dois morfotipos do complexo <i>Anastrepha fraterculus</i> e seus híbridos recíprocos, contribuindo para a delimitação taxonômica do grupo.",
-            resumo: "Avalia o dimorfismo sexual e a variação na conformação e tamanho das asas por meio de morfometria geométrica em dois morfotipos do complexo de espécies <i>Anastrepha fraterculus</i> e seus híbridos recíprocos.",
-            palavrasChave: ["Anastrepha fraterculus", "Complexo de espécies", "Morfometria geométrica", "Dimorfismo sexual", "Híbridos"]
+            descricao: "Analisa 13 pontos de referência alares em <i>Anastrepha</i> sp. 1 aff. <i>fraterculus</i>, <i>A.</i> sp. 2 aff. <i>fraterculus</i> e híbridos recíprocos, revelando dimorfismo sexual e padrões intermediários.",
+            resumo: "Tephritiae, comumente conhecidos como moscas-da-fruta, exibem alta diversidade de espécies, incluindo várias espécies de pragas e complexos de espécies. Seu padrão de asas está associado a uma complexa especialização ecológica e seleção sexual, constituindo um modelo adequado para estudos biológicos e evolutivos. Aqui, analisamos a diferença morfológica na forma da asa da espécie críptica Anastrepha sp. 1 aff. fraterculus e Anastrepha sp. 2 aff. fraterculus e seus híbridos recíprocos usando morfometria geométrica. Análises de padrões de forma de asa usando 13 pontos de referência revelaram diferenças morfométricas interespecíficas e entre sexos significativas, indicando dimorfismo sexual marcado e padrões particulares. Os híbridos recíprocos exibiram padrões intermediários de forma da asa. Os diferentes perfis morfológicos entre as duas novas espécies sustentam status taxonômicos distintos, resultantes de caminhos evolutivos independentes. O dimorfismo sexual associado às estruturas alares sugere a ação da seleção sexual. Estudos posteriores permitirão estimar a influência do formato da asa no isolamento pré-zigótico entre Anastrepha sp. 1 e Anastrepha sp. 2, e sobre possível hibridização introgressiva.",
+            palavrasChave: [
+                "Insetos-praga",
+                "moscas-da-fruta",
+                "divergência filogenética",
+                "seleção sexual"
+            ]
         },
         {
             id: "art-4",
@@ -1701,15 +1736,15 @@ document.addEventListener("DOMContentLoaded", () => {
             tipo: "Artigo publicado",
             tituloPt: "Morfometria Alar e Sinais Acústicos em <i>Ceratitis capitata</i> (2015)",
             tituloOriginal: "Wing Morphometry and Acoustic Signals in Sterile and Wild Males: Implications for Mating Success in <i>Ceratitis capitata</i>",
-            autores: "J. M. G. A. Souza, P. A. Lima-Filho, W. F. Molina, L. M. Almeida, M. B. Gouveia, F. P. Macêdo, R. A. Laumann & B. A. J. Paranhos",
+            autores: "João Maria Gomes Alencar de Souza, Paulo Augusto de Lima-Filho, Wagner Franco Molina, Lúcia Maria de Almeida, Milson Bezerra de Gouveia, Francisco Pepino de Macêdo, Raul Alberto Laumann & Beatriz Aguiar Jordão Paranhos",
             veiculo: "The Scientific World Journal, v. 2015, p. 1–9, 2015",
             linkLabel: "DOI",
             url: "https://doi.org/10.1155/2015/526969",
             foto: "assets/images/Pesquisa/Artigos/Ceratitis.png",
             logo: "assets/images/Pesquisa/Logos/The_cientific.png",
-            descricao: "Compara a morfometria das asas e os sinais acústicos de corte entre machos estéreis e selvagens de <i>Ceratitis capitata</i>, avaliando como essas características impactam o sucesso de acasalamento em programas de Técnica do Inseto Estéril (TIE).",
-            resumo: "Compara caracteres morfométricos das asas e sinais acústicos de corte entre machos estéreis e selvagens de <i>Ceratitis capitata</i>, discutindo implicações para o sucesso de cópula e para a Técnica do Inseto Estéril (TIE).",
-            palavrasChave: ["Ceratitis capitata", "Morfometria alar", "Sinais acústicos", "Sucesso de acasalamento", "Técnica do Inseto Estéril"]
+            descricao: "Avalia morfometria alar e sinais acústicos entre machos selvagens, irradiados com Co-60 e irradiados tratados com óleo de gengibre em <i>Ceratitis capitata</i>.",
+            resumo: "The sterile insect technique (SIT) is widely utilized in the biological control of fruit flies of the family Tephritidae, particularly against the Mediterranean fruit fly. This study investigated the interaction between mating success and morphometric variation in the wings and the production of acoustic signals among three male groups of Ceratitis capitata (Wiedemann): (1) wild males, (2) irradiated with Co-60 (steriles), and (3) irradiated (steriles) and treated with ginger oil. The canonical variate analysis discriminated two groups (males irradiated and males wild), based on the morphological shape of the wings. Among males that emit buzz signals, wild males obtained copulation more frequently than males in Groups 2 and 3. The individuals of Group 3 achieved more matings than those in Group 2. Wild males displayed lower pulse duration, higher intervals between pulses, and higher dominant frequency. Regarding the reproductive success, the morphological differences in the wings' shape between accepted and nonaccepted males are higher in wild males than in the irradiated ones. The present results can be useful in programs using the sterile insect technique for biological control of C. capitata.",
+            palavrasChave: []
         },
         {
             id: "art-5",
@@ -1718,15 +1753,20 @@ document.addEventListener("DOMContentLoaded", () => {
             tipo: "Artigo publicado",
             tituloPt: "Escolha de Parceiros Sexuais em <i>Anastrepha zenildae</i> (2013)",
             tituloOriginal: "Escolha de parceiros sexuais em <i>Anastrepha zenildae</i> (Zucchi, 1979, Diptera: Tephritidae): papel dos caracteres morfológicos",
-            autores: "L. M. Almeida, L. L. Rocha, M. L. Souza, N. H. D. Mendes & J. M. G. A. Souza",
+            autores: "Lucia Maria de Almeida, Liana Lucas Rocha, Midiam Lima de Souza, Norma Helena Duarte Mendes & João Maria Gomes Alencar de Souza",
             veiculo: "Biotemas, v. 26, n. 2, p. 113–120, 2013",
             linkLabel: "DOI",
             url: "https://doi.org/10.5007/2175-7925.2013v26n2p113",
             foto: "assets/images/Pesquisa/Artigos/Parceiros.png",
             logo: "assets/images/Pesquisa/Logos/Biotemas.png",
-            descricao: "Analisa o papel dos caracteres morfológicos na seleção sexual e na escolha de parceiros em <i>Anastrepha zenildae</i>, identificando traços que favorecem o sucesso reprodutivo em laboratório.",
-            resumo: "Investiga a influência de caracteres morfológicos na seleção sexual e no sucesso de acasalamento em <i>Anastrepha zenildae</i> em condições experimentais de laboratório.",
-            palavrasChave: ["Anastrepha zenildae", "Seleção sexual", "Escolha de parceiros", "Morfologia", "Tephritidae"]
+            descricao: "Examina cinco caracteres morfométricos de machos de <i>Anastrepha zenildae</i> em arenas de lek, indicando seleção sexual sobre tórax, asa e assimetria de cerdas frontais.",
+            resumo: "Machos de Anastrepha sexualmente ativos formam grupos e exibem comportamento de corte para atrair as fêmeas, formação típica da estratégia de lek. As fêmeas escolhem um macho para copular, provavelmente utilizando parâmetros morfológicos e comportamentais. Este estudo teve por objetivo identificar o papel dos caracteres morfológicos na seleção sexual de A. zenildae. As observações do comportamento de cópula foram realizadas em unidades experimentais (16 machos e 16 fêmeas virgens) durante a fotofase por três dias consecutivos. Machos que acasalaram foram marcados. Para as análises morfométricas dos machos foram utilizados cinco caracteres: comprimento da asa direita, comprimento do tórax, largura da cabeça, largura da face e número de cerdas da placa frontal. As medidas foram feitas a partir das imagens capturadas utilizando o programa Motic Imagens Plus 2.0. Para a maioria das características, os machos que obtiveram sucesso de cópula apresentaram valores médios mais elevados do que aqueles que não obtiveram sucesso. As variáveis comprimento do tórax, comprimento de asa e o módulo da diferença entre cerdas da placa frontal mostram-se alvos da seleção sexual, sugerindo que fêmeas podem discriminar os machos por tamanho durante a interação que ocorre na estratégia de lek.",
+            palavrasChave: [
+                "Assimetria flutuante",
+                "Caracteres morfométricos",
+                "Cerdas frontais",
+                "Seleção sexual"
+            ]
         },
         {
             id: "art-6",
@@ -1735,15 +1775,20 @@ document.addEventListener("DOMContentLoaded", () => {
             tipo: "Artigo publicado",
             tituloPt: "Padrão Temporal do Comportamento de Acasalamento de <i>Anastrepha zenildae</i> (2011)",
             tituloOriginal: "The temporal pattern of mating behavior of the fruit fly, <i>Anastrepha zenildae</i> in the laboratory",
-            autores: "L. M. Almeida, Araújo, N. H. D. Mendes, J. M. G. A. Souza & A. A. L. Menezes",
+            autores: "Lucia M. De Almeida, Arrilton Araújo, Norma H. D. Mendes, João M. G. A. de Souza & Alexandre A. L. Menezes",
             veiculo: "Journal of Insect Science, v. 11, p. 1–8, 2011",
             linkLabel: "DOI",
             url: "https://doi.org/10.1673/031.011.15101",
             foto: "assets/images/Pesquisa/Artigos/The_temporal.png",
             logo: "assets/images/Pesquisa/Logos/Internacional.png",
-            descricao: "Caracteriza a distribuição horária e os padrões temporais do comportamento de corte e cópula de <i>Anastrepha zenildae</i> em condições laboratoriais, fornecendo base para estudos de cronobiologia e manejo.",
-            resumo: "Descreve a dinâmica temporal e a distribuição ao longo do fotoperíodo dos eventos de corte e cópula em <i>Anastrepha zenildae</i> mantida em laboratório.",
-            palavrasChave: ["Anastrepha zenildae", "Comportamento de acasalamento", "Ritmo temporal", "Fotoperíodo", "Tephritidae"]
+            descricao: "Caracteriza o ritmo circadiano de corte e cópula de <i>Anastrepha zenildae</i> em ciclo 12:12 L:D, com picos entre ZT 5 e ZT 7.",
+            resumo: "The state of Rio Grande do Norte is an important fruit–producing and exporting area in northeastern Brazil. The success of this industry depends on fruit fly population control, especially in fly–free exporting zones. However, many fruits are not exported because of quarantine restrictions imposed by importing countries. A survey in the state has detected a considerable increase of the fruit fly, Anastrepha zenildae Zucchi (Diptera: Tephritidae), probably a result of the introduction of irrigated guava orchards that make fruit available all year. Knowledge of the sexual behavior of Tephritidae has great importance to pest control programs, particularly those that employ the Sterile Insect Technique. In order to characterize the reproductive behavior of A. zenildae, 32 individuals (16 males; 16 females) in each of six generations were submitted to an artificial 12:12 L:D cycle (750: < 1 lux, lights on 07:00-19:00) and observed over their lifetimes. The courtship and copulation occurred in leks and the episodes varied with the time of day, courtship being most frequent between zeitgeber time (ZT) 3 and ZT 7, peaking at ZT 5-6. Copulations occurred between ZT 2 and ZT 8, with a higher frequency between ZT 5-7 and a peak at ZT 6. Mean duration was 0.28 ± 0.03 min/male (range: 5-163 min). Males in the leks attempted to copulate mainly between ZT 3 and ZT 7 with a peak at ZT 6, and males outside leks peaked at ZT 7. The different timing of sexual behaviors among related sympatric species, including A. zenildae, may contribute to species isolation.",
+            palavrasChave: [
+                "copulation",
+                "courtship",
+                "reproductive isolation",
+                "temporal isolation"
+            ]
         },
         {
             id: "art-7",
@@ -1752,15 +1797,20 @@ document.addEventListener("DOMContentLoaded", () => {
             tipo: "Artigo publicado",
             tituloPt: "Assimetria de Cerdas em Espécies e Híbridos de <i>Anastrepha fraterculus</i> (2007)",
             tituloOriginal: "Asymmetry of frontal bristles and postocular setae in species and hybrids of the <i>Anastrepha fraterculus</i> complex (Diptera, Tephritidae)",
-            autores: "J. M. G. A. Souza, M. B. Gouveia, A. L. P. Perondini & D. Selivon",
+            autores: "João Maria G. A. Souza, Milson Gouveia, André L. P. Perondini & Denise Selivon",
             veiculo: "Genetics and Molecular Biology, v. 30, n. 1, p. 145–151, 2007",
             linkLabel: "DOI",
             url: "https://doi.org/10.1590/S1415-47572007000100025",
             foto: "assets/images/Pesquisa/Artigos/Asymmetry.png",
             logo: "assets/images/Pesquisa/Logos/Genetics.png",
-            descricao: "Avalia a assimetria flutuante de cerdas frontais e pós-oculares em espécies e híbridos do complexo <i>Anastrepha fraterculus</i>, investigando a estabilidade do desenvolvimento em cruzamentos interespecíficos.",
-            resumo: "Examina a assimetria de cerdas frontais e pós-oculares em espécies crípticas e híbridos do complexo <i>Anastrepha fraterculus</i> como indicador de estabilidade do desenvolvimento.",
-            palavrasChave: ["Anastrepha fraterculus", "Assimetria", "Cerdas frontais", "Cerdas pós-oculares", "Híbridos"]
+            descricao: "Investiga assimetria flutuante de cerdas frontais e pós-oculares em populações naturais e híbridos F1 do complexo <i>Anastrepha fraterculus</i>.",
+            resumo: "Asymmetry of the frontal bristles and postocular setae was studied in samples from natural populations and laboratory colonies of Anastrepha sp. 1 aff. fraterculus, of A. sp. 2 aff. fraterculus, and in F1 hybrids obtained from laboratory reciprocal crosses. Natural populations were sampled in a zone of sympatry and in two geographically distant regions with different climatic conditions. Asymmetry was scored as the differences between the number of bristles and of setae on the right and left sides of the head, males and females analyzed independently. The two traits exhibited variability according to the model of fluctuating asymmetry (FA). No significant differences among samples were found in the FA of frontal bristles. A significant FA was observed for the postocular setae of A. sp. 1 males from a southern population (Vacaria, RS) as compared to the asymmetry exhibited by males and females of some other samples. No significant differences in FA were observed among the interspecific hybrids and the laboratory samples of both parental species. The higher FA found in the males from Vacaria was attributed to climatic conditions prevailing in that region. The absence of a higher FA in hybrids may be related to the relatively recent evolutionary history of the two species.",
+            palavrasChave: [
+                "developmental instability",
+                "fluctuating asymmetry",
+                "fruit flies",
+                "insect"
+            ]
         }
     ];
 
@@ -1770,36 +1820,44 @@ document.addEventListener("DOMContentLoaded", () => {
             ano: 2026,
             categoria: "demais",
             titulo: "XXXVII Congresso de Iniciação Científica e Tecnológica da UFRN (eCICT 2026) — Natal, RN",
-            tiposProducao: "8 Trabalhos completos + Apresentações",
+            tiposProducao: "8 Trabalhos completos publicados em anais",
             promovidoPor: "UFRN / PROPESQ",
             foto: "assets/images/Pesquisa/Congressos/Cict_2026.png",
             logo: "assets/images/Pesquisa/Logos/UFRN.png",
             url: "https://cict.propesq.ufrn.br/anais.php",
-            descricao: "Apresentação de 8 trabalhos completos de iniciação científica sobre diversidade de moscas-das-frutas, parasitoides Braconidae e Stratiomyidae em Zonas de Proteção Ambiental de Natal (ZPA-01, ZPA-02 e ZPA-07), morfometria de <i>Ptecticus testaceus</i>, espécies florícolas e percepção etnozoológica urbana.",
+            descricao: "Oito trabalhos completos publicados nos anais do XXXVII Congresso de Iniciação Científica e Tecnológica da UFRN (2026) sobre diversidade de Tephritidae, Braconidae e Stratiomyidae, morfometria de Ptecticus testaceus e percepção etnozoológica.",
             trabalhos: [
                 {
-                    titulo: "Levantamento de Moscas-das-Frutas (Diptera: Tephritidae), seus Parasitoides e Entomofauna na ZPA-01 — Parque da Cidade Dom Nivaldo Monte",
-                    autores: "Ronald Wictor Avelino de Lima, João Maria Gomes Alencar de Souza et al."
+                    titulo: "Diversidade de Moscas-das-Frutas (Diptera: Tephritidae) e seus Parasitoides (Hymenoptera: Braconidae) na Zona de Proteção Ambiental 1 (ZPA-01) – Parque da Cidade Dom Nivaldo Monte",
+                    autores: "LIMA, R. W. A.; FERREIRA, M. V. F.; PEDREGAL, B. C.; FERNANDES, G. M.; NICACIO BASÍLIO, J. V.; ALENCAR, J. M. G."
                 },
                 {
-                    titulo: "Diversidade de Moscas-das-Frutas (Diptera: Tephritidae) e seus Parasitoides na ZPA-02 — Parque Estadual das Dunas de Natal",
-                    autores: "Mateus Amaral da Silva, João Maria Gomes Alencar de Souza et al."
+                    titulo: "Diversidade de Moscas-das-Frutas (Diptera: Tephritidae) e seus Parasitoides (Hymenoptera: Braconidea) na Zona de Proteção Ambiental 7 (ZPA-07) – Forte dos Reis Magos e seu Entorno",
+                    autores: "FERREIRA, W. D. B.; NICACIO BASÍLIO, J. V.; FREIRE, I. Y. I.; SILVA, M. A.; ALENCAR, J. M. G."
                 },
                 {
-                    titulo: "Estacionalidade e Redes Tritróficas de Moscas-das-Frutas e Parasitoides na ZPA-07, Natal, RN",
-                    autores: "Wesllen Dhenmyz Brito Ferreira, João Maria Gomes Alencar de Souza et al."
+                    titulo: "Diversidade de Moscas-das-Frutas (Diptera: Tephritidae), seus Parasitoides e entomofauna na Zona de Proteção Ambiental 2 (ZPA-2) - Parque Estadual das Dunas de Natal 'Jornalista Luiz Maria Alves'",
+                    autores: "SILVA, M. A.; FERREIRA, M. V. F.; NICACIO BASÍLIO, J. V.; ALENCAR, J. M. G."
                 },
                 {
-                    titulo: "Diversidade e Associações Ecológicas de Moscas-Soldado (Diptera: Stratiomyidae) nas ZPAs de Natal, RN",
-                    autores: "Marcia Vitoria Fernandes Ferreira, João Maria Gomes Alencar de Souza et al."
+                    titulo: "Diversidade, distribuição e interações tritróficas de Braconidae (Hymenoptera) associados a moscas-das-frutas (Diptera: Tephritidae) no Rio Grande do Norte",
+                    autores: "SILVA, P. V. C. F.; NICACIO BASÍLIO, J. V.; PEIXOTO, M. E. G. T.; ALENCAR, J. M. G."
                 },
                 {
-                    titulo: "Morfometria Geométrica e Caracterização de Ptecticus testaceus (Diptera: Stratiomyidae)",
-                    autores: "Gabrielly Alves do Nascimento, João Victor Nicacio Basílio, João Maria Gomes Alencar de Souza"
+                    titulo: "Diversidade e associações ecológicas de Stratiomyidae (Diptera) no Rio Grande do Norte",
+                    autores: "FERREIRA, M. V. F.; NASCIMENTO, G. A.; SILVA, M. A.; LIMA, R. W. A.; NICACIO BASÍLIO, J. V.; ALENCAR, J. M. G."
                 },
                 {
-                    titulo: "Percepção Pública e Conhecimento Etnozoológico sobre Moscas-das-Frutas na Matriz Urbana de Natal, RN",
-                    autores: "Sara Crhistiny Medeiros da Cruz, João Maria Gomes Alencar de Souza et al."
+                    titulo: "Morfometria linear aplicada ao estudo do dimorfismo sexual em Ptecticus testaceus (Fabricius, 1794) (Diptera: Stratiomyidae)",
+                    autores: "NASCIMENTO, G. A.; FERREIRA, M. V. F.; NICACIO BASÍLIO, J. V.; ALENCAR, J. M. G."
+                },
+                {
+                    titulo: "Ocorrência e diversidade de Tephritidae (Diptera) associados a botões florais no Parque Estadual das Dunas do Natal (ZPA 2), Rio Grande do Norte",
+                    autores: "OLIVEIRA, A. J. S.; SILVA, M. A.; NICACIO BASÍLIO, J. V.; ALENCAR, J. M. G.; PEREIRA, M. V. T."
+                },
+                {
+                    titulo: "Percepção Pública e Conhecimento Etnozoológico sobre Moscas-das-Frutas (Diptera: Tephritidae) na Matriz Urbana de Natal, RN",
+                    autores: "CRUZ, S. C. M.; NICACIO BASÍLIO, J. V.; ALENCAR, J. M. G."
                 }
             ]
         },
@@ -1808,24 +1866,68 @@ document.addEventListener("DOMContentLoaded", () => {
             ano: 2026,
             categoria: "demais",
             titulo: "XXX Congresso Brasileiro de Entomologia (CBE 2026) — Recife, PE",
-            tiposProducao: "Apresentações de trabalho",
+            tiposProducao: "14 Apresentações de trabalho registradas (Lattes 2026)",
             promovidoPor: "Sociedade Entomológica do Brasil (SEB)",
             foto: "assets/images/Pesquisa/Congressos/CBE_2026.png",
             logo: "assets/images/Pesquisa/Logos/SEB.png",
             url: "https://seb.org.br/cbe",
-            descricao: "Participação com estudos sobre distribuição espacial e diversidade de Tephritidae no RN, dimorfismo sexual por morfometria linear e geométrica (<i>Anastrepha macrura</i> e <i>Ptecticus testaceus</i>), chaves pictóricas ilustradas, redes tritróficas em restinga urbana, novos registros de plantas hospedeiras, razão sexual e fenologia.",
+            descricao: "Apresentações de trabalho em entomologia registradas em 2026 no Lattes (itens 14–27 da seção de apresentações) sobre Anastrepha, Stratiomyidae, Braconidae, Nitidulidae e redes tritróficas.",
             trabalhos: [
                 {
-                    titulo: "Dimorfismo Sexual e Morfometria Alar em Ptecticus testaceus (Diptera: Stratiomyidae) no Rio Grande do Norte",
-                    autores: "João Victor Nicacio Basílio, Maria Carolina de Oliveira Guerreiro, João Maria Gomes Alencar de Souza"
+                    titulo: "Modelagem de nicho de Anastrepha fraterculus (wiedemann, 1830) na américa do sul: avaliação do potencial impacto em áreas não afetadas",
+                    autores: "BASÍLIO, J. V. N.; DAL MOLIN, A."
                 },
                 {
-                    titulo: "Morfometria Geométrica da Venação Alar em Espécies de Anastrepha (Diptera: Tephritidae) no Rio Grande do Norte",
-                    autores: "João Victor Nicacio Basílio, João Maria Gomes Alencar de Souza et al."
+                    titulo: "Avaliação do Dimorfismo Sexual em Anastrepha macrura Hendel, 1914 (Diptera: Tephritidae) por Meio de Morfometria Linear e Geométrica",
+                    autores: "BASÍLIO, J. V. N.; SILVA, M. A.; ALENCAR, J. M. G.; DAL MOLIN, A."
                 },
                 {
-                    titulo: "Distribuição Espacial e Diversidade de Tephritidae e Parasitoides em Remanescentes do Rio Grande do Norte",
-                    autores: "Equipe Labmosca / UFRN, João Maria Gomes Alencar de Souza"
+                    titulo: "Distribuição Espacial e Diversidade de Moscas-das-Frutas (Diptera: Tephritidae) no Estado do Rio Grande do Norte, Brasil",
+                    autores: "BASÍLIO, J. V. N.; SILVA, M. A.; NASCIMENTO, G. A.; LIMA, R. W. A.; FERREIRA, M. V. F.; PEIXOTO, M. E. G. T.; ALENCAR, J. M. G.; DAL MOLIN, A."
+                },
+                {
+                    titulo: "Diversidade e interações ecológicas de Stratiomyidae (Diptera) no Rio Grande do Norte, Brasil",
+                    autores: "FERREIRA, M. V. F.; BASÍLIO, J. V. N.; SILVA, M. A.; LIMA, R. W. A.; NASCIMENTO, G. A.; ALENCAR, J. M. G."
+                },
+                {
+                    titulo: "Chave pictórica ilustrada como ferramenta parataxonômica no treinamento para identificação de fêmeas de Anastrepha Shiner, 1868 (Diptera: Tephritidae)",
+                    autores: "FERREIRA, M. V. F.; BASÍLIO, J. V. N.; ALENCAR, J. M. G."
+                },
+                {
+                    titulo: "A Caatinga como barreira ecológica: ocorrência e estabilidade faunística de espécies raras de Anastrepha Schiner, 1868 (Diptera: Tephritidae) no semiárido potiguar",
+                    autores: "SILVA, P. V. C. F.; BASÍLIO, J. V. N.; NASCIMENTO, G. A.; ALENCAR, J. M. G."
+                },
+                {
+                    titulo: "Novos registros de plantas hospedeiras para o desenvolvimento larval de Lobiopa insularis (Castelnau, 1840) (Coleoptera: Nitidulidae) no Brasil",
+                    autores: "XAVIER, S. S. P.; BASÍLIO, J. V. N.; SILVA, M. A.; LIMA, R. W. A.; ALENCAR, J. M. G."
+                },
+                {
+                    titulo: "Primeiro registro de Dictyotrypeta Hendel,1914 para o Nordeste do Brasil e novas associações hospedeiras em simpatria com Tomoplagia Coquillett,1910 (Diptera:Tephritidae)",
+                    autores: "OLIVEIRA, A. J. S.; BASÍLIO, J. V. N.; SILVA, M. A.; FERREIRA, M. V. F.; ALENCAR, J. M. G."
+                },
+                {
+                    titulo: "Disparidade na razão sexual de moscas-das-frutas (Diptera: Tephritidae) no Rio Grande do Norte: viés de captura ou manipulação por endossimbiontes ?",
+                    autores: "OLIVEIRA, A. J. S.; BASÍLIO, J. V. N.; LIMA, R. W. A.; NASCIMENTO, G. A.; ALENCAR, J. M. G."
+                },
+                {
+                    titulo: "A arquitetura morfológica do dimorfismo sexual em Ptecticus testaceus (Fabricius, 1805) (Diptera: Stratiomyidae): perspectivas da morfometria linear e geométrica",
+                    autores: "NASCIMENTO, G. A.; BASÍLIO, J. V. N.; FERREIRA, M. V. F.; SILVA, M. A.; ALENCAR, J. M. G."
+                },
+                {
+                    titulo: "Sincronia fenológica e nicho temporal restrito de Tefritídeos especialistas (Diptera: Tephritidae) em remanescentes de Mata Atlântica no Rio Grande do Norte",
+                    autores: "NASCIMENTO, G. A.; BASÍLIO, J. V. N.; ALENCAR, J. M. G."
+                },
+                {
+                    titulo: "Novos registros de plantas hospedeiras e parasitoides (Hymenoptera: Braconidae) para moscas-das-frutas (Diptera: Tephritidae) em restinga urbana no Nordeste brasileiro",
+                    autores: "SILVA, M. A.; NICACIO BASÍLIO, J. V.; ALENCAR, J. M. G."
+                },
+                {
+                    titulo: "Redes de Interação Tritrófica no Parque Estadual Dunas do Natal: Moscas-das-Frutas (Diptera: Tephritidae), Vespas Parasitóides (Braconidae) e Plantas Hospedeiras",
+                    autores: "SILVA, M. A.; NICACIO BASÍLIO, J. V.; FERREIRA, M. V. F.; ALENCAR, J. M. G."
+                },
+                {
+                    titulo: "Diversidade, distribuição e interações tritróficas de Braconidae (Hymenoptera) associados a moscas-dasfrutas (Diptera: Tephritidae) no Rio Grande do Norte",
+                    autores: "SILVA, P. V. C. F.; NICACIO BASÍLIO, J. V.; PEIXOTO, M. E. G. T.; ALENCAR, J. M. G."
                 }
             ]
         },
@@ -1834,198 +1936,117 @@ document.addEventListener("DOMContentLoaded", () => {
             ano: 2010,
             categoria: "demais",
             titulo: "XXIII Congresso Brasileiro de Entomologia (CBE 2010) — Natal, RN",
-            tiposProducao: "5 Resumos + 4 Apresentações",
+            tiposProducao: "Registro histórico (sem anais completos no recorte enviado)",
             promovidoPor: "Sociedade Entomológica do Brasil (SEB)",
             foto: "assets/images/Pesquisa/Congressos/CBE_2010.png",
             logo: "assets/images/Pesquisa/Logos/SEB.png",
             url: "https://seb.org.br/cbe",
-            descricao: "Cinco resumos apresentados abordando infestação e diversidade de moscas-das-frutas e parasitoides em goiaba (<i>Psidium guajava</i>), flutuação populacional no Baixo Assú, levantamento no Campus Central da UFRN e morfometria associada ao sucesso de cópula em <i>Anastrepha zenildae</i>.",
-            trabalhos: [
-                {
-                    titulo: "Infestação e Diversidade de Moscas-das-Frutas e Parasitoides em Goiaba (Psidium guajava) no Rio Grande do Norte",
-                    autores: "João Maria Gomes Alencar de Souza et al."
-                },
-                {
-                    titulo: "Flutuação Populacional de Tephritidae no Baixo Assú, Rio Grande do Norte",
-                    autores: "João Maria Gomes Alencar de Souza et al."
-                },
-                {
-                    titulo: "Levantamento de Moscas-das-Frutas no Campus Central da UFRN",
-                    autores: "João Maria Gomes Alencar de Souza et al."
-                },
-                {
-                    titulo: "Caracteres Morfológicos Associados ao Sucesso de Cópula em Anastrepha zenildae",
-                    autores: "L. M. Almeida, L. L. Rocha, M. L. Souza, N. H. D. Mendes, João Maria Gomes Alencar de Souza"
-                }
-            ]
+            descricao: "Evento histórico do acervo do laboratório; a relação individual de resumos/autores não consta no recorte do Lattes enviado.",
+            trabalhos: []
         },
         {
             id: "ev-4",
             ano: 2010,
             categoria: "demais",
             titulo: "V European Conference on Behavioural Biology (ECBB 2010) — Ferrara, Itália",
-            tiposProducao: "1 Resumo publicado em anais",
+            tiposProducao: "Registro histórico (sem anais completos no recorte enviado)",
             promovidoPor: "ESBB / Università degli Studi di Ferrara",
             foto: "assets/images/Pesquisa/Congressos/EECB_2010.png",
             logo: "assets/images/Pesquisa/Logos/SIE.png",
             url: "https://flore.unifi.it/retrieve/e398c378-c202-179a-e053-3705fe0a4cff/Abstract%20Book%20ECBB%202010.pdf",
-            descricao: "Apresentação internacional sobre ecologia comportamental de moscas-das-frutas desenvolvida pelo laboratório em colaboração com o grupo de cronobiologia e comportamento da UFRN.",
-            trabalhos: [
-                {
-                    titulo: "Temporal and Behavioural Aspects of Mating in Fruit Flies (Diptera: Tephritidae)",
-                    autores: "L. M. Almeida, João Maria Gomes Alencar de Souza, A. A. L. Menezes et al."
-                }
-            ]
+            descricao: "Evento histórico do acervo do laboratório; a relação individual de resumos/autores não consta no recorte do Lattes enviado.",
+            trabalhos: []
         },
         {
             id: "ev-5",
             ano: 2007,
             categoria: "demais",
             titulo: "XXV Encontro Anual de Etologia (EAE 2007) — São José do Rio Preto, SP",
-            tiposProducao: "2 Resumos publicados em anais",
+            tiposProducao: "Registro histórico (sem anais completos no recorte enviado)",
             promovidoPor: "Sociedade Brasileira de Etologia (SBEt)",
             foto: "assets/images/Pesquisa/Congressos/EAE.png",
             logo: "assets/images/Pesquisa/Logos/SBET.png",
             url: "https://www.etologiabrasil.org.br/eae/encontro-anual-de-etologia-2007/",
-            descricao: "Dois resumos dedicados à caracterização do comportamento reprodutivo, variação fenotípica e seleção sexual em <i>Anastrepha zenildae</i>.",
-            trabalhos: [
-                {
-                    titulo: "Comportamento Reprodutivo e Seleção Sexual em Anastrepha zenildae (Diptera: Tephritidae)",
-                    autores: "L. M. Almeida, João Maria Gomes Alencar de Souza et al."
-                },
-                {
-                    titulo: "Variação Fenotípica e Sucesso de Acasalamento em Anastrepha zenildae",
-                    autores: "João Maria Gomes Alencar de Souza, L. M. Almeida et al."
-                }
-            ]
+            descricao: "Evento histórico do acervo do laboratório; a relação individual de resumos/autores não consta no recorte do Lattes enviado.",
+            trabalhos: []
         },
         {
             id: "ev-6",
             ano: 2007,
             categoria: "demais",
             titulo: "X Simpósio de Controle Biológico (SICONBIOL 2007) — Brasília, DF",
-            tiposProducao: "2 Resumos publicados em anais",
+            tiposProducao: "Registro histórico (sem anais completos no recorte enviado)",
             promovidoPor: "Sociedade Entomológica do Brasil (SEB)",
             foto: "assets/images/Pesquisa/Congressos/Siconbiol.png",
             logo: "assets/images/Pesquisa/Logos/SEB.png",
             url: "https://seb.org.br/siconbiol",
-            descricao: "Levantamentos de parasitoides associados a moscas-das-frutas em plantas nativas no Campus da UFRN e em pomar comercial de goiaba (<i>Psidium guajava</i>) no município de Nísia Floresta, RN.",
-            trabalhos: [
-                {
-                    titulo: "Parasitoides de Moscas-das-Frutas em Plantas Nativas no Campus da UFRN, Natal, RN",
-                    autores: "João Maria Gomes Alencar de Souza et al."
-                },
-                {
-                    titulo: "Ocorrência de Parasitoides de Tephritidae em Pomar Comercial de Goiaba em Nísia Floresta, RN",
-                    autores: "João Maria Gomes Alencar de Souza et al."
-                }
-            ]
+            descricao: "Evento histórico do acervo do laboratório; a relação individual de resumos/autores não consta no recorte do Lattes enviado.",
+            trabalhos: []
         },
         {
             id: "ev-7",
             ano: 2006,
             categoria: "demais",
             titulo: "XXI Congresso Brasileiro de Entomologia (CBE 2006) — Recife, PE",
-            tiposProducao: "6 Trabalhos completos + 2 Resumos",
+            tiposProducao: "Registro histórico (sem anais completos no recorte enviado)",
             promovidoPor: "Sociedade Entomológica do Brasil (SEB)",
             foto: "assets/images/Pesquisa/Congressos/CBE_2006.png",
             logo: "assets/images/Pesquisa/Logos/SEB.png",
             url: "https://seb.org.br/cbe",
-            descricao: "Seis trabalhos completos e dois resumos cobrindo infestação em <i>Ximenia americana</i> no Parque das Dunas, tefritídeos no Campus Central da UFRN, diversidade em pomar de goiaba, padrão diário de <i>Anastrepha alveata</i>, além de comportamento agonístico e oviposição em <i>Anastrepha zenildae</i>.",
-            trabalhos: [
-                {
-                    titulo: "Infestação por Moscas-das-Frutas em Ximenia americana no Parque Estadual das Dunas de Natal, RN",
-                    autores: "João Maria Gomes Alencar de Souza et al."
-                },
-                {
-                    titulo: "Padrão Diário de Atividade de Anastrepha alveata em Condições de Laboratório",
-                    autores: "João Maria Gomes Alencar de Souza et al."
-                },
-                {
-                    titulo: "Comportamento Agonístico e Oviposição em Anastrepha zenildae (Diptera: Tephritidae)",
-                    autores: "João Maria Gomes Alencar de Souza et al."
-                },
-                {
-                    titulo: "Diversidade de Tephritidae em Pomar de Goiaba (Psidium guajava) no Rio Grande do Norte",
-                    autores: "João Maria Gomes Alencar de Souza et al."
-                }
-            ]
+            descricao: "Evento histórico do acervo do laboratório; a relação individual de resumos/autores não consta no recorte do Lattes enviado.",
+            trabalhos: []
         },
         {
             id: "ev-8",
             ano: 2006,
             categoria: "demais",
             titulo: "7th International Symposium on Fruit Flies of Economic Importance (2006) — Salvador, BA",
-            tiposProducao: "3 Resumos publicados em anais",
+            tiposProducao: "Registro histórico (sem anais completos no recorte enviado)",
             promovidoPor: "WGFFWH / SEB",
             foto: "assets/images/Pesquisa/Congressos/7th_International.png",
             logo: "assets/images/Pesquisa/Logos/Grupo.png",
             url: "https://repositorio.usp.br/item/001709928",
-            descricao: "Três resumos internacionais tratando da distribuição temporal do acasalamento e análise morfológica em <i>Anastrepha zenildae</i>, bem como da caracterização de área de baixa prevalência de moscas-das-frutas em pomar comercial de manga em Nísia Floresta, RN.",
-            trabalhos: [
-                {
-                    titulo: "Temporal Distribution of Mating and Morphological Traits in Anastrepha zenildae",
-                    autores: "João Maria Gomes Alencar de Souza, L. M. Almeida et al."
-                },
-                {
-                    titulo: "Fruit Fly Survey in Commercial Mango Orchards in Nísia Floresta, Rio Grande do Norte, Brazil",
-                    autores: "João Maria Gomes Alencar de Souza et al."
-                }
-            ]
+            descricao: "Evento histórico do acervo do laboratório; a relação individual de resumos/autores não consta no recorte do Lattes enviado.",
+            trabalhos: []
         },
         {
             id: "ev-9",
             ano: 2005,
             categoria: "demais",
             titulo: "XVI Congresso de Iniciação Científica da UFRN (CIENTEC 2005) — Natal, RN",
-            tiposProducao: "1 Resumo publicado em anais",
+            tiposProducao: "Registro histórico (sem anais completos no recorte enviado)",
             promovidoPor: "UFRN",
             foto: "assets/images/Pesquisa/Congressos/eCIT_2015.png",
             logo: "assets/images/Pesquisa/Logos/UFRN.png",
             url: "https://cict.propesq.ufrn.br/anais.php",
-            descricao: "Apresentação de resumo investigando o comportamento agonístico em <i>Anastrepha zenildae</i>.",
-            trabalhos: [
-                {
-                    titulo: "Comportamento Agonístico em Anastrepha zenildae (Diptera: Tephritidae)",
-                    autores: "João Maria Gomes Alencar de Souza et al."
-                }
-            ]
+            descricao: "Evento histórico do acervo do laboratório; a relação individual de resumos/autores não consta no recorte do Lattes enviado.",
+            trabalhos: []
         },
         {
             id: "ev-10",
             ano: 2004,
             categoria: "demais",
             titulo: "XX Congresso Brasileiro de Entomologia (CBE 2004) — Gramado, RS",
-            tiposProducao: "1 Resumo publicado em anais",
+            tiposProducao: "Registro histórico (sem anais completos no recorte enviado)",
             promovidoPor: "Sociedade Entomológica do Brasil (SEB)",
             foto: "assets/images/Pesquisa/Congressos/CBE_2024.png",
             logo: "assets/images/Pesquisa/Logos/SEB.png",
             url: "https://seb.org.br/cbe",
-            descricao: "Registro da ocorrência de moscas-das-frutas (Diptera: Tephritidae) em pomar comercial de manga (<i>Mangifera indica</i> cv. Tommy Atkins) na região litorânea do Rio Grande do Norte.",
-            trabalhos: [
-                {
-                    titulo: "Ocorrência de Moscas-das-Frutas (Diptera: Tephritidae) em Pomar Comercial de Manga (Mangifera indica cv. Tommy Atkins) no RN",
-                    autores: "João Maria Gomes Alencar de Souza et al."
-                }
-            ]
+            descricao: "Evento histórico do acervo do laboratório; a relação individual de resumos/autores não consta no recorte do Lattes enviado.",
+            trabalhos: []
         },
         {
             id: "ev-11",
             ano: 1993,
             categoria: "demais",
             titulo: "XIV Congresso Brasileiro de Entomologia (CBE 1993) — Piracicaba, SP",
-            tiposProducao: "1 Resumo publicado em anais",
+            tiposProducao: "Registro histórico (sem anais completos no recorte enviado)",
             promovidoPor: "Sociedade Entomológica do Brasil (SEB)",
             foto: "assets/images/Pesquisa/Congressos/CBE_1993.png",
             logo: "assets/images/Pesquisa/Logos/SEB.png",
             url: "https://seb.org.br/cbe",
-            descricao: "Trabalho pioneiro documentando a ocorrência da mosca-do-mediterrâneo (<i>Ceratitis capitata</i> Wied., 1824) em Natal, Rio Grande do Norte.",
-            trabalhos: [
-                {
-                    titulo: "Ocorrência de Ceratitis capitata (Wied., 1824) (Diptera: Tephritidae) em Natal, Rio Grande do Norte",
-                    autores: "João Maria Gomes Alencar de Souza et al."
-                }
-            ]
+            descricao: "Evento histórico do acervo do laboratório; a relação individual de resumos/autores não consta no recorte do Lattes enviado.",
+            trabalhos: []
         }
     ];
 
@@ -2046,13 +2067,13 @@ document.addEventListener("DOMContentLoaded", () => {
             icone: "ri-file-list-2-line",
             titulo: "Resumo expandido",
             descricao: "Versão intermediária entre o resumo simples e o trabalho completo (normalmente de 2 a 4 páginas), apresentando os principais métodos, resultados e conclusões em formato condensado.",
-            nota: "Sem registros no material enviado"
+            nota: "EIPE 2022 e 2023 no Lattes"
         },
         {
             icone: "ri-draft-line",
             titulo: "Resumo",
             descricao: "Síntese curta (em geral de 250 a 500 palavras) publicada no livro de resumos ou anais de um evento, com o objetivo, a metodologia, os principais achados e a conclusão do estudo.",
-            nota: "Resumo simples em anais"
+            nota: "XXIX CBE / XIII CLAE 2024 no Lattes"
         },
         {
             icone: "ri-slideshow-line",
@@ -2071,6 +2092,11 @@ document.addEventListener("DOMContentLoaded", () => {
             .toLowerCase();
 
     document.addEventListener("DOMContentLoaded", () => {
+        const statTotalArtigos = document.getElementById("stat-total-artigos");
+        if (statTotalArtigos) {
+            statTotalArtigos.textContent = ARTIGOS_CIENTIFICOS.length;
+        }
+
         const guideGrid = document.getElementById("prod-guide-grid");
         const artigosGrid = document.getElementById("prod-artigos-grid");
         const eventosGrid = document.getElementById("prod-eventos-grid");
@@ -2302,7 +2328,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 const kwHtml = Array.isArray(art.palavrasChave) && art.palavrasChave.length
                     ? art.palavrasChave.map((kw) => `<span class="pesq-tag">${kw}</span>`).join("")
-                    : `<span class="pesq-tag">Não informado</span>`;
+                    : `<span class="pesq-tag">Não informado no periódico</span>`;
 
                 prodModalBody.innerHTML = `
                     <div class="pesq-info-grid">
@@ -2361,7 +2387,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             )
                             .join("")}
                        </div>`
-                    : `<p>Os títulos e autores individuais deste evento ainda não foram cadastrados.</p>`;
+                    : `<p>Os títulos e autores individuais deste evento não constam no recorte do Lattes enviado.</p>`;
 
                 prodModalBody.innerHTML = `
                     <div class="pesq-modal-block">
@@ -2442,6 +2468,7 @@ document.addEventListener("DOMContentLoaded", () => {
         renderProducao();
     });
 })();
+
 const navMenu = document.getElementById("nav-menu");
 const navToggle = document.getElementById("nav-toggle");
 const navClose = document.getElementById("nav-close");

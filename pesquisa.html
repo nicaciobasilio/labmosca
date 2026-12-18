@@ -61,21 +61,17 @@
                 </nav>
 
                 <!-- Indicadores dinâmicos -->
-                <div class="pesq-stats" id="pesq-stats" aria-label="Resumo da produção em pesquisa">
+                <div class="pesq-stats">
                     <div class="pesq-stat-card">
-                        <span class="pesq-stat-value" id="stat-total-projetos">0</span>
-                        <span class="pesq-stat-label">Projetos cadastrados</span>
+                        <span class="pesq-stat-number" id="stat-total-projetos">7</span>
+                        <span class="pesq-stat-label">Projetos</span>
                     </div>
                     <div class="pesq-stat-card">
-                        <span class="pesq-stat-value" id="stat-vigentes">0</span>
-                        <span class="pesq-stat-label">Projetos recentes / vigentes</span>
+                        <span class="pesq-stat-number" id="stat-total-artigos">7</span>
+                        <span class="pesq-stat-label">Artigos publicados</span>
                     </div>
                     <div class="pesq-stat-card">
-                        <span class="pesq-stat-value" id="stat-historicos">0</span>
-                        <span class="pesq-stat-label">Projetos históricos</span>
-                    </div>
-                    <div class="pesq-stat-card">
-                        <span class="pesq-stat-value" id="stat-total-planos">0</span>
+                        <span class="pesq-stat-number" id="stat-total-planos">19</span>
                         <span class="pesq-stat-label">Planos de trabalho (IC)</span>
                     </div>
                 </div>
@@ -94,10 +90,11 @@
                 </div>
 
                 <div class="pesq-toolbar" role="region" aria-label="Filtros de projetos de pesquisa">
-                    <div class="pesq-filter-pills" id="proj-period-filters">
-                        <button type="button" class="pesq-filter-btn active" data-period="todos">Todos</button>
-                        <button type="button" class="pesq-filter-btn" data-period="recente">Recentes / Vigentes (2025–2027)</button>
-                        <button type="button" class="pesq-filter-btn" data-period="historico">Históricos (2012–2016)</button>
+                    <div class="pesq-filter-pills" id="proj-status-filters" role="group" aria-label="Filtrar projetos por situação">
+                        <button type="button" class="pesq-filter-btn active" data-status="todos">Todos</button>
+                        <button type="button" class="pesq-filter-btn" data-status="exec">Em execução</button>
+                        <button type="button" class="pesq-filter-btn" data-status="renov">Renovado</button>
+                        <button type="button" class="pesq-filter-btn" data-status="hist">Histórico</button>
                     </div>
 
                     <div class="pesq-controls-row">
