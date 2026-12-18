@@ -812,6 +812,9 @@
             tabCountRefs: document.getElementById("tab-count-refs")
         };
 
+        /* Evita erro em páginas sem a grade de projetos/planos (ex.: contato.html) */
+        if (!dom.projGrid || !dom.planGrid) return;
+
         /* KPIs dinâmicos */
         if (dom.statTotalProj) dom.statTotalProj.textContent = PROJETOS_PESQUISA.length;
         if (dom.statTotalPlanos) dom.statTotalPlanos.textContent = TODOS_PLANOS.length;
@@ -2496,11 +2499,10 @@ const contactForm = document.getElementById('contact-form'),
       contactSubject = document.getElementById('contact-subject'),
       contactEmail = document.getElementById('contact-email'),
       contactMessageText = document.getElementById('contact-message-text'),
-      contactFile = document.getElementById('contact-file'),
       contactMessage = document.getElementById('contact-message');
 
 if (contactForm) {
-    const sendEmail = (e) => {
+    contactForm.addEventListener('submit', (e) => {
         e.preventDefault(); // Impede a página de recarregar
 
         if (
@@ -2513,10 +2515,16 @@ if (contactForm) {
             return;
         }
 
+        if (typeof emailjs === 'undefined') {
+            contactMessage.style.color = '#d93025';
+            contactMessage.textContent = 'Serviço de envio indisponível no momento.';
+            return;
+        }
+
         contactMessage.style.color = 'var(--text-color-light, #666)';
         contactMessage.textContent = 'Enviando mensagem...';
 
-        // Troque pelos seus IDs reais do painel do EmailJS
+        // Cole aqui os seus 3 códigos reais do painel do EmailJS (emailjs.com)
         emailjs.sendForm('SEU_SERVICE_ID', 'SEU_TEMPLATE_ID', '#contact-form', 'SUA_PUBLIC_KEY')
             .then(() => {
                 contactMessage.style.color = '#188038';
@@ -2539,7 +2547,5 @@ if (contactForm) {
                 contactMessage.textContent = 'Erro ao enviar. Tente novamente ou use o WhatsApp/e-mail direto.';
                 console.error('Erro EmailJS:', error);
             });
-    };
-
-    contactForm.addEventListener('submit', sendEmail);
+    });
 }
