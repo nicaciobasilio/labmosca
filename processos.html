@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,17 +7,18 @@
     <link rel="icon" type="image/svg+xml" href="./assets/images/Geral/LABMOSCA.svg">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
     <link rel="stylesheet" href="./assets/css/styles.css">
+    <link rel="stylesheet" href="./assets/css/processos.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"/>
-    <title>Labmosca - Pesquisa</title>
+    <title>Labmosca - Processos Seletivos</title>
 </head>
 <body>
     <header class="header" id="header">
-    <nav class="nav container">
-        <a href="index.html" class="nav__logo">
-            <img src="./assets/images/Geral/LABMOSCA.svg" alt="Logo Labmosca" class="nav__logo-img logo-light">
-            <img src="./assets/images/Geral/LABMOSCA_BLACK.svg" alt="Logo Labmosca" class="nav__logo-img logo-dark">
-            Labmosca
-        </a>
+        <nav class="nav container">
+            <a href="index.html" class="nav__logo">
+                <img src="./assets/images/Geral/LABMOSCA.svg" alt="Logo Labmosca" class="nav__logo-img logo-light">
+                <img src="./assets/images/Geral/LABMOSCA_BLACK.svg" alt="Logo Labmosca" class="nav__logo-img logo-dark">
+                Labmosca
+            </a>
             <div class="nav__menu" id="nav-menu">
                 <ul class="nav__list grid">
                     <li class="nav__item"><a href="index.html" class="nav__link"><i class="ri-home-5-line"></i> Home</a></li>
@@ -39,9 +40,79 @@
     </header>
 
     <main class="main">
-        <section class="projects section" id="projects">
+        <section class="processos section" id="processos">
             <h2 class="section__title">Processos Seletivos</h2>
-            <span class="section__subtitle">Em breve!</span>
+            <span class="section__subtitle">Escolha a modalidade desejada e inscreva-se pelo formulário correspondente</span>
+
+            <div class="processos__container container">
+                <article class="processo__card">
+                    <div class="processo__header">
+                        <div class="processo__icon" aria-hidden="true">
+                            <i class="ri-briefcase-line"></i>
+                        </div>
+                        <h3 class="processo__title">Estágio obrigatório</h3>
+                    </div>
+                    <p class="processo__description">
+                        Voltado a discentes que precisam cumprir a carga horária curricular de estágio supervisionado junto às atividades do Labmosca.
+                    </p>
+                    <a href="https://forms.gle/umsq8HnR4ahRotpT6" target="_blank" rel="noopener noreferrer" class="processo__button">
+                        Acessar formulário
+                        <i class="ri-external-link-line" aria-hidden="true"></i>
+                    </a>
+                </article>
+
+                <article class="processo__card">
+                    <div class="processo__header">
+                        <div class="processo__icon" aria-hidden="true">
+                            <i class="ri-user-heart-line"></i>
+                        </div>
+                        <h3 class="processo__title">Estágio voluntário</h3>
+                    </div>
+                    <p class="processo__description">
+                        Oportunidade para estudantes interessados em vivenciar a rotina prática e as atividades desenvolvidas no laboratório de forma voluntária.
+                    </p>
+                    <a href="https://forms.gle/3mJYerqFUaQCiDB6A" target="_blank" rel="noopener noreferrer" class="processo__button">
+                        Acessar formulário
+                        <i class="ri-external-link-line" aria-hidden="true"></i>
+                    </a>
+                </article>
+
+                <article class="processo__card">
+                    <div class="processo__header">
+                        <div class="processo__icon" aria-hidden="true">
+                            <i class="ri-flask-line"></i>
+                        </div>
+                        <h3 class="processo__title">Iniciação científica</h3>
+                    </div>
+                    <p class="processo__description">
+                        Inscrição para participação nos projetos de pesquisa desenvolvidos no laboratório, com acompanhamento e orientação acadêmica.
+                    </p>
+                    <a href="https://forms.gle/6jBV693FSDwNUDF78" target="_blank" rel="noopener noreferrer" class="processo__button">
+                        Acessar formulário
+                        <i class="ri-external-link-line" aria-hidden="true"></i>
+                    </a>
+                </article>
+
+                <article class="processo__card">
+                    <div class="processo__header">
+                        <div class="processo__icon" aria-hidden="true">
+                            <i class="ri-book-open-line"></i>
+                        </div>
+                        <h3 class="processo__title">Extensão</h3>
+                    </div>
+                    <p class="processo__description">
+                        Para estudantes interessados em integrar as ações de divulgação científica e atividades de extensão promovidas pelo Labmosca.
+                    </p>
+                    <a href="https://forms.gle/nFrjQxP1Vgtdxjzf7" target="_blank" rel="noopener noreferrer" class="processo__button">
+                        Acessar formulário
+                        <i class="ri-external-link-line" aria-hidden="true"></i>
+                    </a>
+                </article>
+            </div>
+
+            <p class="processos__note container">
+                Dúvidas sobre disponibilidade de vagas ou preenchimento dos formulários? Fale com a equipe pela página de <a href="contato.html">Contato</a>.
+            </p>
         </section>
     </main>
 

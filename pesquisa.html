@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,17 +7,18 @@
     <link rel="icon" type="image/svg+xml" href="./assets/images/Geral/LABMOSCA.svg">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
     <link rel="stylesheet" href="./assets/css/styles.css">
+    <link rel="stylesheet" href="./assets/css/pesquisa.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"/>
     <title>Labmosca - Pesquisa</title>
 </head>
 <body>
     <header class="header" id="header">
-    <nav class="nav container">
-        <a href="index.html" class="nav__logo">
-            <img src="./assets/images/Geral/LABMOSCA.svg" alt="Logo Labmosca" class="nav__logo-img logo-light">
-            <img src="./assets/images/Geral/LABMOSCA_BLACK.svg" alt="Logo Labmosca" class="nav__logo-img logo-dark">
-            Labmosca
-        </a>
+        <nav class="nav container">
+            <a href="index.html" class="nav__logo">
+                <img src="./assets/images/Geral/LABMOSCA.svg" alt="Logo Labmosca" class="nav__logo-img logo-light">
+                <img src="./assets/images/Geral/LABMOSCA_BLACK.svg" alt="Logo Labmosca" class="nav__logo-img logo-dark">
+                Labmosca
+            </a>
             <div class="nav__menu" id="nav-menu">
                 <ul class="nav__list grid">
                     <li class="nav__item"><a href="index.html" class="nav__link"><i class="ri-home-5-line"></i> Home</a></li>
@@ -39,11 +40,319 @@
     </header>
 
     <main class="main">
-        <section class="projects section" id="projects">
-            <h2 class="section__title">Pesquisas</h2>
-            <span class="section__subtitle">Em breve!</span>
+        <!-- Cabeçalho da página e navegação entre blocos -->
+        <section class="pesq-hero section" id="pesquisas-topo">
+            <div class="container">
+                <h2 class="section__title">Pesquisas</h2>
+                <span class="section__subtitle">
+                    Projetos institucionais, planos de iniciação científica e produção científica do Grupo de Pesquisa Estudo da Biologia, Ecologia e Genética das Moscas-das-Frutas (GCA012-00)
+                </span>
+
+                <nav class="pesq-jump-nav" aria-label="Blocos da página de pesquisa">
+                    <a href="#projetos" class="pesq-jump-link">
+                        <i class="ri-flask-line"></i> Projetos de Pesquisa
+                    </a>
+                    <a href="#planos-trabalho" class="pesq-jump-link">
+                        <i class="ri-file-list-3-line"></i> Planos de Trabalho (IC)
+                    </a>
+                    <a href="#producao-cientifica" class="pesq-jump-link">
+                        <i class="ri-article-line"></i> Produção Científica
+                    </a>
+                </nav>
+
+                <!-- Indicadores dinâmicos -->
+                <div class="pesq-stats" id="pesq-stats" aria-label="Resumo da produção em pesquisa">
+                    <div class="pesq-stat-card">
+                        <span class="pesq-stat-value" id="stat-total-projetos">0</span>
+                        <span class="pesq-stat-label">Projetos cadastrados</span>
+                    </div>
+                    <div class="pesq-stat-card">
+                        <span class="pesq-stat-value" id="stat-vigentes">0</span>
+                        <span class="pesq-stat-label">Projetos recentes / vigentes</span>
+                    </div>
+                    <div class="pesq-stat-card">
+                        <span class="pesq-stat-value" id="stat-historicos">0</span>
+                        <span class="pesq-stat-label">Projetos históricos</span>
+                    </div>
+                    <div class="pesq-stat-card">
+                        <span class="pesq-stat-value" id="stat-total-planos">0</span>
+                        <span class="pesq-stat-label">Planos de trabalho (IC)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOCO 1: Projetos de Pesquisa -->
+        <section class="pesq-section section" id="projetos">
+            <div class="container">
+                <div class="pesq-section-head">
+                    <h3 class="pesq-block-title"><i class="ri-microscope-line"></i> Projetos de Pesquisa</h3>
+                    <p class="pesq-block-desc">
+                        Projetos cadastrados no SIGAA/UFRN vinculados ao Departamento de Biologia Celular e Genética (DBG/CB).
+                        Clique em <strong>Ver detalhes</strong> para abrir a ficha completa sem sair desta página.
+                    </p>
+                </div>
+
+                <div class="pesq-toolbar" role="region" aria-label="Filtros de projetos de pesquisa">
+                    <div class="pesq-filter-pills" id="proj-period-filters">
+                        <button type="button" class="pesq-filter-btn active" data-period="todos">Todos</button>
+                        <button type="button" class="pesq-filter-btn" data-period="recente">Recentes / Vigentes (2025–2027)</button>
+                        <button type="button" class="pesq-filter-btn" data-period="historico">Históricos (2012–2016)</button>
+                    </div>
+
+                    <div class="pesq-controls-row">
+                        <div class="pesq-search-wrap">
+                            <i class="ri-search-line pesq-search-icon" aria-hidden="true"></i>
+                            <input
+                                type="search"
+                                id="proj-search"
+                                class="pesq-input"
+                                placeholder="Buscar por título, código, espécie, palavra-chave ou membro..."
+                                aria-label="Buscar projetos de pesquisa"
+                            >
+                        </div>
+
+                        <select id="proj-tipo-filter" class="pesq-select" aria-label="Filtrar por tipo de projeto">
+                            <option value="todos">Tipo: Todos</option>
+                            <option value="INTERNO">Interno</option>
+                            <option value="EXTERNO">Externo</option>
+                        </select>
+
+                        <select id="proj-linha-filter" class="pesq-select" aria-label="Filtrar por linha de pesquisa">
+                            <option value="todas">Linha de pesquisa: Todas</option>
+                        </select>
+
+                        <button type="button" id="proj-reset-btn" class="pesq-reset-btn">
+                            <i class="ri-refresh-line"></i> Limpar
+                        </button>
+                    </div>
+
+                    <p class="pesq-results-count" id="proj-results-count" aria-live="polite"></p>
+                </div>
+
+                <div class="pesq-projects-grid" id="pesq-projects-grid"></div>
+                <div class="pesq-pagination" id="proj-pagination" aria-label="Paginação de projetos de pesquisa"></div>
+
+                <div class="pesq-empty" id="proj-empty" hidden>
+                    <i class="ri-search-eye-line"></i>
+                    <p>Nenhum projeto corresponde aos filtros selecionados.</p>
+                    <button type="button" class="pesq-reset-btn" id="proj-empty-reset">Mostrar todos os projetos</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOCO 2: Planos de Trabalho (Iniciação Científica) -->
+        <section class="pesq-section pesq-section-alt section" id="planos-trabalho">
+            <div class="container">
+                <div class="pesq-section-head">
+                    <h3 class="pesq-block-title"><i class="ri-file-list-3-line"></i> Planos de Trabalho (Iniciação Científica)</h3>
+                    <p class="pesq-block-desc">
+                        Subprojetos voluntários de iniciação científica vinculados aos projetos de pesquisa do laboratório.
+                        Utilize os filtros para consultar os trabalhos em andamento, finalizados ou expirados.
+                    </p>
+                </div>
+
+                <div class="pesq-toolbar" role="region" aria-label="Filtros de planos de trabalho">
+                    <div class="pesq-filter-pills" id="plan-status-filters">
+                        <button type="button" class="pesq-filter-btn active" data-status="todos">Todos</button>
+                        <button type="button" class="pesq-filter-btn" data-status="EM ANDAMENTO">Em andamento</button>
+                        <button type="button" class="pesq-filter-btn" data-status="FINALIZADO">Finalizado</button>
+                        <button type="button" class="pesq-filter-btn" data-status="EXPIRADO">Expirado</button>
+                    </div>
+
+                    <div class="pesq-controls-row">
+                        <div class="pesq-search-wrap">
+                            <i class="ri-search-line pesq-search-icon" aria-hidden="true"></i>
+                            <input
+                                type="search"
+                                id="plan-search"
+                                class="pesq-input"
+                                placeholder="Buscar plano por título, aluno(a), ZPA, município ou táxon..."
+                                aria-label="Buscar planos de trabalho"
+                            >
+                        </div>
+
+                        <select id="plan-project-filter" class="pesq-select" aria-label="Filtrar por projeto vinculado">
+                            <option value="todos">Projeto vinculado: Todos</option>
+                        </select>
+
+                        <button type="button" id="plan-reset-btn" class="pesq-reset-btn">
+                            <i class="ri-refresh-line"></i> Limpar
+                        </button>
+                    </div>
+
+                    <p class="pesq-results-count" id="plan-results-count" aria-live="polite"></p>
+                </div>
+
+                <div class="pesq-workplans-grid" id="pesq-workplans-grid"></div>
+                <div class="pesq-pagination" id="plan-pagination" aria-label="Paginação de planos de iniciação científica"></div>
+
+                <div class="pesq-empty" id="plan-empty" hidden>
+                    <i class="ri-file-search-line"></i>
+                    <p>Nenhum plano de trabalho corresponde aos filtros selecionados.</p>
+                    <button type="button" class="pesq-reset-btn" id="plan-empty-reset">Mostrar todos os planos</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOCO 3: Produção Científica -->
+        <section class="pesq-section pesq-section--prod section" id="producao-cientifica">
+            <div class="container">
+                <div class="pesq-section-head">
+                    <h3 class="pesq-block-title"><i class="ri-article-line"></i> Produção Científica</h3>
+                    <p class="pesq-block-desc">
+                        Artigos publicados em periódicos científicos e participações em eventos e congressos vinculados às linhas de pesquisa do Labmosca.
+                    </p>
+                </div>
+
+                <!-- Guia Rápido dos Tipos de Produção -->
+                <div class="prod-guide" aria-label="Guia rápido dos tipos de produção científica">
+                    <h4 class="prod-guide__title"><i class="ri-information-line"></i> O que é cada tipo de produção?</h4>
+                    <div class="prod-guide-grid" id="prod-guide-grid"></div>
+                </div>
+
+                <!-- Filtros da Produção Científica -->
+                <div class="pesq-toolbar" role="region" aria-label="Filtros da produção científica">
+                    <div class="pesq-filter-pills" id="prod-category-filters">
+                        <button type="button" class="pesq-filter-btn active" data-prod-category="todos">Todos</button>
+                        <button type="button" class="pesq-filter-btn" data-prod-category="artigos">Artigos publicados</button>
+                        <button type="button" class="pesq-filter-btn" data-prod-category="demais">Demais produções</button>
+                    </div>
+
+                    <div class="pesq-controls-row prod-controls-row">
+                        <div class="pesq-search-wrap">
+                            <i class="ri-search-line pesq-search-icon" aria-hidden="true"></i>
+                            <input
+                                type="search"
+                                id="prod-search"
+                                class="pesq-input"
+                                placeholder="Buscar por título, autor, periódico, congresso, município ou espécie..."
+                                aria-label="Buscar produção científica"
+                            >
+                        </div>
+
+                        <select id="prod-year-filter" class="pesq-select" aria-label="Filtrar produção por ano">
+                            <option value="todos">Ano: Todos</option>
+                        </select>
+
+                        <button type="button" id="prod-reset-btn" class="pesq-reset-btn">
+                            <i class="ri-refresh-line"></i> Limpar
+                        </button>
+                    </div>
+
+                    <p class="pesq-results-count" id="prod-results-count" aria-live="polite"></p>
+                </div>
+
+                <div class="prod-subblocks">
+                    <div class="prod-subblock" id="prod-subblock-artigos">
+                        <div class="prod-subblock__head">
+                            <h4 class="prod-subblock__title"><i class="ri-book-open-line"></i> Artigos Científicos Publicados em Periódicos</h4>
+                            <span class="prod-subblock__badge" id="prod-count-artigos">7 artigo(s)</span>
+                        </div>
+                        <div class="prod-grid" id="prod-artigos-grid"></div>
+                    </div>
+
+                    <div class="prod-subblock" id="prod-subblock-eventos">
+                        <div class="prod-subblock__head">
+                            <h4 class="prod-subblock__title"><i class="ri-presentation-line"></i> Participação em Eventos e Congressos</h4>
+                            <span class="prod-subblock__badge" id="prod-count-eventos">11 evento(s)</span>
+                        </div>
+                        <div class="prod-grid" id="prod-eventos-grid"></div>
+                    </div>
+                </div>
+
+                <div class="pesq-empty" id="prod-empty" hidden>
+                    <i class="ri-article-line"></i>
+                    <p>Nenhuma produção científica corresponde aos filtros selecionados.</p>
+                    <button type="button" class="pesq-reset-btn" id="prod-empty-reset">Mostrar toda a produção</button>
+                </div>
+            </div>
         </section>
     </main>
+
+    <!-- Modal de detalhes do projeto -->
+    <div class="pesq-modal-overlay" id="pesq-modal-overlay" hidden>
+        <div
+            class="pesq-modal"
+            id="pesq-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="pesq-modal-title"
+        >
+            <div class="pesq-modal-header">
+                <div class="pesq-modal-head-info">
+                    <div class="pesq-badges" id="pesq-modal-badges"></div>
+                    <h3 class="pesq-modal-title" id="pesq-modal-title"></h3>
+                    <p class="pesq-modal-meta-sub" id="pesq-modal-sub"></p>
+                </div>
+                <button type="button" class="pesq-modal-close" id="pesq-modal-close" aria-label="Fechar detalhes do projeto">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+
+            <div class="pesq-modal-tabs" role="tablist" aria-label="Seções do projeto" id="pesq-modal-tabs">
+                <button type="button" class="pesq-tab-btn active" role="tab" aria-selected="true" data-tab="visao-geral">
+                    Visão geral
+                </button>
+                <button type="button" class="pesq-tab-btn" role="tab" aria-selected="false" data-tab="objetivos-metodo">
+                    Objetivos &amp; método
+                </button>
+                <button type="button" class="pesq-tab-btn" role="tab" aria-selected="false" data-tab="equipe">
+                    Equipe <span class="pesq-tab-count" id="tab-count-equipe">0</span>
+                </button>
+                <button type="button" class="pesq-tab-btn" role="tab" aria-selected="false" data-tab="planos">
+                    Planos de trabalho <span class="pesq-tab-count" id="tab-count-planos">0</span>
+                </button>
+                <button type="button" class="pesq-tab-btn" role="tab" aria-selected="false" data-tab="referencias">
+                    Referências <span class="pesq-tab-count" id="tab-count-refs">0</span>
+                </button>
+            </div>
+
+            <div class="pesq-modal-body" id="pesq-modal-body"></div>
+
+            <div class="pesq-modal-footer">
+                <button type="button" class="pesq-btn-secondary" id="pesq-copy-link-btn">
+                    <i class="ri-link"></i> <span>Copiar link do projeto</span>
+                </button>
+                <button type="button" class="pesq-btn-primary" id="pesq-modal-close-footer">
+                    Fechar janela
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de detalhes da Produção Científica (Artigos e Congressos) -->
+    <div class="pesq-modal-overlay" id="prod-modal-overlay" hidden>
+        <div
+            class="pesq-modal"
+            id="prod-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="prod-modal-title"
+        >
+            <div class="pesq-modal-header">
+                <div class="pesq-modal-head-info">
+                    <div class="pesq-badges" id="prod-modal-badges"></div>
+                    <h3 class="pesq-modal-title" id="prod-modal-title"></h3>
+                    <p class="pesq-modal-meta-sub" id="prod-modal-sub"></p>
+                </div>
+                <button type="button" class="pesq-modal-close" id="prod-modal-close" aria-label="Fechar detalhes da produção">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+
+            <div class="pesq-modal-body" id="prod-modal-body"></div>
+
+            <div class="pesq-modal-footer">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="pesq-btn-secondary" id="prod-modal-ext-link">
+                    <i class="ri-external-link-line"></i> <span>Acessar publicação</span>
+                </a>
+                <button type="button" class="pesq-btn-primary" id="prod-modal-close-footer">
+                    Fechar janela
+                </button>
+            </div>
+        </div>
+    </div>
 
     <footer class="footer">
         <div class="footer__container container">
